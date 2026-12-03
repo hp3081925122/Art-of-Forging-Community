@@ -1241,5 +1241,7 @@
   "tetra/schematic/double/whirlwind_greataxe/hone_whirlwind_5.name": "狂风回旋 V",
   "tetra/schematic/double/whirlwind_greataxe/hone_whirlwind_5.description": "旋风斩每圈倍率+60%%，攻击半径+1.25格。",
   "art_of_forging.effect.advanced_sweeping.name": "高级横扫",
-  "art_of_forging.effect.advanced_sweeping.tooltip": "解除横扫对地面与非疾跑状态的限制：在§e奔跑时§r、§e空中§r以及§e水下§r攻击均可触发横扫（若武器同时拥有真实横扫，也将解除对应限制）。"
+  "art_of_forging.effect.advanced_sweeping.tooltip": "解除横扫对地面与非疾跑状态的限制：在§e奔跑时§r、§e空中§r以及§e水下§r攻击均可触发横扫（若武器同时拥有真实横扫，也将解除对应限制）。",
+  "art_of_forging.holo.page.prev": "上一页（支持鼠标滚轮翻页）",
+  "art_of_forging.holo.page.next": "下一页（支持鼠标滚轮翻页）"
 }

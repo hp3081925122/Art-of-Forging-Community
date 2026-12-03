@@ -1197,5 +1197,7 @@
   "tetra/schematic/double/whirlwind_greataxe/hone_whirlwind_5.name": "Gale Spin V",
   "tetra/schematic/double/whirlwind_greataxe/hone_whirlwind_5.description": "+60%% Whirlwind Cleave damage per spin and +1.25 block radius.",
   "art_of_forging.effect.advanced_sweeping.name": "Advanced Sweeping",
-  "art_of_forging.effect.advanced_sweeping.tooltip": "Removes grounded and non-sprinting restrictions from sweeping: allows sweeping attacks while §esprinting§r, §eairborne§r, and §eunderwater§r (also applies to Truesweep when present)."
+  "art_of_forging.effect.advanced_sweeping.tooltip": "Removes grounded and non-sprinting restrictions from sweeping: allows sweeping attacks while §esprinting§r, §eairborne§r, and §eunderwater§r (also applies to Truesweep when present).",
+  "art_of_forging.holo.page.prev": "Previous Page (Scroll Wheel Supported)",
+  "art_of_forging.holo.page.next": "Next Page (Scroll Wheel Supported)"
 }

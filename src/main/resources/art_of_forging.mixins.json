@@ -49,6 +49,7 @@
     "tetra.client.HoloVariantDetailGuiMixin",
     "tetra.client.HoloMaterialApplicableMixin",
     "tetra.client.HoloCraftRootGuiMixin",
+    "tetra.client.HoloItemsGuiMixin",
     "tetra.client.ItemModuleMajorAccessor",
     "tetra.client.ConfigSchematicAccessor",
     "tetra.client.ModuleRegistryMixin",

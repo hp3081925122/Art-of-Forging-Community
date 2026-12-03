@@ -81,7 +81,19 @@
         ],
         "models": [
           {
-            "location": "tetra:item/module/double/head/whirlwind_greataxe/"
+            "location": "tetra:item/module/double/head/whirlwind_greataxe/",
+            "transform": {
+              "translation": [
+                -0.5,
+                -0.5,
+                0.01
+              ],
+              "scale": [
+                2.0,
+                2.0,
+                0.98
+              ]
+            }
           }
         ]
       }
