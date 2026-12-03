@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:empty",
+  "pools": [
+    {
+      "name": "aof_bastion_warforge_scrolls",
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tetra:scroll_rolled",
+          "functions": [
+            {
+              "function": "tetra:scroll",
+              "key": "warforge/lance",
+              "details": "warforge_lance",
+              "intricate": false,
+              "material": 2,
+              "ribbon": "e09f3e",
+              "glyphs": [
+                7,
+                10,
+                5,
+                11
+              ],
+              "schematics": [
+                "tetra:warforge/lance"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

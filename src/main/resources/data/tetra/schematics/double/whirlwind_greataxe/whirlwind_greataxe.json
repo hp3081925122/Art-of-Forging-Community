@@ -26,6 +26,15 @@
       "generic.attack_damage": 1,
       "generic.attack_speed": -1
     },
+    "primaryEffects": {
+      "art_of_forging:whirlwind_cleave": 2
+    },
+    "tertiaryEffects": {
+      "art_of_forging:whirlwind_cleave": [
+        0,
+        2
+      ]
+    },
     "durability": 3,
     "integrity": -3,
     "magicCapacity": 2

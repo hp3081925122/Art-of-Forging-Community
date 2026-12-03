@@ -75,6 +75,22 @@
                     "functions": [
                         {
                             "function": "tetra:scroll",
+                            "key": "single/head/lance_head/lance_head",
+                            "intricate": false,
+                            "details": "art_of_forging",
+                            "material": 1,
+                            "ribbon": "708090",
+                            "glyphs": [ 7, 5, 2, 7 ],
+                            "schematics": [ "tetra:single/head/lance_head/lance_head" ]
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "tetra:scroll_rolled",
+                    "functions": [
+                        {
+                            "function": "tetra:scroll",
                             "key": "bow/string/compound_string",
                             "intricate": false,
                             "details": "art_of_forging",

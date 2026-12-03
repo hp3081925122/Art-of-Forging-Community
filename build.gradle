@@ -124,6 +124,87 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
     }
+
+    // 拆分后的语言文件按模块存放在 assets/<mod_id>/lang/{schematic,module,improvement}/ 下，构建期自动合并为标准语言文件
+    def modId = project.mod_id
+    def langSrcDir = project.file("src/main/resources/assets/${modId}/lang")
+    inputs.dir(langSrcDir).withPathSensitivity(PathSensitivity.RELATIVE).optional()
+    exclude "assets/${modId}/lang/**"
+
+    doLast {
+        if (!langSrcDir.exists()) {
+            return
+        }
+
+        // 固定优先合并顺序，其余未来新增的分类子目录按目录名排序追加
+        def preferredCategories = ['schematic', 'module', 'improvement']
+        def extraCategories = (langSrcDir.listFiles() ?: [] as File[])
+                .findAll { it.isDirectory() && !preferredCategories.contains(it.name) }
+                .collect { it.name }
+                .sort()
+        def categories = preferredCategories.findAll { new File(langSrcDir, it).isDirectory() } + extraCategories
+
+        // 自动收集基础语言文件与各分类子目录下的全部语言代码
+        def locales = new TreeSet<String>()
+        (langSrcDir.listFiles() ?: [] as File[])
+                .findAll { it.isFile() && it.name.endsWith('.json') }
+                .each { locales.add(it.name.substring(0, it.name.length() - 5)) }
+        categories.each { cat ->
+            def catDir = new File(langSrcDir, cat)
+            (catDir.listFiles() ?: [] as File[])
+                    .findAll { it.isFile() && it.name.endsWith('.json') }
+                    .each { locales.add(it.name.substring(0, it.name.length() - 5)) }
+        }
+
+        def outLangDir = new File(destinationDir, "assets/${modId}/lang")
+        outLangDir.mkdirs()
+
+        // 清理输出目录中可能残留的旧分类子目录，避免拆分源文件进入构建产物
+        (outLangDir.listFiles() ?: [] as File[])
+                .findAll { it.isDirectory() }
+                .each { it.deleteDir() }
+
+        def slurper = new groovy.json.JsonSlurper()
+        def generator = new groovy.json.JsonGenerator.Options()
+                .disableUnicodeEscaping()
+                .build()
+
+        locales.each { locale ->
+            def merged = new LinkedHashMap<String, Object>()
+            def sourceFiles = []
+            def baseFile = new File(langSrcDir, "${locale}.json")
+            if (baseFile.isFile()) {
+                sourceFiles.add(baseFile)
+            }
+            categories.each { cat ->
+                def partFile = new File(langSrcDir, "${cat}/${locale}.json")
+                if (partFile.isFile()) {
+                    sourceFiles.add(partFile)
+                }
+            }
+
+            sourceFiles.each { srcFile ->
+                def parsed = slurper.parse(srcFile, 'UTF-8')
+                if (!(parsed instanceof Map)) {
+                    throw new GradleException("Language file must be a JSON object: ${srcFile}")
+                }
+                parsed.each { k, v ->
+                    def key = String.valueOf(k)
+                    if (merged.containsKey(key)) {
+                        throw new GradleException("Duplicate language key '${key}' in ${srcFile}")
+                    }
+                    merged.put(key, v)
+                }
+            }
+
+            // 以无 BOM 的 UTF-8 原文写出标准缩进 JSON，保留中文与俄文可读性
+            def lines = merged.collect { k, v ->
+                "  ${generator.toJson(k)}: ${generator.toJson(v)}"
+            }
+            def content = lines.isEmpty() ? "{}\n" : "{\n${lines.join(',\n')}\n}\n"
+            new File(outLangDir, "${locale}.json").setText(content, 'UTF-8')
+        }
+    }
 }
 
 tasks.named('jar', Jar).configure {

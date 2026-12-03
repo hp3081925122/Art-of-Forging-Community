@@ -1,30 +1,26 @@
 {
   "replace": true,
   "slots": [
-    "double/head_left"
-  ],
-  "keySuffixes": [
-    "_left"
+    "single/head"
   ],
   "materialSlotCount": 0,
   "hone": true,
   "rarity": "hone",
-  "displayType": "major",
+  "displayType": "improvement",
   "glyph": {
-    "textureLocation": "tetra:textures/gui/aof_glyph.png",
-    "textureX": 144,
-    "textureY": 32
+    "textureX": 128,
+    "textureY": 240
   },
   "requirement": {
     "type": "tetra:and",
     "requirements": [
       {
         "type": "tetra:module",
-        "module": "double/whirlwind_greataxe_left"
+        "module": "single/lance_head"
       },
       {
         "type": "tetra:improvement",
-        "improvement": "whirlwind_greataxe_hone/whirlwind",
+        "improvement": "lance_head/warforged",
         "level": 2
       }
     ]
@@ -35,7 +31,7 @@
         "hammer_dig": "minecraft:diamond"
       },
       "improvements": {
-        "whirlwind_greataxe_hone/whirlwind": 3
+        "lance_head/warforged": 3
       }
     }
   ]

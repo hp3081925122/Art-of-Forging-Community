@@ -35,8 +35,8 @@
       "effects": {
         "shieldbreaker": 1,
         "art_of_forging:whirlwind_cleave": [
-          85,
-          3.35
+          55,
+          2.8
         ]
       },
       "durability": -15,
@@ -47,6 +47,15 @@
         "secondaryAttributes": {
           "generic.attack_damage": 0.15,
           "generic.attack_speed": -0.1
+        },
+        "primaryEffects": {
+          "art_of_forging:whirlwind_cleave": 5
+        },
+        "tertiaryEffects": {
+          "art_of_forging:whirlwind_cleave": [
+            0,
+            0.15
+          ]
         },
         "tools": {
           "axe_dig": [

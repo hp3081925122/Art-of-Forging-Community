@@ -5,6 +5,11 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "minecraft.PotionBrewingAccessor",
+    "minecraft.EntityLanceMotionMixin",
+    "minecraft.ServerPlayerLanceMixin",
+    "minecraft.ServerGamePacketListenerImplLanceMixin",
+    "minecraft.LivingEntityLanceMixin",
+    "minecraft.PlayerLanceMixin",
     "tetra.DataStoreMixin",
     "tetra.ItemModularHandheldAccessor",
     "tetra.ItemModularHandheldMixin",
@@ -53,6 +58,7 @@
     "tetra.client.ItemModuleMajorAccessor",
     "tetra.client.ConfigSchematicAccessor",
     "tetra.client.ModuleRegistryMixin",
+    "tetra.client.ImprovementStoreMixin",
     "tetra.client.HoloSchematicListGuiMixin",
     "tetra.client.HoloVariantListGuiMixin",
     "tetra.client.HoloSchematicGuiMixin",
@@ -64,9 +70,14 @@
     "tetra.client.StatGetterEffectEfficiencyAccessor",
     "tetra.client.HoloSortButtonMixin",
     "tetra.client.HoloSortPopoverMixin",
+    "tetra.client.HoloSortPopoverItemMixin",
     "client.HumanoidModelMixin",
     "client.ItemInHandLayerMixin",
-    "client.ItemInHandRendererMixin"
+    "client.ItemInHandRendererMixin",
+    "client.MinecraftLanceMixin",
+    "client.LocalPlayerLanceMixin",
+    "client.GameRendererLanceMixin",
+    "client.MultiPlayerGameModeAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

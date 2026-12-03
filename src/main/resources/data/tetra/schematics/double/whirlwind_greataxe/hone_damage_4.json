@@ -1,0 +1,42 @@
+{
+  "replace": true,
+  "slots": [
+    "double/head_left"
+  ],
+  "keySuffixes": [
+    "_left"
+  ],
+  "materialSlotCount": 0,
+  "hone": true,
+  "rarity": "hone",
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 144,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:module",
+        "module": "double/whirlwind_greataxe_left"
+      },
+      {
+        "type": "tetra:improvement",
+        "improvement": "whirlwind_greataxe_hone/damage",
+        "level": 3
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "requiredTools": {
+        "hammer_dig": "minecraft:diamond"
+      },
+      "improvements": {
+        "whirlwind_greataxe_hone/damage": 4
+      }
+    }
+  ]
+}

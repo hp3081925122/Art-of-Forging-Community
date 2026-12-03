@@ -1,0 +1,54 @@
+[
+  {
+    "key": "lance_head/warforged",
+    "level": 1,
+    "integrity": -1,
+    "effects": {
+      "art_of_forging:lance_sprint": 2
+    }
+  },
+  {
+    "key": "lance_head/warforged",
+    "level": 2,
+    "integrity": -1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:lance_sprint": 4
+    }
+  },
+  {
+    "key": "lance_head/warforged",
+    "level": 3,
+    "integrity": -1,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:lance_sprint": 6
+    }
+  },
+  {
+    "key": "lance_head/warforged",
+    "level": 4,
+    "integrity": -2,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:lance_sprint": 8
+    }
+  },
+  {
+    "key": "lance_head/warforged",
+    "level": 5,
+    "integrity": -2,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "art_of_forging:lance_sprint": 10
+    }
+  }
+]

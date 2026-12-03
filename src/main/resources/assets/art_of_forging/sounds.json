@@ -1,0 +1,42 @@
+{
+  "item.lance.attack": {
+    "sounds": [
+      "art_of_forging:item/lance/attack1",
+      "art_of_forging:item/lance/attack2",
+      "art_of_forging:item/lance/attack3"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.lance.attack"
+  },
+  "item.lance.hit": {
+    "sounds": [
+      "art_of_forging:item/lance/hit1",
+      "art_of_forging:item/lance/hit2",
+      "art_of_forging:item/lance/hit3"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.lance.hit"
+  },
+  "item.lance.use": {
+    "sounds": [
+      "art_of_forging:item/lance/use"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.lance.use"
+  },
+  "item.lance.lunge_1": {
+    "sounds": [
+      "art_of_forging:item/lance/lunge1"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.lance.lunge"
+  },
+  "item.lance.lunge_2": {
+    "sounds": [
+      "art_of_forging:item/lance/lunge2"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.lance.lunge"
+  },
+  "item.lance.lunge_3": {
+    "sounds": [
+      "art_of_forging:item/lance/lunge3"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.lance.lunge"
+  }
+}

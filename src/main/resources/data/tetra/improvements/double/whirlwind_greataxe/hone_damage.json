@@ -1,0 +1,56 @@
+[
+  {
+    "key": "whirlwind_greataxe_hone/damage",
+    "level": 1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:whirlwind_cleave": 12
+    }
+  },
+  {
+    "key": "whirlwind_greataxe_hone/damage",
+    "level": 2,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:whirlwind_cleave": 24
+    },
+    "integrity": -1
+  },
+  {
+    "key": "whirlwind_greataxe_hone/damage",
+    "level": 3,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:whirlwind_cleave": 36
+    },
+    "integrity": -1
+  },
+  {
+    "key": "whirlwind_greataxe_hone/damage",
+    "level": 4,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "art_of_forging:whirlwind_cleave": 48
+    },
+    "integrity": -2
+  },
+  {
+    "key": "whirlwind_greataxe_hone/damage",
+    "level": 5,
+    "aspects": {
+      "honed": 5
+    },
+    "effects": {
+      "art_of_forging:whirlwind_cleave": 60
+    },
+    "integrity": -2
+  }
+]

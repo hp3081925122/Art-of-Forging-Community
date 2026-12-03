@@ -3,6 +3,9 @@ package net.acetheeldritchking.art_of_forging.networking;
 import net.acetheeldritchking.art_of_forging.ArtOfForging;
 import net.acetheeldritchking.art_of_forging.networking.packet.GauntletActionS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.GauntletHoldC2SPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.LanceClientTickEndC2SPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.LanceHitFeedbackS2CPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.LanceJabC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.LifeStealParticlesS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.SoulChargedParticlesS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindHoldC2SPacket;
@@ -89,6 +92,27 @@ public class AoFPackets {
                 .decoder(WhirlwindStateS2CPacket::new)
                 .encoder(WhirlwindStateS2CPacket::toBytes)
                 .consumerMainThread(WhirlwindStateS2CPacket::handle)
+                .add();
+
+        // 注册骑枪左键穿透突刺触发数据包（客户端 -> 服务端）
+        net.messageBuilder(LanceJabC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(LanceJabC2SPacket::new)
+                .encoder(LanceJabC2SPacket::toBytes)
+                .consumerMainThread(LanceJabC2SPacket::handle)
+                .add();
+
+        // 注册骑枪客户端刻末同步数据包（客户端 -> 服务端，用于已知移动归零）
+        net.messageBuilder(LanceClientTickEndC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(LanceClientTickEndC2SPacket::new)
+                .encoder(LanceClientTickEndC2SPacket::toBytes)
+                .consumerMainThread(LanceClientTickEndC2SPacket::handle)
+                .add();
+
+        // 注册骑枪冲锋命中回弹反馈数据包（服务端 -> 客户端）
+        net.messageBuilder(LanceHitFeedbackS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(LanceHitFeedbackS2CPacket::new)
+                .encoder(LanceHitFeedbackS2CPacket::toBytes)
+                .consumerMainThread(LanceHitFeedbackS2CPacket::handle)
                 .add();
     }
 

@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " g ",
+    "pip",
+    " s "
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "i": {
+      "item": "minecraft:iron_sword"
+    },
+    "s": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "tetra:scroll_rolled",
+    "count": 1,
+    "nbt": {
+      "BlockEntityTag": {
+        "data": [
+          {
+            "key": "single/head/lance_head/lance_head",
+            "details": "art_of_forging",
+            "intricate": false,
+            "material": 1,
+            "ribbon": "708090",
+            "glyphs": [
+              7,
+              5,
+              2,
+              7
+            ],
+            "schematics": [
+              "tetra:single/head/lance_head/lance_head"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

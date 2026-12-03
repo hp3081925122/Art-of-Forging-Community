@@ -1,0 +1,71 @@
+[
+  {
+    "key": "lance_head_hone/charge",
+    "level": 1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:lance_charge": [
+        0,
+        0.15
+      ]
+    }
+  },
+  {
+    "key": "lance_head_hone/charge",
+    "level": 2,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:lance_charge": [
+        0,
+        0.3
+      ]
+    },
+    "integrity": -1
+  },
+  {
+    "key": "lance_head_hone/charge",
+    "level": 3,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:lance_charge": [
+        0,
+        0.45
+      ]
+    },
+    "integrity": -1
+  },
+  {
+    "key": "lance_head_hone/charge",
+    "level": 4,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "art_of_forging:lance_charge": [
+        0,
+        0.6
+      ]
+    },
+    "integrity": -2
+  },
+  {
+    "key": "lance_head_hone/charge",
+    "level": 5,
+    "aspects": {
+      "honed": 5
+    },
+    "effects": {
+      "art_of_forging:lance_charge": [
+        0,
+        0.75
+      ]
+    },
+    "integrity": -2
+  }
+]

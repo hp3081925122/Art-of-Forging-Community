@@ -84,6 +84,7 @@ public final class AoFEffectClientStats {
         registerIntegerBar(goliathSlayerEffect, goliathSlayerName, goliathSlayerTooltip);
         registerGauntletFlurryBar();
         registerWhirlwindCleaveBar();
+        registerLanceChargeBar();
 
         // ==================== 7 个饰品专属内置词条（由 GuiStatBarMixin 自动追加【饰品】后缀） ====================
         registerIntegerBar(flameProtectionEffect, flameProtectionName, flameProtectionTooltip);
@@ -255,7 +256,7 @@ public final class AoFEffectClientStats {
     }
 
     /**
-     * 注册旋风斩专属统计栏：主标签以百分比展示每圈回旋伤害倍率（0%~200%），悬停同时显示倍率与旋风半径。
+     * 注册旋风斩专属统计栏（每圈回旋伤害倍率 0%~200%，悬停同时展示伤害倍率与攻击半径）。
      */
     private static void registerWhirlwindCleaveBar() {
         registerDualBar(() -> {
@@ -269,9 +270,66 @@ public final class AoFEffectClientStats {
                     new TooltipGetterMultiValue(
                             whirlwindCleaveTooltip,
                             StatsHelper.withStats(levelGetter, efficiencyGetter),
-                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.oneDecimal)
+                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.twoDecimal)
                     )
             );
+        });
+    }
+
+    /**
+     * 注册骑枪突刺专属统计栏（左键突刺倍率 0%~250%，悬停同时展示左右键倍率，并挂靠「奔袭」与「突进」小词条指示器）。
+     */
+    private static void registerLanceChargeBar() {
+        ResourceLocation holoSheet = new ResourceLocation(ArtOfForging.MOD_ID, "textures/gui/holo.png");
+        registerDualBar(() -> {
+            StatGetterEffectLevel levelGetter = new StatGetterEffectLevel(lanceChargeEffect, 1);
+            StatGetterEffectEfficiency efficiencyGetter = new StatGetterEffectEfficiency(lanceChargeEffect, 1.0D);
+            GuiStatBar bar = new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    lanceChargeName, 0, 250, false, false, false,
+                    levelGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterMultiValue(
+                            lanceChargeTooltip,
+                            StatsHelper.withStats(levelGetter, efficiencyGetter),
+                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.twoDecimal)
+                    )
+            );
+            StatGetterEffectLevel sprintGetter = new StatGetterEffectLevel(lanceSprintEffect, 1.0D);
+            GuiStatIndicator sprintIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    lanceSprintName,
+                    72,
+                    0,
+                    holoSheet,
+                    sprintGetter,
+                    new TooltipGetterMultiValue(
+                            lanceSprintTooltip,
+                            StatsHelper.withStats(sprintGetter, sprintGetter),
+                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.noDecimal)
+                    )
+            );
+            appendIndicator(bar, sprintIndicator);
+
+            StatGetterEffectLevel lungeLevelGetter = new StatGetterEffectLevel(lanceLungeEffect, 1.0D);
+            StatGetterEffectLevel lungeSpeedGetter = new StatGetterEffectLevel(lanceLungeEffect, 9.16D);
+            GuiStatIndicator lungeIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    lanceLungeName,
+                    40,
+                    8,
+                    holoSheet,
+                    lungeLevelGetter,
+                    new TooltipGetterMultiValue(
+                            lanceLungeTooltip,
+                            StatsHelper.withStats(lungeSpeedGetter, lungeLevelGetter),
+                            StatsHelper.withFormat(StatFormat.oneDecimal, StatFormat.noDecimal)
+                    )
+            );
+            appendIndicator(bar, lungeIndicator);
+            return bar;
         });
     }
 

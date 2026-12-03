@@ -24,18 +24,18 @@
       },
       {
         "type": "tetra:improvement",
-        "improvement": "whirlwind_greataxe_hone/whirlwind",
-        "level": 3
+        "improvement": "whirlwind_greataxe_hone/damage",
+        "level": 4
       }
     ]
   },
   "outcomes": [
     {
       "requiredTools": {
-        "hammer_dig": "minecraft:diamond"
+        "hammer_dig": "minecraft:netherite"
       },
       "improvements": {
-        "whirlwind_greataxe_hone/whirlwind": 4
+        "whirlwind_greataxe_hone/damage": 5
       }
     }
   ]

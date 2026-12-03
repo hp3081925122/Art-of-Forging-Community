@@ -1,16 +1,19 @@
 package net.acetheeldritchking.art_of_forging.mixins.tetra;
 
 import net.acetheeldritchking.art_of_forging.client.WhirlwindClientController;
+import net.acetheeldritchking.art_of_forging.effects.LanceChargeEffect;
 import net.acetheeldritchking.art_of_forging.effects.WhirlwindCleaveEffect;
 import net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats;
 import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackContext;
 import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
+import net.acetheeldritchking.art_of_forging.sound.AoFSounds;
 import net.acetheeldritchking.art_of_forging.util.CreativeWorkbenchHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.ToolAction;
@@ -107,7 +110,7 @@ public class ItemModularHandheldMixin {
         }
     }
 
-    // 携带旋风斩词条的 Tetra 手持武器在非潜行右键时优先触发旋风斩输入，避免被默认蓄力动作抢占
+    // 携带旋风斩或骑枪突刺词条的 Tetra 手持武器在右键时优先接管交互，避免被默认蓄力或投掷抢占
     @Inject(method = "use", at = @At("HEAD"), cancellable = true, remap = true)
     private void artOfForging$handleWhirlwindUse(
             Level level,
@@ -115,11 +118,22 @@ public class ItemModularHandheldMixin {
             InteractionHand hand,
             CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir
     ) {
-        if (player == null || player.isShiftKeyDown()) {
+        if (player == null) {
             return;
         }
         ItemStack stack = player.getItemInHand(hand);
-        if (!WhirlwindCleaveEffect.hasWhirlwindCleave(stack)) {
+        if (LanceChargeEffect.hasLanceCharge(stack)) {
+            if (player.getCooldowns().isOnCooldown(stack.getItem())) {
+                cir.setReturnValue(InteractionResultHolder.fail(stack));
+                return;
+            }
+            player.startUsingItem(hand);
+            level.playSound(player, player.getX(), player.getY(), player.getZ(),
+                    AoFSounds.LANCE_USE.get(), player.getSoundSource(), 1.0F, 1.0F);
+            cir.setReturnValue(InteractionResultHolder.consume(stack));
+            return;
+        }
+        if (player.isShiftKeyDown() || !WhirlwindCleaveEffect.hasWhirlwindCleave(stack)) {
             return;
         }
         if (player.getCooldowns().isOnCooldown(stack.getItem())) {
@@ -130,5 +144,35 @@ public class ItemModularHandheldMixin {
             DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> WhirlwindClientController.notifyUseTriggered(hand));
         }
         cir.setReturnValue(InteractionResultHolder.consume(stack));
+    }
+
+    // 骑枪武器右键使用动画改用 CUSTOM，由第一/第三人称骑枪控制器完整接管架枪姿态
+    @Inject(method = "getUseAnimation", at = @At("HEAD"), cancellable = true, remap = true)
+    private void artOfForging$overrideLanceUseAnimation(ItemStack stack, CallbackInfoReturnable<UseAnim> cir) {
+        if (LanceChargeEffect.hasLanceCharge(stack)) {
+            cir.setReturnValue(UseAnim.CUSTOM);
+        }
+    }
+
+    // 骑枪武器右键持续架枪上限设为 72000 刻（与高版本长矛一致）
+    @Inject(method = "getUseDuration", at = @At("HEAD"), cancellable = true, remap = true)
+    private void artOfForging$overrideLanceUseDuration(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
+        if (LanceChargeEffect.hasLanceCharge(stack)) {
+            cir.setReturnValue(LanceChargeEffect.MAX_USE_DURATION);
+        }
+    }
+
+    // 松开右键时阻止骑枪误触发轻握把投掷或 Tetra 默认蓄力技能
+    @Inject(method = "releaseUsing", at = @At("HEAD"), cancellable = true, remap = true)
+    private void artOfForging$preventLanceReleaseThrow(
+            ItemStack stack,
+            Level level,
+            LivingEntity entity,
+            int timeLeft,
+            CallbackInfo ci
+    ) {
+        if (LanceChargeEffect.hasLanceCharge(stack)) {
+            ci.cancel();
+        }
     }
 }

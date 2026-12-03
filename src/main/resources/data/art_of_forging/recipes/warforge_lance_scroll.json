@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "gbg",
+    "pfp",
+    "gsg"
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "b": {
+      "item": "minecraft:blaze_powder"
+    },
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "f": {
+      "item": "minecraft:feather"
+    },
+    "s": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "result": {
+    "item": "tetra:scroll_rolled",
+    "count": 1,
+    "nbt": {
+      "BlockEntityTag": {
+        "data": [
+          {
+            "key": "warforge/lance",
+            "details": "warforge_lance",
+            "intricate": false,
+            "material": 2,
+            "ribbon": "e09f3e",
+            "glyphs": [
+              7,
+              10,
+              5,
+              11
+            ],
+            "schematics": [
+              "tetra:warforge/lance"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

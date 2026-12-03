@@ -1,0 +1,56 @@
+[
+  {
+    "key": "lance_head_hone/jab",
+    "level": 1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:lance_charge": 10
+    }
+  },
+  {
+    "key": "lance_head_hone/jab",
+    "level": 2,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:lance_charge": 20
+    },
+    "integrity": -1
+  },
+  {
+    "key": "lance_head_hone/jab",
+    "level": 3,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:lance_charge": 30
+    },
+    "integrity": -1
+  },
+  {
+    "key": "lance_head_hone/jab",
+    "level": 4,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "art_of_forging:lance_charge": 40
+    },
+    "integrity": -2
+  },
+  {
+    "key": "lance_head_hone/jab",
+    "level": 5,
+    "aspects": {
+      "honed": 5
+    },
+    "effects": {
+      "art_of_forging:lance_charge": 50
+    },
+    "integrity": -2
+  }
+]

@@ -33,6 +33,10 @@ public abstract class TetraWeaponAttackEvent extends Event {
         GAUNTLET_FLURRY,
         /** 拳套右键冲拳沿途撞击 */
         GAUNTLET_DASH,
+        /** 骑枪左键穿透突刺 */
+        LANCE_JAB,
+        /** 骑枪右键绝对速度动量冲锋 */
+        LANCE_CHARGE,
         /** Tetra 手持武器技能命中（ItemModularHandheld.hitEntity，如刺击/处决/音爆/镇压等） */
         ABILITY_HIT,
         /** Tetra 投掷模块化武器命中（ThrownModularItemEntity） */

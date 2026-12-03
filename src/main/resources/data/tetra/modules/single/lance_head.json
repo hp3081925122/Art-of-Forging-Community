@@ -1,0 +1,89 @@
+{
+  "replace": true,
+  "type": "tetra:basic_major_module",
+  "slots": [
+    "single/head"
+  ],
+  "improvements": [
+    "tetra:single/head/lance_head/",
+    "tetra:single/shared_head/",
+    "tetra:single/head/shared/",
+    "tetra:single/shared/",
+    "tetra:shared/"
+  ],
+  "variants": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:gem/",
+        "tetra:bone/"
+      ],
+      "key": "lance_head/",
+      "attributes": {
+        "generic.attack_speed": -0.9,
+        "forge:entity_reach": 1.5
+      },
+      "effects": {
+        "art_of_forging:lance_charge": [
+          70,
+          0.8
+        ]
+      },
+      "aspects": {
+        "pointy_weapon": 2,
+        "breakable": 2
+      },
+      "durability": -15,
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 1.5
+        },
+        "secondaryAttributes": {
+          "generic.attack_speed": -0.15,
+          "generic.attack_damage": 0.15
+        },
+        "primaryEffects": {
+          "art_of_forging:lance_charge": 5
+        },
+        "tertiaryEffects": {
+          "art_of_forging:lance_charge": [
+            0,
+            0.06
+          ]
+        },
+        "durability": 0.85,
+        "integrity": -1,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/aof_glyph.png",
+          "textureX": 160,
+          "textureY": 32
+        },
+        "availableTextures": [
+          "metal",
+          "shiny",
+          "crude"
+        ],
+        "models": [
+          {
+            "location": "tetra:item/module/single/head/lance_head/",
+            "transform": {
+              "translation": [
+                -0.125,
+                -0.125,
+                0.001
+              ],
+              "scale": [
+                2.0,
+                2.0,
+                0.998
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

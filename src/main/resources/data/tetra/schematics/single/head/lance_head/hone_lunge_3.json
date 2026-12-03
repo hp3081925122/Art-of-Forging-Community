@@ -1,0 +1,39 @@
+{
+  "replace": true,
+  "slots": [
+    "single/head"
+  ],
+  "materialSlotCount": 0,
+  "hone": true,
+  "rarity": "hone",
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 160,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:module",
+        "module": "single/lance_head"
+      },
+      {
+        "type": "tetra:improvement",
+        "improvement": "lance_head_hone/lunge",
+        "level": 2
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "requiredTools": {
+        "hammer_dig": "minecraft:netherite"
+      },
+      "improvements": {
+        "lance_head_hone/lunge": 3
+      }
+    }
+  ]
+}

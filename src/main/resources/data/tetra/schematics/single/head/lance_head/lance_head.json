@@ -1,0 +1,56 @@
+{
+  "replace": true,
+  "slots": [
+    "single/head"
+  ],
+  "materialSlotCount": 1,
+  "rarity": "temporary",
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 160,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:locked",
+    "key": "tetra:single/head/lance_head/lance_head"
+  },
+  "translation": {
+    "primaryAttributes": {
+      "generic.attack_damage": 2
+    },
+    "secondaryAttributes": {
+      "generic.attack_damage": 1,
+      "generic.attack_speed": -1
+    },
+    "primaryEffects": {
+      "art_of_forging:lance_charge": 2
+    },
+    "tertiaryEffects": {
+      "art_of_forging:lance_charge": [
+        0,
+        2
+      ]
+    },
+    "durability": 3,
+    "integrity": -3,
+    "magicCapacity": 2
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:gem/",
+        "tetra:bone/"
+      ],
+      "countFactor": 3,
+      "requiredTools": {
+        "hammer_dig": "minecraft:iron"
+      },
+      "moduleKey": "single/lance_head",
+      "moduleVariant": "lance_head/"
+    }
+  ]
+}

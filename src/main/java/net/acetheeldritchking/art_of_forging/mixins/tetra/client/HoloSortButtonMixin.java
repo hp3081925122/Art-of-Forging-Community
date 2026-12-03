@@ -53,13 +53,18 @@ public abstract class HoloSortButtonMixin implements HoloSortButtonAccess {
             )
     )
     private void artOfForging$appendExtractedSorters(HoloSortPopover popover, IStatSorter[] existing) {
-        IStatSorter[] merged = HoloModuleExtractSorterHelper.mergeWithExtractedSorters(
+        HoloModuleExtractSorterHelper.SortMergeResult merged = HoloModuleExtractSorterHelper.mergeWithExtractedSorters(
                 existing,
                 this.artOfForging$currentPreviews,
                 this.artOfForging$slot,
                 this.artOfForging$schematic,
                 Minecraft.getInstance().player);
-        popover.update(merged);
+        HoloModuleExtractSorterHelper.beginPopoverUpdate(merged.highlightedSorters());
+        try {
+            popover.update(merged.sorters());
+        } finally {
+            HoloModuleExtractSorterHelper.endPopoverUpdate();
+        }
     }
 
     @Inject(method = "update", at = @At("TAIL"))

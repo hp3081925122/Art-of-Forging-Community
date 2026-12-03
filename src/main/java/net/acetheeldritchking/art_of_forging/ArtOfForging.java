@@ -18,6 +18,7 @@ import net.acetheeldritchking.art_of_forging.item.modular.ModularGauntletItem;
 import net.acetheeldritchking.art_of_forging.loot.ModLootModifiers;
 import net.acetheeldritchking.art_of_forging.networking.AoFPackets;
 import net.acetheeldritchking.art_of_forging.particle.AoFParticles;
+import net.acetheeldritchking.art_of_forging.sound.AoFSounds;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -86,6 +87,9 @@ public class ArtOfForging {
 
         // 注册自定义粒子类型（含「截云」月牙像素刀光粒子）
         AoFParticles.register(bus);
+
+        // 注册自定义音效事件（含骑枪突刺、架枪与命中音效）
+        AoFSounds.register(bus);
 
         // ==================== 注册统一 Tetra 武器攻击事件分发器 ====================
         // 自动追踪主/副手、拳套连拳与冲拳、横扫、截云劈山、投掷武器、模块弓箭及 Tetra 技能的真实攻击武器并广播 TetraWeaponAttackEvent
@@ -158,6 +162,8 @@ public class ArtOfForging {
         MinecraftForge.EVENT_BUS.register(new GauntletFlurryEffect());
         // 旋风巨斧长按右键旋风斩效果
         MinecraftForge.EVENT_BUS.register(new WhirlwindCleaveEffect());
+        // 骑枪左键穿透突刺、右键相对速度动量冲锋与奔袭小词条效果
+        MinecraftForge.EVENT_BUS.register(new LanceChargeEffect());
 
         // ==================== 注册饰品槽位效果监听 ====================
         // 奥术魔法抗性饰品效果
@@ -222,6 +228,8 @@ public class ArtOfForging {
             event.accept(this.setupSchematic("sword/crucible/architects_crucible_blade", "true_crucible",new String[]{"sword/crucible_blade", "sword/crucible/architects_crucible_blade"}, true, 2, 16711746, 8, 7, 9, 2));
             event.accept(this.setupSchematic("sword/tonal_blade", "art_of_forging",new String[]{"sword/tonal_blade"}, false, 1, 14350246, 3, 5, 6, 9));
             event.accept(this.setupSchematic("double/whirlwind_greataxe/whirlwind_greataxe", "whirlwind_greataxe", new String[]{"double/whirlwind_greataxe/whirlwind_greataxe"}, false, 1, 0xEBF4FF, 6, 12, 3, 10));
+            event.accept(this.setupSchematic("single/head/lance_head/lance_head", "art_of_forging", new String[]{"single/head/lance_head/lance_head"}, false, 1, 0x708090, 7, 5, 2, 7));
+            event.accept(this.setupSchematic("warforge/lance", "warforge_lance", new String[]{"warforge/lance"}, false, 2, 0xE09F3E, 7, 10, 5, 11));
             event.accept(this.setupSchematic("sword/thousand_cold_nights", "otherworldly",new String[]{"sword/katana/murasama_blade", "sword/thousand_cold_nights"}, true, 2, 6061184, 7, 8, 14, 13));
         }
     }

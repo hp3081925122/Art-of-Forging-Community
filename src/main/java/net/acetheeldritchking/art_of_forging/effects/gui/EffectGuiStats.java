@@ -299,6 +299,30 @@ public class EffectGuiStats {
     public static final String whirlwindCleaveTooltip =
             ArtOfForging.MOD_ID + ".effect.whirlwind_cleave.tooltip";
 
+    // 骑枪突刺效果（左键满冷却向前穿透突刺造成攻击力 * 词条等级% 伤害；右键架枪冲锋按词条效率与相对速度动量造成爆发穿透伤害）
+    public static final ItemEffect lanceChargeEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":lance_charge");
+    public static final String lanceChargeName =
+            ArtOfForging.MOD_ID + ".effect.lance_charge.name";
+    public static final String lanceChargeTooltip =
+            ArtOfForging.MOD_ID + ".effect.lance_charge.tooltip";
+
+    // 骑枪突刺小词条「奔袭」（挂靠于骑枪突刺主属性条：长按右键冲锋并奔跑时每秒增加 +level% 移速，停止奔跑每秒减少 level% 加成，停止冲锋则移除加成）
+    public static final ItemEffect lanceSprintEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":lance_sprint");
+    public static final String lanceSprintName =
+            ArtOfForging.MOD_ID + ".effect.lance_sprint.name";
+    public static final String lanceSprintTooltip =
+            ArtOfForging.MOD_ID + ".effect.lance_sprint.tooltip";
+
+    // 骑枪突刺小词条「突进」（挂靠于骑枪突刺主属性条，移植自高版本长矛 Lunge 附魔：左键突刺时沿水平视线方向向前突进）
+    public static final ItemEffect lanceLungeEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":lance_lunge");
+    public static final String lanceLungeName =
+            ArtOfForging.MOD_ID + ".effect.lance_lunge.name";
+    public static final String lanceLungeTooltip =
+            ArtOfForging.MOD_ID + ".effect.lance_lunge.tooltip";
+
     // ================= 饰品专属效果 =================
 
     // 额外腰带槽位效果
