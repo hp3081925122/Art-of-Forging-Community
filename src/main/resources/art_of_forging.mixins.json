@@ -7,6 +7,12 @@
     "tetra.ItemModularHandheldAccessor",
     "tetra.ItemModularHandheldMixin"
   ],
+  "client": [
+    "tetra.client.HoloMaterialEffectGuiMixin",
+    "tetra.client.GuiStatBarMixin",
+    "tetra.client.GuiStatIndicatorMixin",
+    "tetra.client.BasicStatSorterMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

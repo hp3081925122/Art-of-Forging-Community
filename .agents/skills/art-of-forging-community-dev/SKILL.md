@@ -30,13 +30,17 @@ description: 开发、维护、修复和扩展 Art of Forging: Community Edition
 - **常见服务端/客户端边界**：
   - `TickEvent.PlayerTickEvent` 必须检查 `event.phase == TickEvent.Phase.END` 并用 `instanceof ServerLevel` 判定，禁止无校验强转 `(ServerLevel)`。
   - 范围查询生物使用 `level.getEntitiesOfClass(LivingEntity.class, ...)`，禁止将 `getEntities(...)` 粗暴强转为 `List<LivingEntity>`。
+- **饰品栏专属词条后缀规范**：
+  - 仅在 Curios 饰品栏生效的词条统一在 `net.acetheeldritchking.art_of_forging.client.CurioEffectDisplayHelper` 中登记，客户端通过 `art_of_forging.effect.curio_suffix` 语言键动态拼接后缀（如中文 `【饰品】`、英文 ` [Curio]`），不在单个词条翻译值里写死后缀，确保外部汉化包与多语言兼容。
+  - 凡新增仅在饰品栏生效的词条，必须同步登记到 `CurioEffectDisplayHelper` 并补齐中英文语言键。
 
 ## 版权与署名保留
 
 - 保留 `LICENSE`（MIT License）以及 `mods.toml`、`README.md` 中对原作者 `AceTheEldritchKing` 及共同作者/贡献者（`MindFaer`、`GamerK`、`meeprdib`、`PeriBooty`、`FaerMinded` 等）的完整署名与致谢。
 
-## 验证命令
+## Git 与验证命令
 
+- **禁止主动推送**：除非开发者明确要求，否则不要主动推送代码到远程仓库（`git push`）。
 - 常规改动验证（不主动打包 JAR）：
   ```powershell
   $env:JAVA_HOME = 'C:\Users\30819\.jdks\ms-17.0.18'

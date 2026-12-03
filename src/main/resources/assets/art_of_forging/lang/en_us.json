@@ -1203,5 +1203,6 @@
 
 	"item.tetra.scroll.otherworldly.details": "§l§nOTHERWORLDLY§r\\n After toying with an abandoned ruined portal, I have managed to find a link between this world and other worlds across this foreign realm of reality.",
 
-	"item.tetra.scroll.true_crucible.details": "§c§l§nThe Crucible§r\\n The Crucible, a powerful blade forged from malice and spite. While a potent weapon on its own, forging it in the same fashion as The Architect did allows the blade to gain esoteric properties, coverting part of it's physical damage into the metaphysical."
+	"item.tetra.scroll.true_crucible.details": "§c§l§nThe Crucible§r\\n The Crucible, a powerful blade forged from malice and spite. While a potent weapon on its own, forging it in the same fashion as The Architect did allows the blade to gain esoteric properties, coverting part of it's physical damage into the metaphysical.",
+	"art_of_forging.effect.curio_suffix": " [Curio]"
 }
