@@ -1,0 +1,61 @@
+{
+  "replace": true,
+  "type": "tetra:basic_major_module",
+  "slots": [
+    "gauntlet/knuckle"
+  ],
+  "improvements": [
+    "tetra:gauntlet/knuckle/",
+    "tetra:shared/"
+  ],
+  "variants": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:gem/",
+        "tetra:bone/",
+        "tetra:skin/"
+      ],
+      "key": "knuckle/",
+      "attributes": {
+        "generic.attack_speed": -1.6
+      },
+      "effects": {
+        "art_of_forging:gauntlet_flurry": [
+          120,
+          4.5
+        ]
+      },
+      "aspects": {
+        "blunt_weapon": 2,
+        "breakable": 2
+      },
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 0.9
+        },
+        "secondaryAttributes": {
+          "generic.attack_speed": -0.05
+        },
+        "durability": 0.9,
+        "integrity": -1,
+        "magicCapacity": 1,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/aof_glyph.png",
+          "textureX": 112,
+          "textureY": 32
+        },
+        "availableTextures": [
+          "default"
+        ],
+        "models": [
+          {
+            "location": "tetra:item/module/gauntlet/knuckle/"
+          }
+        ]
+      }
+    }
+  ]
+}

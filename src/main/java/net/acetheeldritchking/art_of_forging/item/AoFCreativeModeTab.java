@@ -23,8 +23,10 @@ public class AoFCreativeModeTab {
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(AoFRegistry.FORGED_STEEL_INGOT.get()))
                     .title(Component.translatable("creativetab.art_of_forging"))
                     .displayItems((pParameters, pOutput) -> {
-                        // 遗物类基础物品
+                        // 遗物类基础物品、十字章项链与皮革拳套胚件
                         pOutput.accept(AoFRegistry.CURIOUS_ARTIFACT.get());
+                        pOutput.accept(AoFRegistry.CROSS_NECKLACE.get());
+                        pOutput.accept(AoFRegistry.LEATHER_GAUNTLET.get());
 
                         // 金属锭与晶体材料
                         pOutput.accept(AoFRegistry.RESONANT_ALLOY.get());
@@ -64,6 +66,7 @@ public class AoFCreativeModeTab {
                         pOutput.accept(AoFRegistry.EERIE_SHARD.get());
                         pOutput.accept(AoFRegistry.SOUL_EMBER.get());
                         pOutput.accept(AoFRegistry.FRAGMENT_OF_EDEN.get());
+                        pOutput.accept(AoFRegistry.BRUTE_WAR_EMBLEM.get());
 
                     })
                     .build());

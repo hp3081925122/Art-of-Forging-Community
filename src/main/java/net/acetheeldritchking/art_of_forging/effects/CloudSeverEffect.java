@@ -2,6 +2,8 @@ package net.acetheeldritchking.art_of_forging.effects;
 
 import net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats;
 import net.acetheeldritchking.art_of_forging.events.TetraSweepEvent;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackContext;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.acetheeldritchking.art_of_forging.particle.CloudSeverSlashParticleOption;
 import net.acetheeldritchking.art_of_forging.util.AoFDamageTypes;
 import net.minecraft.core.particles.DustParticleOptions;
@@ -100,8 +102,8 @@ public class CloudSeverEffect {
                     0.0D
             );
 
-            // 立即对面前月牙刀光覆盖范围内的敌方生物结算斩击伤害
-            applySlashDamage(serverLevel, attacker, event.getPrimaryTarget(), slashCenter, look, scale, slashDamage);
+            // 立即对面前月牙刀光覆盖范围内的敌方生物结算斩击伤害（附带真实挥砍武器上下文）
+            applySlashDamage(serverLevel, attacker, itemStack, event.getPrimaryTarget(), slashCenter, look, scale, slashDamage);
 
             // 附加高频清脆剑气破风声
             level.playSound(
@@ -122,6 +124,7 @@ public class CloudSeverEffect {
     private static void applySlashDamage(
             ServerLevel serverLevel,
             LivingEntity attacker,
+            ItemStack weaponStack,
             LivingEntity primaryTarget,
             Vec3 slashCenter,
             Vec3 look,
@@ -145,29 +148,32 @@ public class CloudSeverEffect {
         double horizLookLen = horizLook.length();
         Vec3 horizForward = horizLookLen > 1.0E-4D ? horizLook.scale(1.0D / horizLookLen) : Vec3.ZERO;
 
-        for (LivingEntity target : targets) {
-            if (target != primaryTarget && !isInsideSlashArc(target, attackerPos, slashCenter, horizForward, slashRadius)) {
-                continue;
-            }
+        try (TetraWeaponAttackContext.Scope attackScope = TetraWeaponAttackContext.push(
+                attacker, weaponStack, null, TetraWeaponAttackEvent.AttackSource.SWEEP_ABILITY)) {
+            for (LivingEntity target : targets) {
+                if (target != primaryTarget && !isInsideSlashArc(target, attackerPos, slashCenter, horizForward, slashRadius)) {
+                    continue;
+                }
 
-            // 截云使用统一的横扫伤害类型，并清零后恢复原无敌帧，实现穿透无敌帧且不新增无敌帧阻挡连击
-            int previousInvul = target.invulnerableTime;
-            target.invulnerableTime = 0;
-            boolean damaged = target.hurt(damageSource, slashDamage);
-            target.invulnerableTime = previousInvul;
+                // 截云使用统一的横扫伤害类型，并清零后恢复原无敌帧，实现穿透无敌帧且不新增无敌帧阻挡连击
+                int previousInvul = target.invulnerableTime;
+                target.invulnerableTime = 0;
+                boolean damaged = target.hurt(damageSource, slashDamage);
+                target.invulnerableTime = previousInvul;
 
-            if (damaged) {
-                serverLevel.sendParticles(
-                        HIT_SPARK,
-                        target.getX(),
-                        target.getY(0.55D),
-                        target.getZ(),
-                        4,
-                        0.25D,
-                        0.20D,
-                        0.25D,
-                        0.02D
-                );
+                if (damaged) {
+                    serverLevel.sendParticles(
+                            HIT_SPARK,
+                            target.getX(),
+                            target.getY(0.55D),
+                            target.getZ(),
+                            4,
+                            0.25D,
+                            0.20D,
+                            0.25D,
+                            0.02D
+                    );
+                }
             }
         }
     }

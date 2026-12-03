@@ -1,6 +1,7 @@
 package net.acetheeldritchking.art_of_forging.effects;
 
 import net.acetheeldritchking.art_of_forging.capabilities.soulCharge.PlayerSoulChargeProvider;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.acetheeldritchking.art_of_forging.networking.AoFPackets;
 import net.acetheeldritchking.art_of_forging.networking.packet.SoulChargedParticlesS2CPacket;
 import net.minecraft.core.particles.ParticleTypes;
@@ -9,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,13 +17,11 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import se.mickelus.tetra.effect.AbilityUseResult;
 import se.mickelus.tetra.effect.ChargedAbilityEffect;
+import se.mickelus.tetra.items.modular.IModularItem;
 import se.mickelus.tetra.items.modular.ItemModularHandheld;
-import se.mickelus.tetra.items.modular.ModularItem;
 
 import java.util.List;
 
@@ -40,28 +38,21 @@ public class SoulChargedEffect extends ChargedAbilityEffect {
         super(20, 0.15D, 50, 8.0D, soulChargedEffect, TargetRequirement.either, UseAnim.BOW, "raised");
     }
 
-    // 击杀生物时积累灵魂充能层数
+    // 使用带有灵魂充能效果的 Tetra 武器击杀生物时积累灵魂充能层数
     @SubscribeEvent
-    public void onLivingDeathEvent(LivingDeathEvent event) {
-        Entity attackingEntity = event.getSource().getEntity();
+    public void onTetraWeaponKill(TetraWeaponAttackEvent.Kill event) {
+        LivingEntity attacker = event.getAttacker();
+        int level = event.getEffectLevel(soulChargedEffect);
 
-        if (attackingEntity instanceof LivingEntity attacker) {
-            ItemStack heldStack = attacker.getMainHandItem();
+        if (level >= 2 && attacker instanceof Player player) {
+            player.getCapability(PlayerSoulChargeProvider.PLAYER_SOUL_CHARGE).ifPresent(soulCharge -> {
+                soulCharge.addSoulCharge(1);
 
-            if (heldStack.getItem() instanceof ModularItem item) {
-                int level = item.getEffectLevel(heldStack, soulChargedEffect);
-
-                if (level >= 2 && attacker instanceof Player player) {
-                    player.getCapability(PlayerSoulChargeProvider.PLAYER_SOUL_CHARGE).ifPresent(soulCharge -> {
-                        soulCharge.addSoulCharge(1);
-
-                        if (soulCharge.getSoulCharge() >= 5) {
-                            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                                    SoundEvents.BLAZE_HURT, SoundSource.PLAYERS, 1.0F, 0.8F);
-                        }
-                    });
+                if (soulCharge.getSoulCharge() >= 5) {
+                    player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                            SoundEvents.BLAZE_HURT, SoundSource.PLAYERS, 1.0F, 0.8F);
                 }
-            }
+            });
         }
     }
 
@@ -118,54 +109,49 @@ public class SoulChargedEffect extends ChargedAbilityEffect {
         return result;
     }
 
-    // 充能就绪时在服务端为玩家周围生成灵魂火焰粒子
+    // 充能就绪时在服务端为玩家周围生成灵魂火焰粒子（同时兼容主手与副手）
     @SubscribeEvent
     public void onPlayerTickEvent(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player.level() instanceof ServerLevel world)) {
             return;
         }
 
-        ItemStack heldStack = event.player.getMainHandItem();
+        int level = 0;
+        for (ItemStack candidate : new ItemStack[]{event.player.getMainHandItem(), event.player.getOffhandItem()}) {
+            if (candidate.getItem() instanceof IModularItem item && !item.isBroken(candidate)) {
+                level = Math.max(level, item.getEffectLevel(candidate, soulChargedEffect));
+            }
+        }
 
-        if (heldStack.getItem() instanceof ModularItem item) {
-            int level = item.getEffectLevel(heldStack, soulChargedEffect);
-
+        if (level >= 2) {
             double posX = event.player.getX();
             double posY = event.player.getY(0.5D);
             double posZ = event.player.getZ();
 
-            if (level >= 2) {
-                event.player.getCapability(PlayerSoulChargeProvider.PLAYER_SOUL_CHARGE).ifPresent(soulCharge -> {
-                    if (soulCharge.getSoulCharge() >= 5) {
-                        world.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, posX, posY, posZ,
-                                1, 0.5D, 0.5D, 0.5D, 0.0D);
-                    }
-                });
-            }
+            event.player.getCapability(PlayerSoulChargeProvider.PLAYER_SOUL_CHARGE).ifPresent(soulCharge -> {
+                if (soulCharge.getSoulCharge() >= 5) {
+                    world.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, posX, posY, posZ,
+                            1, 0.5D, 0.5D, 0.5D, 0.0D);
+                }
+            });
         }
     }
 
-    // 满层灵魂充能状态下攻击目标时附加灵魂火焰燃烧效果
+    // 满层灵魂充能状态下使用对应 Tetra 武器攻击目标时附加灵魂火焰燃烧效果
     @SubscribeEvent
-    public void onLivingAttackEvent(LivingAttackEvent event) {
-        Entity attackingEntity = event.getSource().getEntity();
-        LivingEntity target = event.getEntity();
+    public void onTetraWeaponAttack(TetraWeaponAttackEvent.Attack event) {
+        LivingEntity attacker = event.getAttacker();
+        LivingEntity target = event.getTarget();
 
-        if (attackingEntity instanceof LivingEntity attacker) {
-            ItemStack heldStack = attacker.getMainHandItem();
+        int level = event.getEffectLevel(soulChargedEffect);
+        int seconds = level * 2;
 
-            if (heldStack.getItem() instanceof ModularItem item) {
-                float level = item.getEffectLevel(heldStack, soulChargedEffect);
-                int seconds = (int) (level * 2);
-
-                if (level >= 2 && attacker instanceof Player player) {
-                    player.getCapability(PlayerSoulChargeProvider.PLAYER_SOUL_CHARGE).ifPresent(soulCharge -> {
-                        if (soulCharge.getSoulCharge() >= 5) {
-                            igniteWithSoulFlame(target, seconds);
-                        }
-                    });
+        if (level >= 2 && attacker instanceof Player player) {
+            player.getCapability(PlayerSoulChargeProvider.PLAYER_SOUL_CHARGE).ifPresent(soulCharge -> {
+                if (soulCharge.getSoulCharge() >= 5) {
+                    igniteWithSoulFlame(target, seconds);
                 }
-            }
+            });
         }
     }
 

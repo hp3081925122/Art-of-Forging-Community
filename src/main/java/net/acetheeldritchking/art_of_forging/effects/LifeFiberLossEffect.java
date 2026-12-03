@@ -1,13 +1,10 @@
 package net.acetheeldritchking.art_of_forging.effects;
 
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import se.mickelus.tetra.items.modular.ModularItem;
 
 import static net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats.*;
 
@@ -16,28 +13,19 @@ import static net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats.*
  */
 public class LifeFiberLossEffect {
     /**
-     * 监听生物死亡事件，击杀者主手持有该效果时授予状态增益。
+     * 监听 Tetra 武器击杀事件，实际击杀武器带有该效果时授予攻击者状态增益。
      */
     @SubscribeEvent
-    public void onLivingDeathEvent(LivingDeathEvent event) {
-        Entity attackingEntity = event.getSource().getEntity();
+    public void onTetraWeaponKill(TetraWeaponAttackEvent.Kill event) {
+        LivingEntity attacker = event.getAttacker();
+        // 赋予药水效果的等级
+        int level = event.getEffectLevel(lifeFiberLoss);
+        // 药水效果持续秒数
+        int eff = (int) event.getEffectEfficiency(lifeFiberLoss);
 
-        // 仅处理由生物造成的击杀，并检查其主手物品
-        if (attackingEntity instanceof LivingEntity attacker) {
-            ItemStack heldStack = attacker.getMainHandItem();
-
-            // 检查主手物品是否为模块化物品并读取生命纤维流失效果参数
-            if (heldStack.getItem() instanceof ModularItem item) {
-                // 赋予药水效果的等级
-                int level = item.getEffectLevel(heldStack, lifeFiberLoss);
-                // 药水效果持续秒数
-                int eff = (int) item.getEffectEfficiency(heldStack, lifeFiberLoss);
-
-                // 效果等级有效时，在生物死亡时为攻击者添加增益状态
-                if (level > 0) {
-                    grantEffects(attacker, eff, level);
-                }
-            }
+        // 效果等级有效时，在生物死亡时为攻击者添加增益状态
+        if (level > 0) {
+            grantEffects(attacker, eff, level);
         }
     }
 

@@ -1,0 +1,90 @@
+{
+  "replace": true,
+  "type": "tetra:multi_major_module",
+  "slots": [
+    "double/head_left"
+  ],
+  "slotSuffixes": [
+    "_left"
+  ],
+  "improvements": [
+    "tetra:double/whirlwind_greataxe/",
+    "tetra:double/shared_head/",
+    "tetra:double/shared/",
+    "tetra:shared/"
+  ],
+  "variants": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:gem/",
+        "tetra:bone/"
+      ],
+      "key": "whirlwind_greataxe/",
+      "attributes": {
+        "generic.attack_damage": 1.5,
+        "generic.attack_speed": -1.45
+      },
+      "aspects": {
+        "block_breaker": 2,
+        "edged_weapon": 2,
+        "breakable": 2
+      },
+      "effects": {
+        "shieldbreaker": 1,
+        "art_of_forging:whirlwind_cleave": [
+          85,
+          3.35
+        ]
+      },
+      "durability": -15,
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 1.45
+        },
+        "secondaryAttributes": {
+          "generic.attack_damage": 0.15,
+          "generic.attack_speed": -0.1
+        },
+        "tools": {
+          "axe_dig": [
+            1,
+            1
+          ],
+          "axe_strip": [
+            1,
+            1
+          ],
+          "axe_scrape": [
+            1,
+            1
+          ],
+          "axe_wax_off": [
+            1,
+            1
+          ]
+        },
+        "durability": 0.95,
+        "integrity": -2,
+        "magicCapacity": 1.1,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/aof_glyph.png",
+          "textureX": 144,
+          "textureY": 32
+        },
+        "availableTextures": [
+          "crude",
+          "metal",
+          "shiny"
+        ],
+        "models": [
+          {
+            "location": "tetra:item/module/double/head/whirlwind_greataxe/"
+          }
+        ]
+      }
+    }
+  ]
+}

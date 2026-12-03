@@ -78,10 +78,12 @@ public final class AoFEffectClientStats {
         registerIntegerBar(nanoFusedEffect, nanoFusedName, nanoFusedTooltip);
         registerIntegerBar(beheadingEffect, beheadingName, beheadingTooltip);
         registerStaticTooltipBar(soulChargedEffect, soulChargedName, soulChargedTooltip);
-        registerIntegerBar(sonicShockEffect, sonicShockName, sonicShockTooltip);
+        registerPercentageBar(sonicShockEffect, sonicShockName, sonicShockTooltip, 250);
         registerStaticTooltipBar(conqueringEffect, conqueringName, conqueringTooltip);
         registerStaticTooltipBar(subjugationEffect, subjugationName, subjugationTooltip);
         registerIntegerBar(goliathSlayerEffect, goliathSlayerName, goliathSlayerTooltip);
+        registerGauntletFlurryBar();
+        registerWhirlwindCleaveBar();
 
         // ==================== 7 个饰品专属内置词条（由 GuiStatBarMixin 自动追加【饰品】后缀） ====================
         registerIntegerBar(flameProtectionEffect, flameProtectionName, flameProtectionTooltip);
@@ -92,10 +94,24 @@ public final class AoFEffectClientStats {
         registerIntegerBar(hasteInfusedEffect, hasteInfusedName, hasteInfusedTooltip);
         registerIntegerBar(thirdSightEffect, thirdSightName, thirdSightTooltip);
 
+        // ==================== 12 个十字章项链状态效果免疫词条（自动追加【饰品】后缀） ====================
+        registerStaticTooltipBar(slownessImmunityEffect, slownessImmunityName, slownessImmunityTooltip);
+        registerStaticTooltipBar(miningFatigueImmunityEffect, miningFatigueImmunityName, miningFatigueImmunityTooltip);
+        registerStaticTooltipBar(weaknessImmunityEffect, weaknessImmunityName, weaknessImmunityTooltip);
+        registerStaticTooltipBar(nauseaImmunityEffect, nauseaImmunityName, nauseaImmunityTooltip);
+        registerStaticTooltipBar(badOmenImmunityEffect, badOmenImmunityName, badOmenImmunityTooltip);
+        registerStaticTooltipBar(witherImmunityEffect, witherImmunityName, witherImmunityTooltip);
+        registerStaticTooltipBar(poisonImmunityEffect, poisonImmunityName, poisonImmunityTooltip);
+        registerStaticTooltipBar(hungerImmunityEffect, hungerImmunityName, hungerImmunityTooltip);
+        registerStaticTooltipBar(blindnessImmunityEffect, blindnessImmunityName, blindnessImmunityTooltip);
+        registerStaticTooltipBar(levitationImmunityEffect, levitationImmunityName, levitationImmunityTooltip);
+        registerStaticTooltipBar(darknessImmunityEffect, darknessImmunityName, darknessImmunityTooltip);
+        registerStaticTooltipBar(wanFaBuQinImmunityEffect, wanFaBuQinImmunityName, wanFaBuQinImmunityTooltip);
+
         // ==================== 挂靠于主属性条的小词条指示器 ====================
         registerStatIndicators();
 
-        LOGGER.info("Registered 35 built-in Art of Forging Tetra stat bars and sweeping sub-trait indicators");
+        LOGGER.info("Registered 48 built-in Art of Forging Tetra stat bars and sweeping sub-trait indicators");
     }
 
     /**
@@ -123,8 +139,19 @@ public final class AoFEffectClientStats {
                 new StatGetterEffectLevel(mountainCleaveEffect, 1.0),
                 new TooltipGetterMountainCleave()
         );
+        GuiStatIndicator advancedSweepingIndicator = new GuiStatIndicator(
+                0,
+                0,
+                advancedSweepingName,
+                64,
+                0,
+                holoSheet,
+                new StatGetterEffectLevel(advancedSweepingEffect, 1.0),
+                new TooltipGetterNone(advancedSweepingTooltip)
+        );
         appendIndicator(GuiStats.sweeping, cloudSeverIndicator);
         appendIndicator(GuiStats.sweeping, mountainCleaveIndicator);
+        appendIndicator(GuiStats.sweeping, advancedSweepingIndicator);
     }
 
     private static void appendIndicator(GuiStatBar statBar, GuiStatIndicator indicator) {
@@ -137,6 +164,22 @@ public final class AoFEffectClientStats {
         }
         merged[oldLen] = indicator;
         accessor.artOfForging$setIndicators(merged);
+    }
+
+    /**
+     * 注册百分比显示的单整数参数提示词条统计栏（例如攻击力倍率词条，显示为 N%）。
+     */
+    private static void registerPercentageBar(ItemEffect effect, String nameKey, String tooltipKey, double max) {
+        registerDualBar(() -> {
+            StatGetterEffectLevel statGetter = new StatGetterEffectLevel(effect, 1);
+            return new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    nameKey, 0, max, false, false, false,
+                    statGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterInteger(tooltipKey, statGetter)
+            );
+        });
     }
 
     /**
@@ -171,6 +214,62 @@ public final class AoFEffectClientStats {
                             tooltipKey,
                             StatsHelper.withStats(levelGetter, efficiencyGetter),
                             StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.noDecimal)
+                    )
+            );
+        });
+    }
+
+    /**
+     * 注册拳风连击专属统计栏：主标签以百分比展示攻击倍率（0%~250%），悬停同时显示倍率与小数拳风射程，
+     * 并挂靠「冲拳（gauntlet_dash）」小词条指示器。
+     */
+    private static void registerGauntletFlurryBar() {
+        ResourceLocation holoSheet = new ResourceLocation(ArtOfForging.MOD_ID, "textures/gui/holo.png");
+        registerDualBar(() -> {
+            StatGetterEffectLevel levelGetter = new StatGetterEffectLevel(gauntletFlurryEffect, 1);
+            StatGetterEffectEfficiency efficiencyGetter = new StatGetterEffectEfficiency(gauntletFlurryEffect, 1.0D);
+            GuiStatBar bar = new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    gauntletFlurryName, 0, 250, false, false, false,
+                    levelGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterMultiValue(
+                            gauntletFlurryTooltip,
+                            StatsHelper.withStats(levelGetter, efficiencyGetter),
+                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.oneDecimal)
+                    )
+            );
+            GuiStatIndicator dashIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    gauntletDashName,
+                    56,
+                    0,
+                    holoSheet,
+                    new StatGetterEffectLevel(gauntletDashEffect, 1.0),
+                    new TooltipGetterGauntletDash()
+            );
+            appendIndicator(bar, dashIndicator);
+            return bar;
+        });
+    }
+
+    /**
+     * 注册旋风斩专属统计栏：主标签以百分比展示每圈回旋伤害倍率（0%~200%），悬停同时显示倍率与旋风半径。
+     */
+    private static void registerWhirlwindCleaveBar() {
+        registerDualBar(() -> {
+            StatGetterEffectLevel levelGetter = new StatGetterEffectLevel(whirlwindCleaveEffect, 1);
+            StatGetterEffectEfficiency efficiencyGetter = new StatGetterEffectEfficiency(whirlwindCleaveEffect, 1.0D);
+            return new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    whirlwindCleaveName, 0, 200, false, false, false,
+                    levelGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterMultiValue(
+                            whirlwindCleaveTooltip,
+                            StatsHelper.withStats(levelGetter, efficiencyGetter),
+                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.oneDecimal)
                     )
             );
         });

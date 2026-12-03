@@ -1,0 +1,15 @@
+{
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:entities/piglin_brute"
+    },
+    {
+      "condition": "minecraft:random_chance_with_looting",
+      "chance": 0.5,
+      "looting_multiplier": 0.25
+    }
+  ],
+  "type": "art_of_forging:add_to_table",
+  "loot_table": "art_of_forging:entities/brute_war_emblem"
+}

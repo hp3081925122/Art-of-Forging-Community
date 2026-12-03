@@ -1,0 +1,25 @@
+{
+  "replace": true,
+  "slots": [
+    "necklace/pendant"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 96,
+    "textureY": 32
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:bone/"
+      ],
+      "moduleKey": "necklace/cross_pendant",
+      "moduleVariant": "cross_pendant/"
+    }
+  ]
+}

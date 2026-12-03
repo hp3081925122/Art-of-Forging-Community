@@ -6,6 +6,8 @@ import net.acetheeldritchking.art_of_forging.item.custom.LifeFiberItem;
 import net.acetheeldritchking.art_of_forging.item.custom.SigilOfEdenItem;
 import net.acetheeldritchking.art_of_forging.item.custom.SourceTooltipItem;
 import net.acetheeldritchking.art_of_forging.item.modular.ModularArtifact;
+import net.acetheeldritchking.art_of_forging.item.modular.ModularGauntletItem;
+import net.acetheeldritchking.art_of_forging.item.modular.ModularNecklace;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.registries.DeferredRegister;
@@ -23,6 +25,22 @@ public class AoFRegistry {
 
     /** 模块化饰件，支持在加工台上装配自定义饰品模块 */
     public static final RegistryObject<Item> MODULAR_ARTIFACT = ITEMS.register(ModularArtifact.identifier, ModularArtifact::new);
+
+    /** 模块化项链（十字章项链），支持在加工台上装配绳结、十字章吊坠及多种状态效果免疫改进 */
+    public static final RegistryObject<Item> MODULAR_NECKLACE = ITEMS.register(ModularNecklace.identifier, ModularNecklace::new);
+
+    /** 普通十字章项链胚件，放入 Tetra 加工台后通过 replacement 转化为模块化十字章项链 */
+    public static final RegistryObject<Item> CROSS_NECKLACE = ITEMS.register("cross_necklace",
+            () -> new SourceTooltipItem(new Item.Properties().stacksTo(1),
+                    "tooltip.art_of_forging.cross_necklace.usage"));
+
+    /** 模块化拳套武器，支持在加工台上改装拳面与护腕，并支持第一/第三人称 3D 渲染与双持蓄力连拳 */
+    public static final RegistryObject<Item> MODULAR_GAUNTLET = ITEMS.register(ModularGauntletItem.identifier, ModularGauntletItem::new);
+
+    /** 普通皮革拳套胚件，放入 Tetra 加工台后通过 replacement 转化为模块化拳套 */
+    public static final RegistryObject<Item> LEATHER_GAUNTLET = ITEMS.register("leather_gauntlet",
+            () -> new SourceTooltipItem(new Item.Properties().stacksTo(1),
+                    "tooltip.art_of_forging.leather_gauntlet.usage"));
 
     /** 奇异饰件，作为模块化饰件或饰品改造的基础胚件 */
     public static final RegistryObject<Item> CURIOUS_ARTIFACT = ITEMS.register("curious_artifact",
@@ -207,4 +225,11 @@ public class AoFRegistry {
             () -> new SourceTooltipItem(new Item.Properties().
                     rarity(Rarity.RARE).stacksTo(16),
                     "tooltip.art_of_forging.fragment_of_eden.source"));
+
+    /** 蛮兵战纹，击杀猪灵蛮兵掉落的稀有战利品，用于合成旋风巨斧蓝图卷轴 */
+    public static RegistryObject<Item> BRUTE_WAR_EMBLEM = ITEMS.register("brute_war_emblem",
+            () -> new SourceTooltipItem(new Item.Properties().
+                    rarity(Rarity.RARE).fireResistant(),
+                    "tooltip.art_of_forging.brute_war_emblem.source",
+                    "tooltip.art_of_forging.brute_war_emblem.usage"));
 }

@@ -1,0 +1,24 @@
+{
+  "replace": true,
+  "slots": [
+    "necklace/knots"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 80,
+    "textureY": 32
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:fibre/",
+        "tetra:skin/",
+        "tetra:fabric/"
+      ],
+      "moduleKey": "necklace/knots",
+      "moduleVariant": "knots/"
+    }
+  ]
+}

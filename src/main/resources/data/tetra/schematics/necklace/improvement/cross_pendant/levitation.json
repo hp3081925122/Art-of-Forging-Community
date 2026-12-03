@@ -1,0 +1,43 @@
+{
+  "replace": true,
+  "slots": [
+    "necklace/pendant"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "improvement",
+  "rarity": "temporary",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 96,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:module",
+        "module": "necklace/cross_pendant"
+      },
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetra:improvement",
+          "improvement": "cross_pendant/levitation"
+        }
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:shulker_shell"
+        ],
+        "count": 1
+      },
+      "improvements": {
+        "cross_pendant/levitation": 0
+      }
+    }
+  ]
+}

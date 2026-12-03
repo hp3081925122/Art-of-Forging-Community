@@ -1,0 +1,21 @@
+[
+  {
+    "predicate": {
+      "items": [
+        "art_of_forging:cross_necklace"
+      ]
+    },
+    "item": "art_of_forging:modular_necklace",
+    "modules": {
+      "necklace/knots": [
+        "necklace/knots",
+        "knots/string"
+      ],
+      "necklace/pendant": [
+        "necklace/cross_pendant",
+        "cross_pendant/iron"
+      ]
+    },
+    "improvements": {}
+  }
+]

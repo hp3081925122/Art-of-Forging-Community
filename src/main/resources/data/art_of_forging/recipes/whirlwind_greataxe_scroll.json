@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " g ",
+    "pap",
+    " e "
+  ],
+  "key": {
+    "g": {
+      "item": "minecraft:gold_ingot"
+    },
+    "p": {
+      "item": "minecraft:paper"
+    },
+    "a": {
+      "item": "minecraft:iron_axe"
+    },
+    "e": {
+      "item": "art_of_forging:brute_war_emblem"
+    }
+  },
+  "result": {
+    "item": "tetra:scroll_rolled",
+    "count": 1,
+    "nbt": {
+      "BlockEntityTag": {
+        "data": [
+          {
+            "key": "double/whirlwind_greataxe/whirlwind_greataxe",
+            "details": "whirlwind_greataxe",
+            "intricate": false,
+            "material": 1,
+            "ribbon": "ebf4ff",
+            "glyphs": [
+              6,
+              12,
+              3,
+              10
+            ],
+            "schematics": [
+              "tetra:double/whirlwind_greataxe/whirlwind_greataxe"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

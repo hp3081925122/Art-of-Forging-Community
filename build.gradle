@@ -161,3 +161,47 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
+
+// 仅开发环境同步 I18n 的 Tetra 简体中文汉化资源包（独立于 src/main/resources，不会打入模组 JAR）
+tasks.register('syncDevTetraLangPack') {
+    def srcPackDir = project.file('dev-resourcepacks/i18n-tetra-zh_cn')
+    def targetPackDir = project.file('run/resourcepacks/i18n-tetra-zh_cn')
+    def optionsFile = project.file('run/options.txt')
+    def packId = 'file/i18n-tetra-zh_cn'
+
+    onlyIf { srcPackDir.exists() }
+
+    doLast {
+        project.sync {
+            from srcPackDir
+            into targetPackDir
+        }
+
+        // 仅在首次启动（options.txt 不存在或仍为默认 resourcePacks:[]）时自动启用，避免覆盖开发者手动开关状态
+        if (!optionsFile.exists()) {
+            optionsFile.parentFile.mkdirs()
+            optionsFile.setText(
+                    "version:3465\nresourcePacks:[\"vanilla\",\"mod_resources\",\"${packId}\"]\nlang:zh_cn\n",
+                    'UTF-8'
+            )
+        } else {
+            def lines = optionsFile.getText('UTF-8').readLines()
+            boolean changed = false
+            def updated = lines.collect { line ->
+                if (line.trim() == 'resourcePacks:[]') {
+                    changed = true
+                    return "resourcePacks:[\"vanilla\",\"mod_resources\",\"${packId}\"]"
+                }
+                return line
+            }
+            if (changed) {
+                optionsFile.setText(updated.join(System.lineSeparator()) + System.lineSeparator(), 'UTF-8')
+            }
+        }
+    }
+}
+
+// 启动开发客户端或生成 IDE 运行配置时自动同步开发期汉化资源包
+tasks.matching { it.name in ['prepareRunClient', 'genIntellijRuns', 'genEclipseRuns'] }.configureEach {
+    dependsOn tasks.named('syncDevTetraLangPack')
+}

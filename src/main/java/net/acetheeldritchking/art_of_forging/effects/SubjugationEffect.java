@@ -2,6 +2,7 @@ package net.acetheeldritchking.art_of_forging.effects;
 
 import net.acetheeldritchking.art_of_forging.capabilities.subjugation.PlayerSubjugationProvider;
 import net.acetheeldritchking.art_of_forging.effects.potion.PotionEffects;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,19 +11,17 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import se.mickelus.tetra.effect.AbilityUseResult;
 import se.mickelus.tetra.effect.ChargedAbilityEffect;
+import se.mickelus.tetra.items.modular.IModularItem;
 import se.mickelus.tetra.items.modular.ItemModularHandheld;
-import se.mickelus.tetra.items.modular.ModularItem;
 
 import static net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats.*;
 
@@ -38,31 +37,25 @@ public class SubjugationEffect extends ChargedAbilityEffect {
         super(20, 0.15D, 100, 1.0D, subjugationEffect, TargetRequirement.entity, UseAnim.SPEAR, "raised");
     }
 
-    // 攻击命中生物时累加镇压层数，叠满 10 层时给目标施加锁定状态
+    // 攻击命中生物时依据实际攻击武器累加镇压层数，叠满 10 层时给目标施加锁定状态
     @SubscribeEvent
-    public void onLivingAttackEvent(LivingDamageEvent event) {
-        Entity attackingEntity = event.getSource().getEntity();
-        LivingEntity target = event.getEntity();
+    public void onTetraWeaponDamage(TetraWeaponAttackEvent.Damage event) {
+        LivingEntity attacker = event.getAttacker();
+        LivingEntity target = event.getTarget();
 
-        if (attackingEntity instanceof LivingEntity attacker) {
-            ItemStack heldStack = attacker.getMainHandItem();
+        // 获取实际攻击武器上的镇压等级与状态持续秒数
+        int level = event.getEffectLevel(subjugationEffect);
+        int eff = (int) event.getEffectEfficiency(subjugationEffect);
 
-            if (heldStack.getItem() instanceof ModularItem item) {
-                // 获取镇压等级与状态持续秒数
-                int level = item.getEffectLevel(heldStack, subjugationEffect);
-                int eff = (int) item.getEffectEfficiency(heldStack, subjugationEffect);
+        if (level > 0 && !attacker.level().isClientSide() && attacker instanceof Player player) {
+            player.getCapability(PlayerSubjugationProvider.PLAYER_SUBJUGATION).ifPresent(subjugation -> {
+                subjugation.addSubjugation(1);
 
-                if (level > 0 && !attacker.level().isClientSide() && attacker instanceof Player player) {
-                    player.getCapability(PlayerSubjugationProvider.PLAYER_SUBJUGATION).ifPresent(subjugation -> {
-                        subjugation.addSubjugation(1);
-
-                        if (subjugation.getSubjugation() == 10) {
-                            target.addEffect(new MobEffectInstance(PotionEffects.TARGETED.get(), eff * 20, 0,
-                                    false, false, true));
-                        }
-                    });
+                if (subjugation.getSubjugation() == 10) {
+                    target.addEffect(new MobEffectInstance(PotionEffects.TARGETED.get(), eff * 20, 0,
+                            false, false, true));
                 }
-            }
+            });
         }
     }
 
@@ -116,30 +109,31 @@ public class SubjugationEffect extends ChargedAbilityEffect {
         return result;
     }
 
-    // 镇压层数叠满时在服务端为玩家周围生成绯红孢子提示粒子
+    // 镇压层数叠满时在服务端为玩家周围生成绯红孢子提示粒子（同时兼容主手与副手）
     @SubscribeEvent
     public void onPlayerTickEvent(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player.level() instanceof ServerLevel world)) {
             return;
         }
 
-        ItemStack heldStack = event.player.getMainHandItem();
+        int level = 0;
+        for (ItemStack candidate : new ItemStack[]{event.player.getMainHandItem(), event.player.getOffhandItem()}) {
+            if (candidate.getItem() instanceof IModularItem item && !item.isBroken(candidate)) {
+                level = Math.max(level, item.getEffectLevel(candidate, subjugationEffect));
+            }
+        }
 
-        if (heldStack.getItem() instanceof ModularItem item) {
-            int level = item.getEffectLevel(heldStack, subjugationEffect);
-
+        if (level >= 2) {
             double posX = event.player.getX();
             double posY = event.player.getY(0.5D);
             double posZ = event.player.getZ();
 
-            if (level >= 2) {
-                event.player.getCapability(PlayerSubjugationProvider.PLAYER_SUBJUGATION).ifPresent(subjugation -> {
-                    if (subjugation.getSubjugation() >= 10) {
-                        world.sendParticles(ParticleTypes.CRIMSON_SPORE, posX, posY, posZ,
-                                1, 0.1D, 0.1D, 0.1D, 0.0D);
-                    }
-                });
-            }
+            event.player.getCapability(PlayerSubjugationProvider.PLAYER_SUBJUGATION).ifPresent(subjugation -> {
+                if (subjugation.getSubjugation() >= 10) {
+                    world.sendParticles(ParticleTypes.CRIMSON_SPORE, posX, posY, posZ,
+                            1, 0.1D, 0.1D, 0.1D, 0.0D);
+                }
+            });
         }
     }
 

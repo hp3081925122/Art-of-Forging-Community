@@ -1,0 +1,22 @@
+{
+  "replace": true,
+  "slots": [
+    "gauntlet/socket"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "minor",
+  "glyph": {
+    "textureX": 80,
+    "textureY": 112
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:socket/"
+      ],
+      "moduleKey": "gauntlet/socket",
+      "moduleVariant": "gauntlet_socket/",
+      "experienceFactor": 1
+    }
+  ]
+}

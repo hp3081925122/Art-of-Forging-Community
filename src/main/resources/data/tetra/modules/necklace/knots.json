@@ -1,0 +1,35 @@
+{
+  "replace": true,
+  "type": "tetra:basic_major_module",
+  "slots": [
+    "necklace/knots"
+  ],
+  "renderLayer": "lower",
+  "improvements": [],
+  "variants": [
+    {
+      "materials": [
+        "tetra:fibre/",
+        "tetra:skin/",
+        "tetra:fabric/"
+      ],
+      "key": "knots/",
+      "extract": {
+        "integrity": 1,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/aof_glyph.png",
+          "textureX": 80,
+          "textureY": 32
+        },
+        "availableTextures": [
+          "default"
+        ],
+        "models": [
+          {
+            "location": "tetra:item/module/necklace/knots/"
+          }
+        ]
+      }
+    }
+  ]
+}

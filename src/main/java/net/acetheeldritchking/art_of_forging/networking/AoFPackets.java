@@ -1,8 +1,12 @@
 package net.acetheeldritchking.art_of_forging.networking;
 
 import net.acetheeldritchking.art_of_forging.ArtOfForging;
+import net.acetheeldritchking.art_of_forging.networking.packet.GauntletActionS2CPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.GauntletHoldC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.LifeStealParticlesS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.SoulChargedParticlesS2CPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindHoldC2SPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindStateS2CPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -58,12 +62,47 @@ public class AoFPackets {
                 .encoder(SoulChargedParticlesS2CPacket::toBytes)
                 .consumerMainThread(SoulChargedParticlesS2CPacket::handle)
                 .add();
+
+        // 注册拳套长按左键状态上报数据包（客户端 -> 服务端）
+        net.messageBuilder(GauntletHoldC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(GauntletHoldC2SPacket::new)
+                .encoder(GauntletHoldC2SPacket::toBytes)
+                .consumerMainThread(GauntletHoldC2SPacket::handle)
+                .add();
+
+        // 注册拳套蓄力与出拳动作同步数据包（服务端 -> 客户端）
+        net.messageBuilder(GauntletActionS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(GauntletActionS2CPacket::new)
+                .encoder(GauntletActionS2CPacket::toBytes)
+                .consumerMainThread(GauntletActionS2CPacket::handle)
+                .add();
+
+        // 注册旋风斩长按右键状态上报数据包（客户端 -> 服务端）
+        net.messageBuilder(WhirlwindHoldC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(WhirlwindHoldC2SPacket::new)
+                .encoder(WhirlwindHoldC2SPacket::toBytes)
+                .consumerMainThread(WhirlwindHoldC2SPacket::handle)
+                .add();
+
+        // 注册旋风斩旋转状态广播数据包（服务端 -> 客户端）
+        net.messageBuilder(WhirlwindStateS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(WhirlwindStateS2CPacket::new)
+                .encoder(WhirlwindStateS2CPacket::toBytes)
+                .consumerMainThread(WhirlwindStateS2CPacket::handle)
+                .add();
     }
 
     /**
      * 通过网络通道发送数据包（当前内部实际向服务端方向发送）。
      */
     public static <MSG> void sendToClient(MSG message) {
+        INSTANCE.sendToServer(message);
+    }
+
+    /**
+     * 从客户端向服务端发送数据包。
+     */
+    public static <MSG> void sendToServer(MSG message) {
         INSTANCE.sendToServer(message);
     }
 
@@ -79,5 +118,12 @@ public class AoFPackets {
      */
     public static <MGS> void sendToEntity(MGS message, LivingEntity entity) {
         INSTANCE.send(PacketDistributor.TRACKING_ENTITY.with(() -> entity), message);
+    }
+
+    /**
+     * 向正在追踪指定生物实体的客户端及该实体自身发送数据包。
+     */
+    public static <MSG> void sendToTrackingAndSelf(MSG message, LivingEntity entity) {
+        INSTANCE.send(PacketDistributor.TRACKING_ENTITY_AND_SELF.with(() -> entity), message);
     }
 }

@@ -23,7 +23,7 @@
     },
     "experienceCost": 10,
     "effects": {
-        "art_of_forging:sonic_shock": 10,
+        "art_of_forging:sonic_shock": 100,
         "sculkTaint": [ 0, 0 ],
         "intuit": 2
     }

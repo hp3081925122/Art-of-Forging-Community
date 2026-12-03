@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "art_of_forging:item/brute_war_emblem"
+  }
+}

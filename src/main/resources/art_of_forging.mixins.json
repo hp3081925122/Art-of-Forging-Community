@@ -4,17 +4,30 @@
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_17",
   "mixins": [
+    "minecraft.PotionBrewingAccessor",
+    "tetra.DataStoreMixin",
     "tetra.ItemModularHandheldAccessor",
     "tetra.ItemModularHandheldMixin",
+    "tetra.ItemModularHandheldSweepMixin",
+    "tetra.TruesweepPacketMixin",
+    "tetra.ItemEffectHandlerSweepMixin",
     "tetra.BaseSchematicMixin",
+    "tetra.ConfigSchematicMixin",
     "tetra.RemoveSchematicMixin",
+    "tetra.RepairSchematicMixin",
+    "tetra.CleanseSchematicMixin",
     "tetra.WorkbenchTileMixin",
     "tetra.AbstractWorkbenchBlockMixin",
     "tetra.PropertyHelperMixin",
-    "tetra.SweepingEffectMixin"
+    "tetra.SweepingEffectMixin",
+    "tetra.CritEffectMixin",
+    "tetra.ReachingEffectMixin",
+    "tetra.ThrownModularItemEntityMixin"
   ],
   "client": [
+    "tetra.client.HoloMaterialDetailGuiMixin",
     "tetra.client.HoloMaterialEffectGuiMixin",
+    "tetra.client.ItemModuleMixin",
     "tetra.client.GuiStatBarMixin",
     "tetra.client.GuiStatIndicatorMixin",
     "tetra.client.BasicStatSorterMixin",
@@ -24,6 +37,8 @@
     "tetra.client.ToolRequirementGuiMixin",
     "tetra.client.GuiExperienceMixin",
     "tetra.client.CraftButtonGuiMixin",
+    "tetra.client.WorkbenchScreenMixin",
+    "tetra.client.SchemaSlotGuiMixin",
     "tetra.client.GuiTextureAccessor",
     "tetra.client.GuiStringAccessor",
     "tetra.client.GuiStatBarAccessor",
@@ -47,7 +62,10 @@
     "tetra.client.StatGetterEffectLevelAccessor",
     "tetra.client.StatGetterEffectEfficiencyAccessor",
     "tetra.client.HoloSortButtonMixin",
-    "tetra.client.HoloSortPopoverMixin"
+    "tetra.client.HoloSortPopoverMixin",
+    "client.HumanoidModelMixin",
+    "client.ItemInHandLayerMixin",
+    "client.ItemInHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

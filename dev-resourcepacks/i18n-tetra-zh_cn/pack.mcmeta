@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "仅开发环境：I18n Tetra 简体中文汉化（不打包进 JAR）"
+  }
+}

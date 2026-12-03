@@ -2,6 +2,8 @@ package net.acetheeldritchking.art_of_forging.effects;
 
 import net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats;
 import net.acetheeldritchking.art_of_forging.events.TetraSweepEvent;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackContext;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.acetheeldritchking.art_of_forging.particle.EarthquakeBlockParticleOption;
 import net.acetheeldritchking.art_of_forging.particle.MountainCleaveSlashParticleOption;
 import net.acetheeldritchking.art_of_forging.util.AoFDamageTypes;
@@ -93,7 +95,7 @@ public class MountainCleaveEffect {
 
         DISPATCHING.set(Boolean.TRUE);
         try {
-            triggerMountainCleave(serverLevel, attacker, event.getRange(), cleaveDamage);
+            triggerMountainCleave(serverLevel, attacker, itemStack.copy(), event.getRange(), cleaveDamage);
         } finally {
             DISPATCHING.set(Boolean.FALSE);
         }
@@ -102,6 +104,7 @@ public class MountainCleaveEffect {
     private static void triggerMountainCleave(
             ServerLevel serverLevel,
             LivingEntity attacker,
+            ItemStack weaponSnapshot,
             double sweepRange,
             float cleaveDamage
     ) {
@@ -158,7 +161,7 @@ public class MountainCleaveEffect {
                 if (attacker.isRemoved() || attacker.level() != serverLevel) {
                     return;
                 }
-                executeWaveStep(serverLevel, attacker, originPos, forward, right, yaw, waveIndex, cleaveDamage, hitEntityIds);
+                executeWaveStep(serverLevel, attacker, weaponSnapshot, originPos, forward, right, yaw, waveIndex, cleaveDamage, hitEntityIds);
             };
             if (step == 0) {
                 waveTask.run();
@@ -171,6 +174,7 @@ public class MountainCleaveEffect {
     private static void executeWaveStep(
             ServerLevel serverLevel,
             LivingEntity attacker,
+            ItemStack weaponSnapshot,
             Vec3 originPos,
             Vec3 forward,
             Vec3 right,
@@ -285,35 +289,38 @@ public class MountainCleaveEffect {
         }
 
         DamageSource damageSource = AoFDamageTypes.sweeping(attacker);
-        for (LivingEntity target : targets) {
-            hitEntityIds.add(target.getId());
+        try (TetraWeaponAttackContext.Scope attackScope = TetraWeaponAttackContext.push(
+                attacker, weaponSnapshot, null, TetraWeaponAttackEvent.AttackSource.SWEEP_ABILITY)) {
+            for (LivingEntity target : targets) {
+                hitEntityIds.add(target.getId());
 
-            // 暂存并绕开同 tick 横扫无敌帧，防止近处目标被主横扫无敌帧吞掉劈山伤害
-            int prevInvul = target.invulnerableTime;
-            target.invulnerableTime = 0;
-            boolean damaged = target.hurt(damageSource, cleaveDamage);
-            target.invulnerableTime = Math.max(prevInvul, target.invulnerableTime);
+                // 暂存并绕开同 tick 横扫无敌帧，防止近处目标被主横扫无敌帧吞掉劈山伤害
+                int prevInvul = target.invulnerableTime;
+                target.invulnerableTime = 0;
+                boolean damaged = target.hurt(damageSource, cleaveDamage);
+                target.invulnerableTime = Math.max(prevInvul, target.invulnerableTime);
 
-            if (damaged) {
-                // 受击退抗性约束的轻微震地浮空（不超高击飞）
-                double kbResist = Mth.clamp(target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0D, 1.0D);
-                double lift = 0.30D * (1.0D - kbResist);
-                if (lift > 0.02D) {
-                    Vec3 curVel = target.getDeltaMovement();
-                    target.setDeltaMovement(curVel.x, Math.max(curVel.y, lift), curVel.z);
-                    target.hurtMarked = true;
+                if (damaged) {
+                    // 受击退抗性约束的轻微震地浮空（不超高击飞）
+                    double kbResist = Mth.clamp(target.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE), 0.0D, 1.0D);
+                    double lift = 0.30D * (1.0D - kbResist);
+                    if (lift > 0.02D) {
+                        Vec3 curVel = target.getDeltaMovement();
+                        target.setDeltaMovement(curVel.x, Math.max(curVel.y, lift), curVel.z);
+                        target.hurtMarked = true;
+                    }
+                    serverLevel.sendParticles(
+                            FROST_MIST,
+                            target.getX(),
+                            target.getY(0.55D),
+                            target.getZ(),
+                            5,
+                            0.28D,
+                            0.25D,
+                            0.28D,
+                            0.03D
+                    );
                 }
-                serverLevel.sendParticles(
-                        FROST_MIST,
-                        target.getX(),
-                        target.getY(0.55D),
-                        target.getZ(),
-                        5,
-                        0.28D,
-                        0.25D,
-                        0.28D,
-                        0.03D
-                );
             }
         }
     }

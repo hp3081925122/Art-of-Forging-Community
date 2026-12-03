@@ -1,0 +1,28 @@
+{
+  "replace": true,
+  "slots": [
+    "gauntlet/knuckle"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 112,
+    "textureY": 32
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:gem/",
+        "tetra:bone/",
+        "tetra:skin/"
+      ],
+      "countFactor": 2,
+      "moduleKey": "gauntlet/knuckle",
+      "moduleVariant": "knuckle/"
+    }
+  ]
+}

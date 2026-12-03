@@ -1,0 +1,9 @@
+{
+  "item": "art_of_forging:modular_necklace",
+  "icon": {
+    "textureLocation": "art_of_forging:textures/gui/holo.png",
+    "textureX": 0,
+    "textureY": 40
+  },
+  "position": 9
+}

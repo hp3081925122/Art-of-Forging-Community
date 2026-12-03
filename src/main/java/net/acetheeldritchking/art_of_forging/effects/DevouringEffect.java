@@ -3,13 +3,12 @@ package net.acetheeldritchking.art_of_forging.effects;
 import net.acetheeldritchking.art_of_forging.capabilities.devouring.PlayerDevouring;
 import net.acetheeldritchking.art_of_forging.capabilities.devouring.PlayerDevouringProvider;
 import net.acetheeldritchking.art_of_forging.effects.potion.PotionEffects;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import se.mickelus.tetra.items.modular.ModularItem;
 
@@ -21,29 +20,16 @@ import static net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats.*
 public class DevouringEffect {
 
     /**
-     * 监听生物受伤事件，玩家使用带有吞噬效果的模块化武器攻击目标时重置吞噬计数并移除吞噬负面效果。
+     * 监听 Tetra 武器伤害事件，玩家使用带有吞噬效果的模块化武器攻击目标时重置吞噬计数并移除吞噬负面效果。
      */
     @SubscribeEvent
-    public void onLivingAttackEvent(LivingDamageEvent event) {
-        Entity attackingEntity = event.getSource().getEntity();
+    public void onTetraWeaponDamage(TetraWeaponAttackEvent.Damage event) {
+        LivingEntity attacker = event.getAttacker();
+        int level = event.getEffectLevel(devouringEffect);
 
-        // 检查攻击者是否为生物并获取其主手武器
-        if (attackingEntity instanceof LivingEntity attacker) {
-            ItemStack heldStack = attacker.getMainHandItem();
-
-            // 仅对模块化武器判定吞噬效果
-            if (heldStack.getItem() instanceof ModularItem item) {
-                // 获取吞噬效果等级以判断是否生效
-                int level = item.getEffectLevel(heldStack, devouringEffect);
-
-                // 在服务端重置玩家吞噬计数并清除吞噬状态效果
-                if (level > 0 && !attacker.level().isClientSide() && attacker instanceof Player player) {
-                    player.getCapability(PlayerDevouringProvider.PLAYER_DEVOURING).ifPresent
-                            (PlayerDevouring::resetDevour);
-
-                    player.removeEffect(PotionEffects.DEVOURING.get());
-                }
-            }
+        if (level > 0 && !attacker.level().isClientSide() && attacker instanceof Player player) {
+            player.getCapability(PlayerDevouringProvider.PLAYER_DEVOURING).ifPresent(PlayerDevouring::resetDevour);
+            player.removeEffect(PotionEffects.DEVOURING.get());
         }
     }
 

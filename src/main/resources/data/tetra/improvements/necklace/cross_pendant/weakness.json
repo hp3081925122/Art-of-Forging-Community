@@ -1,0 +1,10 @@
+[
+  {
+    "key": "cross_pendant/weakness",
+    "level": 0,
+    "integrity": -1,
+    "effects": {
+      "art_of_forging:weakness_immunity": 1
+    }
+  }
+]

@@ -245,6 +245,14 @@ public class EffectGuiStats {
     public static final String goliathSlayerTooltip =
             ArtOfForging.MOD_ID + ".effect.goliath_slayer.tooltip";
 
+    // 高级横扫效果（横扫小词条：解除地面与非疾跑限制，在奔跑时、空中与水下同样可触发横扫）
+    public static final ItemEffect advancedSweepingEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":advanced_sweeping");
+    public static final String advancedSweepingName =
+            ArtOfForging.MOD_ID + ".effect.advanced_sweeping.name";
+    public static final String advancedSweepingTooltip =
+            ArtOfForging.MOD_ID + ".effect.advanced_sweeping.tooltip";
+
     // 截云效果（横扫小词条：每次横扫交替斩出一道猩红月牙刀光）
     public static final ItemEffect cloudSeverEffect =
             ItemEffect.get(ArtOfForging.MOD_ID + ":cloud_sever");
@@ -264,6 +272,32 @@ public class EffectGuiStats {
             ArtOfForging.MOD_ID + ".effect.mountain_cleave.tooltip";
     public static final String mountainCleaveTooltipExtended =
             ArtOfForging.MOD_ID + ".effect.mountain_cleave.tooltip_extended";
+
+    // 拳风连击效果（长按左键蓄力连续出拳，伤害为攻击力 * 词条等级 / 100，效率为拳风射程）
+    public static final ItemEffect gauntletFlurryEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":gauntlet_flurry");
+    public static final String gauntletFlurryName =
+            ArtOfForging.MOD_ID + ".effect.gauntlet_flurry.name";
+    public static final String gauntletFlurryTooltip =
+            ArtOfForging.MOD_ID + ".effect.gauntlet_flurry.tooltip";
+
+    // 冲拳效果（挂靠在拳风连击上的小词条：右键向前高速冲拳，等级决定伤害倍率，效率决定冲锋距离）
+    public static final ItemEffect gauntletDashEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":gauntlet_dash");
+    public static final String gauntletDashName =
+            ArtOfForging.MOD_ID + ".effect.gauntlet_dash.name";
+    public static final String gauntletDashTooltip =
+            ArtOfForging.MOD_ID + ".effect.gauntlet_dash.tooltip";
+    public static final String gauntletDashTooltipExtended =
+            ArtOfForging.MOD_ID + ".effect.gauntlet_dash.tooltip_extended";
+
+    // 旋风斩效果（长按右键持续 360° 白色旋风回旋斩，等级决定每圈基础攻击力百分比，效率决定旋风半径）
+    public static final ItemEffect whirlwindCleaveEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":whirlwind_cleave");
+    public static final String whirlwindCleaveName =
+            ArtOfForging.MOD_ID + ".effect.whirlwind_cleave.name";
+    public static final String whirlwindCleaveTooltip =
+            ArtOfForging.MOD_ID + ".effect.whirlwind_cleave.tooltip";
 
     // ================= 饰品专属效果 =================
 
@@ -346,6 +380,104 @@ public class EffectGuiStats {
             ArtOfForging.MOD_ID + ".effect.third_sight.name";
     public static final String thirdSightTooltip =
             ArtOfForging.MOD_ID + ".effect.third_sight.tooltip";
+
+    // ================= 十字章项链状态效果免疫词条 =================
+
+    // 缓慢免疫效果
+    public static final ItemEffect slownessImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":slowness_immunity");
+    public static final String slownessImmunityName =
+            ArtOfForging.MOD_ID + ".effect.slowness_immunity.name";
+    public static final String slownessImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.slowness_immunity.tooltip";
+
+    // 挖掘疲劳免疫效果
+    public static final ItemEffect miningFatigueImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":mining_fatigue_immunity");
+    public static final String miningFatigueImmunityName =
+            ArtOfForging.MOD_ID + ".effect.mining_fatigue_immunity.name";
+    public static final String miningFatigueImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.mining_fatigue_immunity.tooltip";
+
+    // 虚弱免疫效果
+    public static final ItemEffect weaknessImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":weakness_immunity");
+    public static final String weaknessImmunityName =
+            ArtOfForging.MOD_ID + ".effect.weakness_immunity.name";
+    public static final String weaknessImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.weakness_immunity.tooltip";
+
+    // 反胃免疫效果
+    public static final ItemEffect nauseaImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":nausea_immunity");
+    public static final String nauseaImmunityName =
+            ArtOfForging.MOD_ID + ".effect.nausea_immunity.name";
+    public static final String nauseaImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.nausea_immunity.tooltip";
+
+    // 不祥之兆免疫效果（不许放逐）
+    public static final ItemEffect badOmenImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":bad_omen_immunity");
+    public static final String badOmenImmunityName =
+            ArtOfForging.MOD_ID + ".effect.bad_omen_immunity.name";
+    public static final String badOmenImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.bad_omen_immunity.tooltip";
+
+    // 凋零免疫效果
+    public static final ItemEffect witherImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":wither_immunity");
+    public static final String witherImmunityName =
+            ArtOfForging.MOD_ID + ".effect.wither_immunity.name";
+    public static final String witherImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.wither_immunity.tooltip";
+
+    // 中毒免疫效果
+    public static final ItemEffect poisonImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":poison_immunity");
+    public static final String poisonImmunityName =
+            ArtOfForging.MOD_ID + ".effect.poison_immunity.name";
+    public static final String poisonImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.poison_immunity.tooltip";
+
+    // 饥饿免疫效果
+    public static final ItemEffect hungerImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":hunger_immunity");
+    public static final String hungerImmunityName =
+            ArtOfForging.MOD_ID + ".effect.hunger_immunity.name";
+    public static final String hungerImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.hunger_immunity.tooltip";
+
+    // 失明免疫效果
+    public static final ItemEffect blindnessImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":blindness_immunity");
+    public static final String blindnessImmunityName =
+            ArtOfForging.MOD_ID + ".effect.blindness_immunity.name";
+    public static final String blindnessImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.blindness_immunity.tooltip";
+
+    // 漂浮免疫效果
+    public static final ItemEffect levitationImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":levitation_immunity");
+    public static final String levitationImmunityName =
+            ArtOfForging.MOD_ID + ".effect.levitation_immunity.name";
+    public static final String levitationImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.levitation_immunity.tooltip";
+
+    // 黑暗免疫效果
+    public static final ItemEffect darknessImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":darkness_immunity");
+    public static final String darknessImmunityName =
+            ArtOfForging.MOD_ID + ".effect.darkness_immunity.name";
+    public static final String darknessImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.darkness_immunity.tooltip";
+
+    // 万法不侵效果（免疫并清除全部正面与负面状态效果）
+    public static final ItemEffect wanFaBuQinImmunityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":wan_fa_bu_qin_immunity");
+    public static final String wanFaBuQinImmunityName =
+            ArtOfForging.MOD_ID + ".effect.wan_fa_bu_qin_immunity.name";
+    public static final String wanFaBuQinImmunityTooltip =
+            ArtOfForging.MOD_ID + ".effect.wan_fa_bu_qin_immunity.tooltip";
 
     // ================= 辅助工具方法 =================
 

@@ -1,0 +1,58 @@
+{
+  "replace": true,
+  "type": "tetra:basic_module",
+  "slots": [
+    "gauntlet/socket"
+  ],
+  "renderLayer": "higher",
+  "variants": [
+    {
+      "materials": [
+        "tetra:socket/"
+      ],
+      "key": "gauntlet_socket/",
+      "extract": {
+        "durability": 1,
+        "integrity": -1,
+        "glyph": {
+          "textureX": 80,
+          "textureY": 112
+        },
+        "tools": {
+          "axe_dig": [
+            0,
+            1
+          ],
+          "shovel_dig": [
+            0,
+            1
+          ],
+          "pickaxe_dig": [
+            0,
+            1
+          ],
+          "hammer_dig": [
+            0,
+            1
+          ],
+          "cut": [
+            0,
+            1
+          ]
+        },
+        "availableTextures": [
+          "pristine",
+          "default",
+          "worm_eye",
+          "thermal",
+          "sigil_of_eden"
+        ],
+        "models": [
+          {
+            "location": "tetra:item/module/gauntlet/socket/"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -13,14 +13,29 @@ import se.mickelus.tetra.module.schematic.BaseSchematic;
 import java.util.Map;
 
 /**
- * 拦截 Tetra 基础图纸的可应用校验逻辑，
- * 使创造模式玩家在工作台中仅无视工具等级与经验等级要求，完整保留材料与完整度等原有校验。
+ * 拦截 Tetra 基础图纸的可应用与完整度校验逻辑：
+ * 使创造模式玩家在工作台中无视工具等级、经验等级、完整度限制，
+ * 并在产出唯一明确（如各类 improvement 改进）或放入任意数量合法材料样本时放行材料校验。
  */
 @Mixin(value = BaseSchematic.class, remap = false)
 public abstract class BaseSchematicMixin {
-    // 创造模式下保留材料与完整度检查，仅跳过工具等级与经验等级限制
+    // 创造模式下无视完整度不足限制
+    @Inject(method = "isIntegrityViolation", at = @At("HEAD"), cancellable = true)
+    private void artOfForging$bypassIntegrityViolationInCreative(
+            Player player,
+            ItemStack itemStack,
+            ItemStack[] materials,
+            String slot,
+            CallbackInfoReturnable<Boolean> cir
+    ) {
+        if (CreativeWorkbenchHelper.isCreative(player)) {
+            cir.setReturnValue(false);
+        }
+    }
+
+    // 创造模式下跳过工具、经验、完整度限制，并按创造模式材料规则校验（支持空槽直接应用改进与无视材料数量）
     @Inject(method = "canApplyUpgrade", at = @At("HEAD"), cancellable = true)
-    private void artOfForging$bypassToolAndXpChecksInCreative(
+    private void artOfForging$bypassRestrictionsInCreative(
             Player player,
             ItemStack itemStack,
             ItemStack[] materials,
@@ -30,8 +45,7 @@ public abstract class BaseSchematicMixin {
     ) {
         if (CreativeWorkbenchHelper.isCreative(player)) {
             BaseSchematic self = (BaseSchematic) (Object) this;
-            cir.setReturnValue(self.isMaterialsValid(itemStack, slot, materials)
-                    && !self.isIntegrityViolation(player, itemStack, materials, slot));
+            cir.setReturnValue(CreativeWorkbenchHelper.isMaterialsValidInCreative(self, itemStack, slot, materials));
         }
     }
 }

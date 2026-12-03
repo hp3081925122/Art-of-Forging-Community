@@ -1,0 +1,10 @@
+[
+  {
+    "key": "cross_pendant/nausea",
+    "level": 0,
+    "integrity": -1,
+    "effects": {
+      "art_of_forging:nausea_immunity": 1
+    }
+  }
+]

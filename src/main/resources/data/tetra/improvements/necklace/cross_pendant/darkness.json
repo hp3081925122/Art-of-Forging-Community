@@ -1,0 +1,10 @@
+[
+  {
+    "key": "cross_pendant/darkness",
+    "level": 0,
+    "integrity": -1,
+    "effects": {
+      "art_of_forging:darkness_immunity": 1
+    }
+  }
+]

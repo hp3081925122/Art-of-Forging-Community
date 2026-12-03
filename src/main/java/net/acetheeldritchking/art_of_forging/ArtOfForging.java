@@ -3,14 +3,18 @@ package net.acetheeldritchking.art_of_forging;
 import com.mojang.logging.LogUtils;
 import net.acetheeldritchking.art_of_forging.client.AoFEffectClientStats;
 import net.acetheeldritchking.art_of_forging.client.CurioAttributeClientStats;
+import net.acetheeldritchking.art_of_forging.client.CurioPotionClientStats;
 import net.acetheeldritchking.art_of_forging.client.particle.CloudSeverSlashParticle;
 import net.acetheeldritchking.art_of_forging.client.particle.EarthquakeBlockParticle;
 import net.acetheeldritchking.art_of_forging.client.particle.MountainCleaveSlashParticle;
+import net.acetheeldritchking.art_of_forging.config.AoFConfig;
 import net.acetheeldritchking.art_of_forging.effects.*;
 import net.acetheeldritchking.art_of_forging.effects.curio.*;
 import net.acetheeldritchking.art_of_forging.effects.potion.PotionEffects;
+import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackDispatcher;
 import net.acetheeldritchking.art_of_forging.item.AoFCreativeModeTab;
 import net.acetheeldritchking.art_of_forging.item.ScrollHelper;
+import net.acetheeldritchking.art_of_forging.item.modular.ModularGauntletItem;
 import net.acetheeldritchking.art_of_forging.loot.ModLootModifiers;
 import net.acetheeldritchking.art_of_forging.networking.AoFPackets;
 import net.acetheeldritchking.art_of_forging.particle.AoFParticles;
@@ -24,7 +28,9 @@ import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.InterModComms;
 import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
@@ -59,6 +65,9 @@ public class ArtOfForging {
         // 获取当前模组加载阶段的事件总线
         var bus = FMLJavaModLoadingContext.get().getModEventBus();
 
+        // 注册通用配置文件（控制酿造反应核心黑名单与瞬发效果过滤开关）
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, AoFConfig.COMMON_SPEC);
+
         // 注册通用初始化事件与跨模组通信事件监听
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::commonSetup);
         bus.addListener(this::enqueueIMC);
@@ -77,6 +86,12 @@ public class ArtOfForging {
 
         // 注册自定义粒子类型（含「截云」月牙像素刀光粒子）
         AoFParticles.register(bus);
+
+        // ==================== 注册统一 Tetra 武器攻击事件分发器 ====================
+        // 自动追踪主/副手、拳套连拳与冲拳、横扫、截云劈山、投掷武器、模块弓箭及 Tetra 技能的真实攻击武器并广播 TetraWeaponAttackEvent
+        MinecraftForge.EVENT_BUS.register(new TetraWeaponAttackDispatcher());
+        // 将 Tetra 原生暴击（criticalStrike）与延伸/长臂（reaching）接入统一武器攻击事件与基础增伤乘区
+        MinecraftForge.EVENT_BUS.register(new TetraNativeDamageEffectsHandler());
 
         // ==================== 注册武器与工具物品效果监听 ====================
         // 衰败凋零效果
@@ -139,22 +154,22 @@ public class ArtOfForging {
         MinecraftForge.EVENT_BUS.register(new CloudSeverEffect());
         // 劈山裂地纵斩效果
         MinecraftForge.EVENT_BUS.register(new MountainCleaveEffect());
+        // 拳风连击蓄力出拳效果
+        MinecraftForge.EVENT_BUS.register(new GauntletFlurryEffect());
+        // 旋风巨斧长按右键旋风斩效果
+        MinecraftForge.EVENT_BUS.register(new WhirlwindCleaveEffect());
 
         // ==================== 注册饰品槽位效果监听 ====================
-        // 火焰抗性饰品效果
-        MinecraftForge.EVENT_BUS.register(new CurioFireResistanceEffect());
         // 奥术魔法抗性饰品效果
         MinecraftForge.EVENT_BUS.register(new CurioMagicResistanceEffect());
-        // 力量灌注饰品效果
-        MinecraftForge.EVENT_BUS.register(new CurioStrengthEffect());
-        // 生命再生灌注饰品效果
-        MinecraftForge.EVENT_BUS.register(new CurioRegenerationEffect());
         // 业力幸运与厄运饰品效果
         MinecraftForge.EVENT_BUS.register(new CurioKarmaEffect());
-        // 急迫灌注饰品效果
-        MinecraftForge.EVENT_BUS.register(new CurioHasteEffect());
         // 猎手印记发光饰品效果
         MinecraftForge.EVENT_BUS.register(new CurioGlowingEffect());
+        // 十字章项链状态效果免疫饰品处理器
+        MinecraftForge.EVENT_BUS.register(new CurioEffectImmunityHandler());
+        // 统一饰品药水灌注处理器（统一结算全部自动单效果/复合药水词条与原有防火/力量/再生/急迫饰品词条的叠加与加权时长）
+        MinecraftForge.EVENT_BUS.register(new CurioPotionEffectHandler());
 
         // 注册创造模式物品栏内容构建监听，用于注入工艺图纸卷轴
         bus.addListener(this::buildCreativeTab);
@@ -167,19 +182,23 @@ public class ArtOfForging {
      * 通用初始化阶段回调，负责排队注册网络通信数据包与全属性自动饰品词条。
      */
     private void commonSetup(final FMLCommonSetupEvent event) {
-        // 在同步工作队列中注册模组网络通道与全属性饰品词条注册中心
+        // 在同步工作队列中注册模组网络通道、全属性饰品词条与全状态效果饰品词条注册中心
         event.enqueueWork(() -> {
             AoFPackets.register();
+            ModularGauntletItem.initCommon();
             CurioAttributeEffectRegistry.init();
+            CurioPotionEffectRegistry.init();
         });
     }
 
     /**
-     * 跨模组通信入队回调，向饰品系统注册一个护符类型的饰品槽位。
+     * 跨模组通信入队回调，向饰品系统注册护符与项链类型的饰品槽位。
      */
     public void enqueueIMC(final InterModEnqueueEvent event) {
         InterModComms.sendTo(CuriosApi.MODID, SlotTypeMessage.REGISTER_TYPE,
                 () -> SlotTypePreset.CHARM.getMessageBuilder().size(1).build());
+        InterModComms.sendTo(CuriosApi.MODID, SlotTypeMessage.REGISTER_TYPE,
+                () -> SlotTypePreset.NECKLACE.getMessageBuilder().size(1).build());
     }
 
     /**
@@ -202,6 +221,7 @@ public class ArtOfForging {
             event.accept(this.setupSchematic("tetra/rending_scissor_complete", "otherworldly",new String[]{"sword/scissor_blade_left", "sword/scissor_blade_right", "sword/rending_scissor_complete"}, false, 2, 14885250, 1, 15, 2, 13));
             event.accept(this.setupSchematic("sword/crucible/architects_crucible_blade", "true_crucible",new String[]{"sword/crucible_blade", "sword/crucible/architects_crucible_blade"}, true, 2, 16711746, 8, 7, 9, 2));
             event.accept(this.setupSchematic("sword/tonal_blade", "art_of_forging",new String[]{"sword/tonal_blade"}, false, 1, 14350246, 3, 5, 6, 9));
+            event.accept(this.setupSchematic("double/whirlwind_greataxe/whirlwind_greataxe", "whirlwind_greataxe", new String[]{"double/whirlwind_greataxe/whirlwind_greataxe"}, false, 1, 0xEBF4FF, 6, 12, 3, 10));
             event.accept(this.setupSchematic("sword/thousand_cold_nights", "otherworldly",new String[]{"sword/katana/murasama_blade", "sword/thousand_cold_nights"}, true, 2, 6061184, 7, 8, 14, 13));
         }
     }
@@ -234,6 +254,7 @@ public class ArtOfForging {
             event.enqueueWork(() -> {
                 AoFEffectClientStats.registerStatBars();
                 CurioAttributeClientStats.registerStatBars();
+                CurioPotionClientStats.registerStatBars();
             });
         }
 

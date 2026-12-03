@@ -9,10 +9,10 @@
                 "generic.attack_speed": -0.20
             },
             "effects": {
-                "truesweep": 2,
+                "art_of_forging:advanced_sweeping": 1,
                 "sculkTaint": [ 5, 0.05 ],
                 "intuit": 3,
-                "art_of_forging:sonic_shock": 10
+                "art_of_forging:sonic_shock": 100
             },
             "durability": 45,
             "integrity": 1,

@@ -1,0 +1,21 @@
+[
+  {
+    "predicate": {
+      "items": [
+        "art_of_forging:leather_gauntlet"
+      ]
+    },
+    "item": "art_of_forging:modular_gauntlet",
+    "modules": {
+      "gauntlet/knuckle": [
+        "gauntlet/knuckle",
+        "knuckle/leather"
+      ],
+      "gauntlet/cuff": [
+        "gauntlet/cuff",
+        "cuff/string"
+      ]
+    },
+    "improvements": {}
+  }
+]

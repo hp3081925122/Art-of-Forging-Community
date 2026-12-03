@@ -1,0 +1,24 @@
+{
+  "replace": true,
+  "slots": [
+    "gauntlet/cuff"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 128,
+    "textureY": 32
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:fibre/",
+        "tetra:skin/",
+        "tetra:fabric/"
+      ],
+      "moduleKey": "gauntlet/cuff",
+      "moduleVariant": "cuff/"
+    }
+  ]
+}

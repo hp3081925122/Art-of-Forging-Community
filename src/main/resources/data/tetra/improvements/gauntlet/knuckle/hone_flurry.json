@@ -1,0 +1,71 @@
+[
+  {
+    "key": "gauntlet_hone/flurry",
+    "level": 1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:gauntlet_flurry": [
+        15,
+        0.3
+      ]
+    }
+  },
+  {
+    "key": "gauntlet_hone/flurry",
+    "level": 2,
+    "integrity": -1,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:gauntlet_flurry": [
+        30,
+        0.6
+      ]
+    }
+  },
+  {
+    "key": "gauntlet_hone/flurry",
+    "level": 3,
+    "integrity": -1,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:gauntlet_flurry": [
+        45,
+        0.9
+      ]
+    }
+  },
+  {
+    "key": "gauntlet_hone/flurry",
+    "level": 4,
+    "integrity": -2,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "art_of_forging:gauntlet_flurry": [
+        60,
+        1.2
+      ]
+    }
+  },
+  {
+    "key": "gauntlet_hone/flurry",
+    "level": 5,
+    "integrity": -2,
+    "aspects": {
+      "honed": 5
+    },
+    "effects": {
+      "art_of_forging:gauntlet_flurry": [
+        75,
+        1.5
+      ]
+    }
+  }
+]
