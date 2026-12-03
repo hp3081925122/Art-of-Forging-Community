@@ -1,13 +1,18 @@
 package net.acetheeldritchking.art_of_forging.client;
 
 import com.mojang.logging.LogUtils;
+import net.acetheeldritchking.art_of_forging.ArtOfForging;
+import net.acetheeldritchking.art_of_forging.mixins.tetra.client.GuiStatBarAccessor;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.slf4j.Logger;
 import se.mickelus.tetra.blocks.workbench.gui.WorkbenchStatsGui;
 import se.mickelus.tetra.effect.ItemEffect;
+import se.mickelus.tetra.gui.stats.GuiStats;
 import se.mickelus.tetra.gui.stats.StatsHelper;
 import se.mickelus.tetra.gui.stats.bar.GuiStatBar;
+import se.mickelus.tetra.gui.stats.bar.GuiStatIndicator;
 import se.mickelus.tetra.gui.stats.getter.LabelGetterBasic;
 import se.mickelus.tetra.gui.stats.getter.StatFormat;
 import se.mickelus.tetra.gui.stats.getter.StatGetterEffectEfficiency;
@@ -87,7 +92,51 @@ public final class AoFEffectClientStats {
         registerIntegerBar(hasteInfusedEffect, hasteInfusedName, hasteInfusedTooltip);
         registerIntegerBar(thirdSightEffect, thirdSightName, thirdSightTooltip);
 
-        LOGGER.info("Registered 35 built-in Art of Forging Tetra stat bars for Workbench and Holosphere");
+        // ==================== 挂靠于主属性条的小词条指示器 ====================
+        registerStatIndicators();
+
+        LOGGER.info("Registered 35 built-in Art of Forging Tetra stat bars and sweeping sub-trait indicators");
+    }
+
+    /**
+     * 向 Tetra 主属性条追加本模组小词条指示器（保留原版已有指示器）。
+     */
+    private static void registerStatIndicators() {
+        ResourceLocation holoSheet = new ResourceLocation(ArtOfForging.MOD_ID, "textures/gui/holo.png");
+        GuiStatIndicator cloudSeverIndicator = new GuiStatIndicator(
+                0,
+                0,
+                cloudSeverName,
+                40,
+                0,
+                holoSheet,
+                new StatGetterEffectLevel(cloudSeverEffect, 1.0),
+                new TooltipGetterCloudSever()
+        );
+        GuiStatIndicator mountainCleaveIndicator = new GuiStatIndicator(
+                0,
+                0,
+                mountainCleaveName,
+                48,
+                0,
+                holoSheet,
+                new StatGetterEffectLevel(mountainCleaveEffect, 1.0),
+                new TooltipGetterMountainCleave()
+        );
+        appendIndicator(GuiStats.sweeping, cloudSeverIndicator);
+        appendIndicator(GuiStats.sweeping, mountainCleaveIndicator);
+    }
+
+    private static void appendIndicator(GuiStatBar statBar, GuiStatIndicator indicator) {
+        GuiStatBarAccessor accessor = (GuiStatBarAccessor) statBar;
+        GuiStatIndicator[] existing = accessor.artOfForging$getIndicators();
+        int oldLen = existing != null ? existing.length : 0;
+        GuiStatIndicator[] merged = new GuiStatIndicator[oldLen + 1];
+        if (oldLen > 0) {
+            System.arraycopy(existing, 0, merged, 0, oldLen);
+        }
+        merged[oldLen] = indicator;
+        accessor.artOfForging$setIndicators(merged);
     }
 
     /**

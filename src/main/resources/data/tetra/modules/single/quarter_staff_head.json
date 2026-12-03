@@ -40,7 +40,7 @@
                 "secondaryEffects": {
                     "stun": 1
                 },
-                "tetriaryEffects": {
+                "tertiaryEffects": {
                     "sweeping": 2,
                     "stun": -1
                 },

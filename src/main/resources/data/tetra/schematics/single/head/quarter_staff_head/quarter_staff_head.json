@@ -22,7 +22,7 @@
         "secondaryEffects": {
             "stun": 1
         },
-        "tetriaryEffects": {
+        "tertiaryEffects": {
             "sweeping": 1
         },
         "durability": 3,

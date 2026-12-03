@@ -5,7 +5,8 @@
         "effects": {
             "severing": [ 5, 1 ],
             "bleeding": [ 1, 1 ],
-            "abilityMomentum": [ 1, 1 ]
+            "abilityMomentum": [ 1, 1 ],
+            "art_of_forging:cloud_sever": 20
         },
         "attributes": {
             "generic.attack_speed": 0.1,

@@ -245,6 +245,26 @@ public class EffectGuiStats {
     public static final String goliathSlayerTooltip =
             ArtOfForging.MOD_ID + ".effect.goliath_slayer.tooltip";
 
+    // 截云效果（横扫小词条：每次横扫交替斩出一道猩红月牙刀光）
+    public static final ItemEffect cloudSeverEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":cloud_sever");
+    public static final String cloudSeverName =
+            ArtOfForging.MOD_ID + ".effect.cloud_sever.name";
+    public static final String cloudSeverTooltip =
+            ArtOfForging.MOD_ID + ".effect.cloud_sever.tooltip";
+    public static final String cloudSeverTooltipExtended =
+            ArtOfForging.MOD_ID + ".effect.cloud_sever.tooltip_extended";
+
+    // 劈山效果（横扫小词条：概率向前纵劈裂地，沿路径震出地表方块并造成高倍率横扫伤害）
+    public static final ItemEffect mountainCleaveEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":mountain_cleave");
+    public static final String mountainCleaveName =
+            ArtOfForging.MOD_ID + ".effect.mountain_cleave.name";
+    public static final String mountainCleaveTooltip =
+            ArtOfForging.MOD_ID + ".effect.mountain_cleave.tooltip";
+    public static final String mountainCleaveTooltipExtended =
+            ArtOfForging.MOD_ID + ".effect.mountain_cleave.tooltip_extended";
+
     // ================= 饰品专属效果 =================
 
     // 额外腰带槽位效果

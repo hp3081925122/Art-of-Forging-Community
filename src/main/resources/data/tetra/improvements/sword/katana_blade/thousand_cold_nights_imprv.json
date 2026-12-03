@@ -8,7 +8,8 @@
             "abilityMomentum": [ 2, 1 ],
             "art_of_forging:conquering": [ 3, 5 ],
             "art_of_forging:devouring": [ 3, 5 ],
-            "art_of_forging:life_steal": [ 1.5, 25 ]
+            "art_of_forging:life_steal": [ 1.5, 25 ],
+            "art_of_forging:mountain_cleave": [ 30, 150 ]
         },
         "attributes": {
             "generic.attack_speed": 0.1,

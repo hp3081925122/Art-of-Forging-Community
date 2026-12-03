@@ -10,7 +10,8 @@
     "tetra.RemoveSchematicMixin",
     "tetra.WorkbenchTileMixin",
     "tetra.AbstractWorkbenchBlockMixin",
-    "tetra.PropertyHelperMixin"
+    "tetra.PropertyHelperMixin",
+    "tetra.SweepingEffectMixin"
   ],
   "client": [
     "tetra.client.HoloMaterialEffectGuiMixin",

@@ -3,6 +3,9 @@ package net.acetheeldritchking.art_of_forging;
 import com.mojang.logging.LogUtils;
 import net.acetheeldritchking.art_of_forging.client.AoFEffectClientStats;
 import net.acetheeldritchking.art_of_forging.client.CurioAttributeClientStats;
+import net.acetheeldritchking.art_of_forging.client.particle.CloudSeverSlashParticle;
+import net.acetheeldritchking.art_of_forging.client.particle.EarthquakeBlockParticle;
+import net.acetheeldritchking.art_of_forging.client.particle.MountainCleaveSlashParticle;
 import net.acetheeldritchking.art_of_forging.effects.*;
 import net.acetheeldritchking.art_of_forging.effects.curio.*;
 import net.acetheeldritchking.art_of_forging.effects.potion.PotionEffects;
@@ -10,10 +13,12 @@ import net.acetheeldritchking.art_of_forging.item.AoFCreativeModeTab;
 import net.acetheeldritchking.art_of_forging.item.ScrollHelper;
 import net.acetheeldritchking.art_of_forging.loot.ModLootModifiers;
 import net.acetheeldritchking.art_of_forging.networking.AoFPackets;
+import net.acetheeldritchking.art_of_forging.particle.AoFParticles;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -69,6 +74,9 @@ public class ArtOfForging {
 
         // 注册自定义药水效果
         PotionEffects.register(bus);
+
+        // 注册自定义粒子类型（含「截云」月牙像素刀光粒子）
+        AoFParticles.register(bus);
 
         // ==================== 注册武器与工具物品效果监听 ====================
         // 衰败凋零效果
@@ -127,6 +135,10 @@ public class ArtOfForging {
         MinecraftForge.EVENT_BUS.register(new SubjugationEffect());
         // 巨兽克星首领增伤效果
         MinecraftForge.EVENT_BUS.register(new GoliathSlayerEffect());
+        // 截云横扫月牙刀光效果
+        MinecraftForge.EVENT_BUS.register(new CloudSeverEffect());
+        // 劈山裂地纵斩效果
+        MinecraftForge.EVENT_BUS.register(new MountainCleaveEffect());
 
         // ==================== 注册饰品槽位效果监听 ====================
         // 火焰抗性饰品效果
@@ -223,6 +235,16 @@ public class ArtOfForging {
                 AoFEffectClientStats.registerStatBars();
                 CurioAttributeClientStats.registerStatBars();
             });
+        }
+
+        /**
+         * 注册本模组自定义粒子渲染工厂。
+         */
+        @SubscribeEvent
+        public static void onRegisterParticleProviders(RegisterParticleProvidersEvent event) {
+            event.registerSpriteSet(AoFParticles.CLOUD_SEVER_SLASH.get(), CloudSeverSlashParticle.Provider::new);
+            event.registerSpriteSet(AoFParticles.MOUNTAIN_CLEAVE_SLASH.get(), MountainCleaveSlashParticle.Provider::new);
+            event.registerSpecial(AoFParticles.EARTHQUAKE_BLOCK.get(), new EarthquakeBlockParticle.Provider());
         }
     }
 }

@@ -15,7 +15,7 @@
 			"key": "mace_head/",
 			"attributes": {
 				"generic.attack_speed": -1.5,
-				"forge:reach_distance": -1.5
+				"forge:block_reach": -1.5
 			},
 			"effects": {
 				"stun": [ 18, 2 ],
@@ -42,7 +42,7 @@
 					"crushing": 0.2,
 					"stun": [ 5, 1 ]
 				},
-				"tetriaryEffects": {
+				"tertiaryEffects": {
 					"crushing": -0.2,
 					"stun": -0.5
 				},

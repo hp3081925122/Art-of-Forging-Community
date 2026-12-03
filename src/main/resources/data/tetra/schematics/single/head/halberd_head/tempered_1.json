@@ -20,7 +20,7 @@
                 "type": "tetra:not",
                 "requirement": {
                     "type": "tetra:improvement",
-                    "improvement": "halberd_head_head/tempered"
+                    "improvement": "halberd_head/tempered"
                 }
             }
         ]

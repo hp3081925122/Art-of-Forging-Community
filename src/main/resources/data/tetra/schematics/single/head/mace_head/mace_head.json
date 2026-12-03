@@ -26,7 +26,7 @@
 		"secondaryEffects": {
 			"stun": 1
 		},
-		"tetriaryEffects": {
+		"tertiaryEffects": {
 			"crushing": -1,
 			"stun": -1
 		},
