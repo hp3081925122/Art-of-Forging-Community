@@ -14,7 +14,8 @@ import se.mickelus.tetra.gui.stats.bar.GuiStatBar;
 
 /**
  * 拦截 Tetra 属性统计栏更新逻辑，
- * 当统计栏标题对应本模组饰品栏专属词条时自动追加多语言【饰品】后缀并重新对齐布局。
+ * 当统计栏标题对应本模组饰品栏专属词条（含自动生成的属性词条）时解析动态本地化名称、
+ * 追加多语言【饰品】后缀并重新对齐布局。
  */
 @Mixin(value = GuiStatBar.class, remap = false)
 public abstract class GuiStatBarMixin {
@@ -30,7 +31,7 @@ public abstract class GuiStatBarMixin {
     @Shadow
     protected abstract void realign();
 
-    // 在统计栏完成数据更新后追加饰品后缀并刷新对齐，避免后缀与子指示器重叠
+    // 在统计栏完成数据更新后刷新饰品词条显示名与后缀并重新对齐，避免文本与子指示器重叠
     @Inject(method = "update", at = @At("TAIL"))
     private void artOfForging$appendCurioSuffixOnUpdate(
             Player player,
@@ -41,7 +42,8 @@ public abstract class GuiStatBarMixin {
             CallbackInfo ci
     ) {
         if (CurioEffectDisplayHelper.isCurioLabelKey(this.labelKey)) {
-            this.labelString.setString(CurioEffectDisplayHelper.appendCurioSuffix(I18n.get(this.labelKey)));
+            String resolved = CurioEffectDisplayHelper.resolveDisplayNameForLabelKey(this.labelKey, I18n.get(this.labelKey));
+            this.labelString.setString(resolved);
             this.realign();
         }
     }

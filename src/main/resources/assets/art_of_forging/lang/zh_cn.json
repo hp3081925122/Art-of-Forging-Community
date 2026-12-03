@@ -444,6 +444,146 @@
 
 	"art_of_forging.effect.curio_suffix": "【饰品】",
 
+	"art_of_forging.effect.decaying.name": "凋零侵蚀",
+	"art_of_forging.effect.decaying.tooltip": "攻击命中时对目标施加 §e%s 级§r凋零效果，持续 §e%s 秒§r。",
+	"tetra.stats.art_of_forging:decaying": "凋零侵蚀",
+	"tetra.stats.art_of_forging:decaying.tooltip_short": "命中时对目标施加凋零效果",
+
+	"art_of_forging.effect.stormcaller.name": "唤雷",
+	"art_of_forging.effect.stormcaller.tooltip": "攻击命中时有 §e%2$s%% 概率§r同时召唤 §e%1$s 道闪电§r。",
+	"tetra.stats.art_of_forging:stormcaller": "唤雷",
+	"tetra.stats.art_of_forging:stormcaller.tooltip_short": "命中时有概率召唤闪电",
+
+	"art_of_forging.effect.evoking_maw.name": "唤魔尖牙",
+	"art_of_forging.effect.evoking_maw.tooltip": "攻击命中时召唤 §e%s 个唤魔者尖牙§r。",
+	"tetra.stats.art_of_forging:evoking_maw": "唤魔尖牙",
+	"tetra.stats.art_of_forging:evoking_maw.tooltip_short": "命中时召唤唤魔者尖牙",
+
+	"art_of_forging.effect.life_steal.name": "生命窃取",
+	"art_of_forging.effect.life_steal.tooltip": "攻击命中时有 §e%2$s%% 概率§r回复 §e%1$s 点生命值§r。",
+	"tetra.stats.art_of_forging:life_steal": "生命窃取",
+	"tetra.stats.art_of_forging:life_steal.tooltip_short": "命中时有概率回复生命值",
+
+	"art_of_forging.effect.knockback.name": "强力击退",
+	"art_of_forging.effect.knockback.tooltip": "以额外 §e%s 强度§r击退目标（也可反向将目标拉近）。",
+	"tetra.stats.art_of_forging:knockback": "强力击退",
+	"tetra.stats.art_of_forging:knockback.tooltip_short": "提供额外击退或反向拉近目标",
+
+	"art_of_forging.effect.life_fiber_loss.name": "生命纤维损耗",
+	"art_of_forging.effect.life_fiber_loss.tooltip": "击杀敌人后获得增益效果，持续 §e%s 秒§r。",
+	"tetra.stats.art_of_forging:life_fiber_loss": "生命纤维损耗",
+	"tetra.stats.art_of_forging:life_fiber_loss.tooltip_short": "击杀敌人后获得增益",
+
+	"art_of_forging.effect.cavalry.name": "骑兵",
+	"art_of_forging.effect.cavalry.tooltip": "骑乘实体时造成额外 §e%s 点伤害§r。",
+	"tetra.stats.art_of_forging:cavalry": "骑兵",
+	"tetra.stats.art_of_forging:cavalry.tooltip_short": "骑乘状态下造成额外伤害",
+
+	"art_of_forging.effect.dismounting.name": "落马",
+	"art_of_forging.effect.dismounting.tooltip": "对骑乘中的目标造成额外 §e%s 点伤害§r，并有 §e%s%% 概率§r将其击落。",
+	"tetra.stats.art_of_forging:dismounting": "落马",
+	"tetra.stats.art_of_forging:dismounting.tooltip_short": "对骑乘目标造成额外伤害并有概率击落",
+
+	"art_of_forging.effect.dragon_mist.name": "龙息迷雾",
+	"art_of_forging.effect.dragon_mist.tooltip": "攻击命中时有 §e%2$s%% 概率§r召唤持续 §e%1$s 秒§r的龙息迷雾。",
+	"tetra.stats.art_of_forging:dragon_mist": "龙息迷雾",
+	"tetra.stats.art_of_forging:dragon_mist.tooltip_short": "命中时有概率召唤龙息迷雾",
+
+	"art_of_forging.effect.disorienting.name": "致乱",
+	"art_of_forging.effect.disorienting.tooltip": "对目标施加 §e%s 级§r缓慢、虚弱与反胃效果，持续 §e%s 秒§r。",
+	"tetra.stats.art_of_forging:disorienting": "致乱",
+	"tetra.stats.art_of_forging:disorienting.tooltip_short": "对目标施加缓慢、虚弱与反胃",
+
+	"art_of_forging.effect.vengeance.name": "复仇",
+	"art_of_forging.effect.vengeance.tooltip": "生命值不高于 §e%2$s 颗心§r时，造成的伤害提升 §e%1$s%%§r。",
+	"tetra.stats.art_of_forging:vengeance": "复仇",
+	"tetra.stats.art_of_forging:vengeance.tooltip_short": "低生命值时提升攻击伤害",
+
+	"art_of_forging.effect.resolve.name": "决意",
+	"art_of_forging.effect.resolve.tooltip": "生命值不高于 §e%2$s 颗心§r时，获得持续 §e%1$s 秒§r的力量与抗性提升。",
+	"tetra.stats.art_of_forging:resolve": "决意",
+	"tetra.stats.art_of_forging:resolve.tooltip_short": "低生命值时获得力量与抗性提升",
+
+	"art_of_forging.effect.devouring.name": "吞噬诅咒",
+	"art_of_forging.effect.devouring.tooltip": "若长时间未攻击任何实体，该武器将开始汲取你的生命力。",
+	"tetra.stats.art_of_forging:devouring": "吞噬诅咒",
+	"tetra.stats.art_of_forging:devouring.tooltip_short": "长时间未攻击时将消耗持有者生命",
+
+	"art_of_forging.effect.infernal_rebuke.name": "炼狱斥责",
+	"art_of_forging.effect.infernal_rebuke.tooltip": "有 §e%2$s%% 概率§r点燃敌人 §e%1$s 秒§r并将其击退。",
+	"tetra.stats.art_of_forging:infernal_rebuke": "炼狱斥责",
+	"tetra.stats.art_of_forging:infernal_rebuke.tooltip_short": "有概率点燃并击退敌人",
+
+	"art_of_forging.effect.hubris.name": "傲慢诅咒",
+	"art_of_forging.effect.hubris.tooltip": "生命值不低于九成时造成额外 §e%s 点伤害§r；生命值降低后伤害随之衰减，降至三成及以下时不足原伤害的一半。",
+	"tetra.stats.art_of_forging:hubris": "傲慢诅咒",
+	"tetra.stats.art_of_forging:hubris.tooltip_short": "高血量时增伤，低血量时大幅减伤",
+
+	"art_of_forging.effect.slaughtering.name": "屠戮",
+	"art_of_forging.effect.slaughtering.tooltip": "当目标生命值高于 §e%2$s%%§r 时，造成额外 §e%1$s 点伤害§r。",
+	"tetra.stats.art_of_forging:slaughtering": "屠戮",
+	"tetra.stats.art_of_forging:slaughtering.tooltip_short": "攻击高血量目标时造成额外伤害",
+
+	"art_of_forging.effect.carnage.name": "血戮",
+	"art_of_forging.effect.carnage.tooltip": "每次攻击叠加伤害加成，连续攻击最高可叠加至额外四成伤害，死亡后清零。",
+	"tetra.stats.art_of_forging:carnage": "血戮",
+	"tetra.stats.art_of_forging:carnage.tooltip_short": "连续攻击叠加伤害加成直至死亡",
+
+	"art_of_forging.effect.judgement.name": "裁决",
+	"art_of_forging.effect.judgement.tooltip": "当目标生命值低于 §e%s 点§r时，有 §e%s%% 概率§r将其即死斩杀。",
+	"tetra.stats.art_of_forging:judgement": "裁决",
+	"tetra.stats.art_of_forging:judgement.tooltip_short": "低血量目标有概率即死斩杀",
+
+	"art_of_forging.effect.retribution.name": "报应",
+	"art_of_forging.effect.retribution.tooltip": "受到攻击时有 §e%2$s%% 概率§r向攻击者反击 §e%1$s 点伤害§r。",
+	"tetra.stats.art_of_forging:retribution": "报应",
+	"tetra.stats.art_of_forging:retribution.tooltip_short": "受击时有概率反伤攻击者",
+
+	"art_of_forging.effect.esoteric_edge.name": "秘术之锋",
+	"art_of_forging.effect.esoteric_edge.tooltip": "将 §e%s%% 伤害§r转化为魔法伤害。",
+	"tetra.stats.art_of_forging:esoteric_edge": "秘术之锋",
+	"tetra.stats.art_of_forging:esoteric_edge.tooltip_short": "按比例将物理伤害转化为魔法伤害",
+
+	"art_of_forging.effect.feasting.name": "盛宴",
+	"art_of_forging.effect.feasting.tooltip": "攻击命中时有 §e%2$s%% 概率§r回复 §e%1$s 点饥饿值§r。",
+	"tetra.stats.art_of_forging:feasting": "盛宴",
+	"tetra.stats.art_of_forging:feasting.tooltip_short": "命中时有概率回复饥饿值",
+
+	"art_of_forging.effect.nano_fused.name": "纳米融合",
+	"art_of_forging.effect.nano_fused.tooltip": "击杀特定生物时有 §e%s%% 概率§r改变其战利品掉落。",
+	"tetra.stats.art_of_forging:nano_fused": "纳米融合",
+	"tetra.stats.art_of_forging:nano_fused.tooltip_short": "有概率改变特定生物战利品掉落",
+
+	"art_of_forging.effect.beheading.name": "斩首",
+	"art_of_forging.effect.beheading.tooltip": "击杀生物或玩家时有 §e%s%% 概率§r掉落对应头颅。",
+	"tetra.stats.art_of_forging:beheading": "斩首",
+	"tetra.stats.art_of_forging:beheading.tooltip_short": "击杀生物或玩家时有概率掉落头颅",
+
+	"art_of_forging.effect.soul_charged.name": "灵魂充能",
+	"art_of_forging.effect.soul_charged.tooltip": "击杀生物积攒 1 点灵魂充能，满 5 点后可释放范围火焰与魔法冲击（需技能等级不低于 2）。",
+	"tetra.stats.art_of_forging:soul_charged": "灵魂充能",
+	"tetra.stats.art_of_forging:soul_charged.tooltip_short": "击杀积攒充能，满层释放范围火焰与魔法冲击",
+
+	"art_of_forging.effect.sonic_shock.name": "音爆冲击",
+	"art_of_forging.effect.sonic_shock.tooltip": "释放音爆冲击，对目标造成 §e%s 点伤害§r。",
+	"tetra.stats.art_of_forging:sonic_shock": "音爆冲击",
+	"tetra.stats.art_of_forging:sonic_shock.tooltip_short": "释放监守者音爆冲击",
+
+	"art_of_forging.effect.conquering.name": "征服",
+	"art_of_forging.effect.conquering.tooltip": "手持时获得力量并削弱命中目标；击杀数达到上限后以降低最大生命为代价进一步增强力量。",
+	"tetra.stats.art_of_forging:conquering": "征服",
+	"tetra.stats.art_of_forging:conquering.tooltip_short": "手持获得力量并削弱敌人",
+
+	"art_of_forging.effect.subjugation.name": "镇压",
+	"art_of_forging.effect.subjugation.tooltip": "对同一目标连续攻击 10 次后可释放蓄力重击，令目标失明、缓慢、虚弱并回复自身生命。",
+	"tetra.stats.art_of_forging:subjugation": "镇压",
+	"tetra.stats.art_of_forging:subjugation.tooltip_short": "连续命中后释放蓄力重击施加减益并吸血",
+
+	"art_of_forging.effect.goliath_slayer.name": "巨兽克星",
+	"art_of_forging.effect.goliath_slayer.tooltip": "对首领或类首领实体造成额外 §e%s 点伤害§r。",
+	"tetra.stats.art_of_forging:goliath_slayer": "巨兽克星",
+	"tetra.stats.art_of_forging:goliath_slayer.tooltip_short": "对首领或类首领实体造成额外伤害",
+
 	"art_of_forging.effect.flame_protection.name": "火焰防护",
 	"art_of_forging.effect.flame_protection.tooltip": "佩戴于饰品栏时提供抗火 §e%s§r 效果。",
 	"tetra.stats.art_of_forging:flame_protection": "火焰防护",
@@ -543,5 +683,15 @@
 	"tetra.material.shard_of_malice": "恶意碎片",
 	"tetra.material.shard_of_malice.prefix": "§c恶意碎片§r",
 	"tetra.material.socket_shard_of_malice": "恶意碎片",
-	"tetra.material.socket_shard_of_malice.prefix": "§c恶意碎片§r"
+	"tetra.material.socket_shard_of_malice.prefix": "§c恶意碎片§r",
+
+	"art_of_forging.effect.curio_attr.add.name": "%s",
+	"art_of_forging.effect.curio_attr.base.name": "%s（基础%%）",
+	"art_of_forging.effect.curio_attr.total.name": "%s（总计%%）",
+	"art_of_forging.effect.curio_attr.add.tooltip": "佩戴于饰品栏时提供 §e%s§r %s。",
+	"art_of_forging.effect.curio_attr.base.tooltip": "佩戴于饰品栏时提供 §e%s§r 基础%s。",
+	"art_of_forging.effect.curio_attr.total.tooltip": "佩戴于饰品栏时提供 §e%s§r 总计%s。",
+	"art_of_forging.effect.curio_attr.add.tooltip_short": "佩戴于饰品栏时调整%s（固定值）",
+	"art_of_forging.effect.curio_attr.base.tooltip_short": "佩戴于饰品栏时调整%s（基础百分比）",
+	"art_of_forging.effect.curio_attr.total.tooltip_short": "佩戴于饰品栏时调整%s（总计百分比）"
 }

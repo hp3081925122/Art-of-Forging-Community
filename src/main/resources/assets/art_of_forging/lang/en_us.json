@@ -1204,5 +1204,14 @@
 	"item.tetra.scroll.otherworldly.details": "§l§nOTHERWORLDLY§r\\n After toying with an abandoned ruined portal, I have managed to find a link between this world and other worlds across this foreign realm of reality.",
 
 	"item.tetra.scroll.true_crucible.details": "§c§l§nThe Crucible§r\\n The Crucible, a powerful blade forged from malice and spite. While a potent weapon on its own, forging it in the same fashion as The Architect did allows the blade to gain esoteric properties, coverting part of it's physical damage into the metaphysical.",
-	"art_of_forging.effect.curio_suffix": " [Curio]"
+	"art_of_forging.effect.curio_suffix": " [Curio]",
+	"art_of_forging.effect.curio_attr.add.name": "%s",
+	"art_of_forging.effect.curio_attr.base.name": "%s (Base %%)",
+	"art_of_forging.effect.curio_attr.total.name": "%s (Total %%)",
+	"art_of_forging.effect.curio_attr.add.tooltip": "Grants §e%s§r %s while worn as a curio.",
+	"art_of_forging.effect.curio_attr.base.tooltip": "Grants §e%s§r base %s while worn as a curio.",
+	"art_of_forging.effect.curio_attr.total.tooltip": "Grants §e%s§r total %s while worn as a curio.",
+	"art_of_forging.effect.curio_attr.add.tooltip_short": "Modifies %s (flat) while worn as a curio",
+	"art_of_forging.effect.curio_attr.base.tooltip_short": "Modifies %s (base %%) while worn as a curio",
+	"art_of_forging.effect.curio_attr.total.tooltip_short": "Modifies %s (total %%) while worn as a curio"
 }

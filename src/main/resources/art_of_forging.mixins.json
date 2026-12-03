@@ -11,7 +11,10 @@
     "tetra.client.HoloMaterialEffectGuiMixin",
     "tetra.client.GuiStatBarMixin",
     "tetra.client.GuiStatIndicatorMixin",
-    "tetra.client.BasicStatSorterMixin"
+    "tetra.client.BasicStatSorterMixin",
+    "tetra.client.StatGetterAttributeMixin",
+    "tetra.client.StatGetterAttributeAdditionMixin",
+    "tetra.client.StatGetterAttributeMultiplyMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -2,8 +2,6 @@ package net.acetheeldritchking.art_of_forging.mixins.tetra.client;
 
 import com.google.common.collect.ImmutableList;
 import net.acetheeldritchking.art_of_forging.client.CurioEffectDisplayHelper;
-import net.minecraft.ChatFormatting;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -17,7 +15,7 @@ import java.util.List;
 
 /**
  * 拦截 Tetra 全息球与加工台材料页的效果徽章构造逻辑，
- * 为仅在饰品栏生效的词条自动追加多语言【饰品】后缀。
+ * 为静态饰品词条与自动生成的全属性饰品词条解析本地化名称、短说明并追加多语言【饰品】后缀。
  */
 @Mixin(value = HoloMaterialEffectGui.class, remap = false)
 public class HoloMaterialEffectGuiMixin {
@@ -29,15 +27,15 @@ public class HoloMaterialEffectGuiMixin {
     @Shadow
     List<Component> tooltip;
 
-    // 在材料效果控件初始化完成后，为饰品专属词条同步追加后缀到徽章与悬停提示
+    // 在材料效果控件初始化完成后，为饰品专属词条同步更新本地化名称、后缀与悬停提示
     @Inject(method = "<init>", at = @At("RETURN"))
     private void artOfForging$appendCurioSuffix(int x, int y, String effect, boolean current, boolean preview, CallbackInfo ci) {
         if (CurioEffectDisplayHelper.isCurioEffectId(effect)) {
-            String displayName = CurioEffectDisplayHelper.appendCurioSuffix(I18n.get("tetra.stats." + effect));
+            String displayName = CurioEffectDisplayHelper.resolveDisplayNameForEffectId(effect);
             this.value.setString(displayName);
             this.tooltip = ImmutableList.of(
                     Component.translatable("tetra.holo.craft.materials.stat_effect.tooltip", displayName),
-                    Component.translatable("tetra.stats." + effect + ".tooltip_short").withStyle(ChatFormatting.GRAY)
+                    CurioEffectDisplayHelper.resolveShortTooltipForEffectId(effect)
             );
         }
     }

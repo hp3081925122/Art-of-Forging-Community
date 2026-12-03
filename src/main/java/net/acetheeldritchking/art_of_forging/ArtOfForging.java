@@ -1,6 +1,8 @@
 package net.acetheeldritchking.art_of_forging;
 
 import com.mojang.logging.LogUtils;
+import net.acetheeldritchking.art_of_forging.client.AoFEffectClientStats;
+import net.acetheeldritchking.art_of_forging.client.CurioAttributeClientStats;
 import net.acetheeldritchking.art_of_forging.effects.*;
 import net.acetheeldritchking.art_of_forging.effects.curio.*;
 import net.acetheeldritchking.art_of_forging.effects.potion.PotionEffects;
@@ -150,12 +152,13 @@ public class ArtOfForging {
     }
 
     /**
-     * 通用初始化阶段回调，负责排队注册网络通信数据包。
+     * 通用初始化阶段回调，负责排队注册网络通信数据包与全属性自动饰品词条。
      */
     private void commonSetup(final FMLCommonSetupEvent event) {
-        // 在同步工作队列中注册模组网络通道与消息包
+        // 在同步工作队列中注册模组网络通道与全属性饰品词条注册中心
         event.enqueueWork(() -> {
             AoFPackets.register();
+            CurioAttributeEffectRegistry.init();
         });
     }
 
@@ -212,10 +215,14 @@ public class ArtOfForging {
     @Mod.EventBusSubscriber(modid = MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static class ClientModEvents {
         /**
-         * 客户端初始化事件回调，当前未配置额外的客户端专属注册逻辑。
+         * 客户端初始化事件回调，排队向 Tetra 工作台与全息球注册内置词条及全属性自动饰品词条显示栏。
          */
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> {
+                AoFEffectClientStats.registerStatBars();
+                CurioAttributeClientStats.registerStatBars();
+            });
         }
     }
 }
