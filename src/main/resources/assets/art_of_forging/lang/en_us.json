@@ -1213,5 +1213,10 @@
 	"art_of_forging.effect.curio_attr.total.tooltip": "Grants §e%s§r total %s while worn as a curio.",
 	"art_of_forging.effect.curio_attr.add.tooltip_short": "Modifies %s (flat) while worn as a curio",
 	"art_of_forging.effect.curio_attr.base.tooltip_short": "Modifies %s (base %%) while worn as a curio",
-	"art_of_forging.effect.curio_attr.total.tooltip_short": "Modifies %s (total %%) while worn as a curio"
+	"art_of_forging.effect.curio_attr.total.tooltip_short": "Modifies %s (total %%) while worn as a curio",
+	"art_of_forging.workbench.creative.tool_bypass": "Creative Mode: Tool level requirement bypassed",
+	"art_of_forging.workbench.creative.xp_bypass": "Creative Mode: Experience requirement bypassed (no cost)",
+	"art_of_forging.holo.indicator.section": "Sub-traits (%d)",
+	"art_of_forging.holo.indicator.parent": "Attached to: %s",
+	"tetra.holo.craft.modular_artifact": "Artifacts"
 }

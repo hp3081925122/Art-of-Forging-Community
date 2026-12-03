@@ -5,7 +5,12 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "tetra.ItemModularHandheldAccessor",
-    "tetra.ItemModularHandheldMixin"
+    "tetra.ItemModularHandheldMixin",
+    "tetra.BaseSchematicMixin",
+    "tetra.RemoveSchematicMixin",
+    "tetra.WorkbenchTileMixin",
+    "tetra.AbstractWorkbenchBlockMixin",
+    "tetra.PropertyHelperMixin"
   ],
   "client": [
     "tetra.client.HoloMaterialEffectGuiMixin",
@@ -14,7 +19,34 @@
     "tetra.client.BasicStatSorterMixin",
     "tetra.client.StatGetterAttributeMixin",
     "tetra.client.StatGetterAttributeAdditionMixin",
-    "tetra.client.StatGetterAttributeMultiplyMixin"
+    "tetra.client.StatGetterAttributeMultiplyMixin",
+    "tetra.client.ToolRequirementGuiMixin",
+    "tetra.client.GuiExperienceMixin",
+    "tetra.client.CraftButtonGuiMixin",
+    "tetra.client.GuiTextureAccessor",
+    "tetra.client.GuiStringAccessor",
+    "tetra.client.GuiStatBarAccessor",
+    "tetra.client.GuiStatBarToolAccessor",
+    "tetra.client.StrikingStatIndicatorGuiAccessor",
+    "tetra.client.HoloStatsGuiMixin",
+    "tetra.client.HoloImprovementListGuiMixin",
+    "tetra.client.HoloVariantDetailGuiMixin",
+    "tetra.client.HoloMaterialApplicableMixin",
+    "tetra.client.HoloCraftRootGuiMixin",
+    "tetra.client.ItemModuleMajorAccessor",
+    "tetra.client.ConfigSchematicAccessor",
+    "tetra.client.ModuleRegistryMixin",
+    "tetra.client.HoloSchematicListGuiMixin",
+    "tetra.client.HoloVariantListGuiMixin",
+    "tetra.client.HoloSchematicGuiMixin",
+    "tetra.client.BasicStatSorterAccessor",
+    "tetra.client.StatGetterAttributeAccessor",
+    "tetra.client.StatGetterAttributeAdditionAccessor",
+    "tetra.client.StatGetterAttributeMultiplyAccessor",
+    "tetra.client.StatGetterEffectLevelAccessor",
+    "tetra.client.StatGetterEffectEfficiencyAccessor",
+    "tetra.client.HoloSortButtonMixin",
+    "tetra.client.HoloSortPopoverMixin"
   ],
   "injectors": {
     "defaultRequire": 1

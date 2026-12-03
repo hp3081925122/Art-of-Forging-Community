@@ -693,5 +693,10 @@
 	"art_of_forging.effect.curio_attr.total.tooltip": "佩戴于饰品栏时提供 §e%s§r 总计%s。",
 	"art_of_forging.effect.curio_attr.add.tooltip_short": "佩戴于饰品栏时调整%s（固定值）",
 	"art_of_forging.effect.curio_attr.base.tooltip_short": "佩戴于饰品栏时调整%s（基础百分比）",
-	"art_of_forging.effect.curio_attr.total.tooltip_short": "佩戴于饰品栏时调整%s（总计百分比）"
+	"art_of_forging.effect.curio_attr.total.tooltip_short": "佩戴于饰品栏时调整%s（总计百分比）",
+	"art_of_forging.workbench.creative.tool_bypass": "创造模式：无视工具等级要求",
+	"art_of_forging.workbench.creative.xp_bypass": "创造模式：无视经验要求（不消耗经验）",
+	"art_of_forging.holo.indicator.section": "附加词条 (%d)",
+	"art_of_forging.holo.indicator.parent": "关联主词条：%s",
+	"tetra.holo.craft.modular_artifact": "奇异遗物"
 }

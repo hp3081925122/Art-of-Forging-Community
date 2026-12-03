@@ -1,0 +1,22 @@
+package net.acetheeldritchking.art_of_forging.mixins.tetra.client;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.gen.Accessor;
+import se.mickelus.mutil.gui.GuiString;
+import se.mickelus.mutil.gui.impl.GuiHorizontalLayoutGroup;
+import se.mickelus.tetra.gui.stats.bar.GuiStatBar;
+
+/**
+ * 读取 Tetra 主属性条的标题键、标题控件与当前激活的子指示器容器。
+ */
+@Mixin(value = GuiStatBar.class, remap = false)
+public interface GuiStatBarAccessor {
+    @Accessor("labelKey")
+    String artOfForging$getLabelKey();
+
+    @Accessor("labelString")
+    GuiString artOfForging$getLabelString();
+
+    @Accessor("indicatorGroup")
+    GuiHorizontalLayoutGroup artOfForging$getIndicatorGroup();
+}

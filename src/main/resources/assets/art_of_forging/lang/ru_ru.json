@@ -450,5 +450,10 @@
 	"art_of_forging.effect.curio_attr.total.tooltip": "При ношении в слоте аксессуара даёт §e%s§r к итогу «%s».",
 	"art_of_forging.effect.curio_attr.add.tooltip_short": "Изменяет «%s» (фикс.) при ношении в слоте аксессуара",
 	"art_of_forging.effect.curio_attr.base.tooltip_short": "Изменяет «%s» (баз. %%) при ношении в слоте аксессуара",
-	"art_of_forging.effect.curio_attr.total.tooltip_short": "Изменяет «%s» (итог. %%) при ношении в слоте аксессуара"
+	"art_of_forging.effect.curio_attr.total.tooltip_short": "Изменяет «%s» (итог. %%) при ношении в слоте аксессуара",
+	"art_of_forging.workbench.creative.tool_bypass": "Творческий режим: требование к уровню инструмента игнорируется",
+	"art_of_forging.workbench.creative.xp_bypass": "Творческий режим: требование к опыту игнорируется (без затрат)",
+	"art_of_forging.holo.indicator.section": "Доп. свойства (%d)",
+	"art_of_forging.holo.indicator.parent": "Связано с: %s",
+	"tetra.holo.craft.modular_artifact": "Артефакты"
 }
