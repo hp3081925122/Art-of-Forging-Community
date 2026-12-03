@@ -1,0 +1,26 @@
+# Eclipse 开发目录与配置
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# IntelliJ IDEA 开发目录与配置
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# Gradle 构建缓存与产物
+build
+.gradle
+mcmodsrepo
+
+# 运行目录与临时文件
+eclipse
+run
+run-data
+runs
+forge*changelog.txt
