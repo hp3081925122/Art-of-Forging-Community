@@ -1,25 +1,22 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "gbg",
-    "pfp",
-    "gsg"
+    " g ",
+    "pbp",
+    " s "
   ],
   "key": {
     "g": {
       "item": "minecraft:gold_ingot"
     },
-    "b": {
-      "item": "minecraft:blaze_powder"
-    },
     "p": {
       "item": "minecraft:paper"
     },
-    "f": {
-      "item": "minecraft:feather"
+    "b": {
+      "item": "minecraft:iron_block"
     },
     "s": {
-      "item": "minecraft:iron_sword"
+      "item": "minecraft:iron_ingot"
     }
   },
   "result": {
@@ -29,19 +26,19 @@
       "BlockEntityTag": {
         "data": [
           {
-            "key": "warforge/lance",
-            "details": "warforge_lance",
+            "key": "single/head/heavy_mace/heavy_mace",
+            "details": "heavy_mace",
             "intricate": false,
             "material": 2,
-            "ribbon": "e09f3e",
+            "ribbon": "7a82c4",
             "glyphs": [
-              7,
-              10,
-              5,
-              11
+              6,
+              15,
+              4,
+              8
             ],
             "schematics": [
-              "tetra:warforge/lance"
+              "tetra:single/head/heavy_mace/heavy_mace"
             ]
           }
         ]

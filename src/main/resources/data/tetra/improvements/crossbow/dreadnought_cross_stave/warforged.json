@@ -1,0 +1,10 @@
+[
+  {
+    "key": "dreadnought_cross_stave/warforged",
+    "level": 0,
+    "integrity": -1,
+    "effects": {
+      "art_of_forging:bolt_volley": 4
+    }
+  }
+]

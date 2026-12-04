@@ -1,0 +1,35 @@
+[
+  {
+    "key": "heavy_mace_hone/wind_burst",
+    "level": 1,
+    "integrity": -1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:wind_burst": 1
+    }
+  },
+  {
+    "key": "heavy_mace_hone/wind_burst",
+    "level": 2,
+    "integrity": -1,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:wind_burst": 2
+    }
+  },
+  {
+    "key": "heavy_mace_hone/wind_burst",
+    "level": 3,
+    "integrity": -2,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:wind_burst": 3
+    }
+  }
+]

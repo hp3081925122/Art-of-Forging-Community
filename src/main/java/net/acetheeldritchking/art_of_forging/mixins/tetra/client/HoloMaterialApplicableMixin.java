@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import se.mickelus.tetra.blocks.workbench.WorkbenchTile;
 import se.mickelus.tetra.items.modular.IModularItem;
@@ -92,7 +93,7 @@ public abstract class HoloMaterialApplicableMixin {
         this.tooltip.remove(this.tooltip.size() - 1);
         this.tooltip.remove(this.tooltip.size() - 1);
 
-        ItemStack holosphere = ModularHolosphereItem.findHolosphere(player, level, pos);
+        ItemStack holosphere = artOfForging$findHolosphereOrCreative(player, level, pos);
         if (holosphere.isEmpty()) {
             this.tooltip.add(Component.translatable("tetra.holo.craft.holosphere_shortcut_disabled"));
             this.tooltip.add(Component.translatable("tetra.holo.craft.holosphere_shortcut_missing")
@@ -105,6 +106,24 @@ public abstract class HoloMaterialApplicableMixin {
         this.itemStack = itemStack;
         this.slot = slot;
         this.schematic = schematic;
+    }
+
+    /**
+     * 原版「点击查看属性」要求背包或附近有全息球；创造模式玩家视为已持有全息球，直接放行。
+     */
+    @Redirect(method = "update", at = @At(value = "INVOKE",
+            target = "Lse/mickelus/tetra/items/modular/impl/holo/ModularHolosphereItem;findHolosphere(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/item/ItemStack;"))
+    private ItemStack artOfForging$creativeHolosphere(Player player, Level level, BlockPos pos) {
+        return artOfForging$findHolosphereOrCreative(player, level, pos);
+    }
+
+    @Unique
+    private static ItemStack artOfForging$findHolosphereOrCreative(Player player, Level level, BlockPos pos) {
+        ItemStack found = ModularHolosphereItem.findHolosphere(player, level, pos);
+        if (found.isEmpty() && player != null && player.isCreative()) {
+            return ModularHolosphereItem.getCreativeItemStack();
+        }
+        return found;
     }
 
     @Unique

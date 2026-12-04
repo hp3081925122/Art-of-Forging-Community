@@ -164,6 +164,10 @@ public class ArtOfForging {
         MinecraftForge.EVENT_BUS.register(new WhirlwindCleaveEffect());
         // 骑枪左键穿透突刺、右键相对速度动量冲锋与奔袭小词条效果
         MinecraftForge.EVENT_BUS.register(new LanceChargeEffect());
+        // 重锤下落猛击、冲击波击退与风爆弹射效果
+        MinecraftForge.EVENT_BUS.register(new HeavyMaceEffect());
+        // 无畏弩身储矢：拉满后继续按住右键额外存箭，左键逐支射出
+        MinecraftForge.EVENT_BUS.register(new BoltReserveEffect());
 
         // ==================== 注册饰品槽位效果监听 ====================
         // 奥术魔法抗性饰品效果
@@ -230,6 +234,7 @@ public class ArtOfForging {
             event.accept(this.setupSchematic("double/whirlwind_greataxe/whirlwind_greataxe", "whirlwind_greataxe", new String[]{"double/whirlwind_greataxe/whirlwind_greataxe"}, false, 1, 0xEBF4FF, 6, 12, 3, 10));
             event.accept(this.setupSchematic("single/head/lance_head/lance_head", "art_of_forging", new String[]{"single/head/lance_head/lance_head"}, false, 1, 0x708090, 7, 5, 2, 7));
             event.accept(this.setupSchematic("warforge/lance", "warforge_lance", new String[]{"warforge/lance"}, false, 2, 0xE09F3E, 7, 10, 5, 11));
+            event.accept(this.setupSchematic("single/head/heavy_mace/heavy_mace", "heavy_mace", new String[]{"single/head/heavy_mace/heavy_mace"}, false, 2, 0x7A82C4, 6, 15, 4, 8));
             event.accept(this.setupSchematic("sword/thousand_cold_nights", "otherworldly",new String[]{"sword/katana/murasama_blade", "sword/thousand_cold_nights"}, true, 2, 6061184, 7, 8, 14, 13));
         }
     }

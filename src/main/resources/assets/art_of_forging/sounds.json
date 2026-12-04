@@ -38,5 +38,36 @@
       "art_of_forging:item/lance/lunge3"
     ],
     "subtitle": "subtitles.art_of_forging.item.lance.lunge"
+  },
+  "item.mace.smash_air": {
+    "sounds": [
+      "art_of_forging:item/mace/smash_air1",
+      "art_of_forging:item/mace/smash_air2",
+      "art_of_forging:item/mace/smash_air3"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.mace.smash_air"
+  },
+  "item.mace.smash_ground": {
+    "sounds": [
+      "art_of_forging:item/mace/smash_ground1",
+      "art_of_forging:item/mace/smash_ground2",
+      "art_of_forging:item/mace/smash_ground3",
+      "art_of_forging:item/mace/smash_ground4"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.mace.smash_ground"
+  },
+  "item.mace.smash_ground_heavy": {
+    "sounds": [
+      "art_of_forging:item/mace/smash_ground_heavy"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.mace.smash_ground"
+  },
+  "item.mace.wind_burst": {
+    "sounds": [
+      "art_of_forging:item/mace/wind_burst1",
+      "art_of_forging:item/mace/wind_burst2",
+      "art_of_forging:item/mace/wind_burst3"
+    ],
+    "subtitle": "subtitles.art_of_forging.item.mace.wind_burst"
   }
 }

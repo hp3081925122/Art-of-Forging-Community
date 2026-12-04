@@ -103,5 +103,18 @@
   "tetra.improvement.lance_head/tempered.description": "Attacks partially ignore armor.",
   "tetra.improvement.lance_head/warforged.name": "Warforged",
   "tetra.improvement.lance_head/warforged.prefix": "Warforged",
-  "tetra.improvement.lance_head/warforged.description": "Grants Charge Stride, building speed per second while sprinting during right-click charge, decaying when stopping sprinting, and clearing when stopping the charge."
+  "tetra.improvement.lance_head/warforged.description": "Grants Charge Stride, building speed per second while sprinting during right-click charge, decaying when stopping sprinting, and clearing when stopping the charge.",
+  "tetra.improvement.heavy_mace_hone/density.name": "Honed: Density",
+  "tetra.improvement.heavy_mace_hone/density.description": "Increases Heavy Smash fall-scaled bonus damage.",
+  "tetra.improvement.heavy_mace_hone/breach.name": "Honed: Breach",
+  "tetra.improvement.heavy_mace_hone/breach.description": "Allows attacks to ignore a portion of target armor.",
+  "tetra.improvement.heavy_mace_hone/wind_burst.name": "Honed: Wind Burst",
+  "tetra.improvement.heavy_mace_hone/wind_burst.description": "Launches you skyward with a wind burst on smash hits; higher levels launch higher.",
+  "tetra.improvement.heavy_mace_hone/leap.name": "Honed: Skyward Leap",
+  "tetra.improvement.heavy_mace_hone/leap.description": "Right-click on the ground to leap upward; higher levels leap higher (4/6/8 blocks).",
+  "tetra.improvement.dreadnought_cross_stave_hone/autoload.name": "Honed: Auto-Loading",
+  "tetra.improvement.dreadnought_cross_stave_hone/autoload.description": "Automatically loads 1 round every 3s.",
+  "tetra.improvement.dreadnought_cross_stave/warforged.name": "Warforged",
+  "tetra.improvement.dreadnought_cross_stave/warforged.prefix": "Warforged",
+  "tetra.improvement.dreadnought_cross_stave/warforged.description": "Grants Full Volley: fired arrows deal extra damage equal to rounds loaded × 4%%."
 }

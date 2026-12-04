@@ -6,6 +6,7 @@ import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackContext;
 import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.acetheeldritchking.art_of_forging.networking.AoFPackets;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindStateS2CPacket;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -198,6 +199,8 @@ public class WhirlwindCleaveEffect {
     ) {
         double baseAttack = GauntletFlurryEffect.computeHandAttackDamage(player, st.hand, stack);
         int damagePercent = getWhirlwindDamagePercent(stack);
+        // 风尘粒子颜色跟随斧头模块材料的数据包染色
+        DustParticleOptions windDust = new DustParticleOptions(WhirlwindColor.getVfxColor(stack), 1.5F);
         double multiplier = damagePercent / 100.0D;
         int fireAspect = stack.getEnchantmentLevel(Enchantments.FIRE_ASPECT);
         double radius = getWhirlwindRadius(stack);
@@ -243,10 +246,10 @@ public class WhirlwindCleaveEffect {
                     victim.push(dir.x * push, 0.06D * resist, dir.z * push);
                     victim.hurtMarked = true;
                 }
-                // 命中目标纯白色云雾与斩击火花粒子
-                serverLevel.sendParticles(ParticleTypes.CLOUD,
+                // 命中目标材料色风尘与斩击火花粒子
+                serverLevel.sendParticles(windDust,
                         victim.getX(), victim.getY(0.55D), victim.getZ(),
-                        4, 0.24D, 0.20D, 0.24D, 0.04D);
+                        6, 0.26D, 0.22D, 0.26D, 0.0D);
                 serverLevel.sendParticles(ParticleTypes.SWEEP_ATTACK,
                         victim.getX(), victim.getY(0.60D), victim.getZ(),
                         1, 0.0D, 0.0D, 0.0D, 0.0D);
@@ -263,11 +266,14 @@ public class WhirlwindCleaveEffect {
                     SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.28F, 1.55F);
         }
 
-        // 玩家周身环形纯白色气流粒子
+        // 玩家周身环形气流粒子：少量白色云雾打底，主体为斧头材料色风尘
         double spread = Math.max(1.2D, radius * 0.52D);
         serverLevel.sendParticles(ParticleTypes.CLOUD,
                 player.getX(), player.getY() + 0.95D, player.getZ(),
-                7, spread, 0.12D, spread, 0.03D);
+                2, spread, 0.12D, spread, 0.03D);
+        serverLevel.sendParticles(windDust,
+                player.getX(), player.getY() + 0.95D, player.getZ(),
+                12, spread, 0.14D, spread, 0.0D);
 
         // 每两圈消耗 1 点耐久并推进 Tetra 打磨进度
         if (st.spinTicks > 0 && st.spinTicks % (SPIN_PERIOD_TICKS * 2) == 3

@@ -19,7 +19,7 @@
   "tetra.improvement.blade/esoteric_tier.prefix": "奥秘",
   "tetra.improvement.blade/esoteric_tier.description": "增加奥秘利刃伤害",
   "tetra.improvement.nano_fused.name": "纳米融合",
-  "tetra.improvement.nano_fused.description": "将武器与纳米类虫体融合，以此改变某些生物的掉落物。",
+  "tetra.improvement.nano_fused.description": "将武器与纳米昆虫融合，以此改变某些生物的掉落物。",
   "tetra.improvement.sword/thousand_cold_nights_imprv.name": "恶魔",
   "tetra.improvement.sword/thousand_cold_nights_imprv.description": "将你的武士刀变为千夜寒。",
   "tetra.improvement.halberd_head/serrated.name": "锯齿",
@@ -104,5 +104,18 @@
   "tetra.improvement.lance_head/tempered.description": "攻击时部分无视目标护甲。",
   "tetra.improvement.lance_head/warforged.name": "战争铸造",
   "tetra.improvement.lance_head/warforged.prefix": "战铸",
-  "tetra.improvement.lance_head/warforged.description": "赋予「奔袭」词条，长按右键突刺并奔跑时每秒叠加移速，停止奔跑每秒衰减，停止冲锋则移除加成。"
+  "tetra.improvement.lance_head/warforged.description": "赋予「奔袭」词条，长按右键突刺并奔跑时每秒叠加移速，停止奔跑每秒衰减，停止冲锋则移除加成。",
+  "tetra.improvement.heavy_mace_hone/density.name": "打磨：致密",
+  "tetra.improvement.heavy_mace_hone/density.description": "提高重锤下落猛击造成的额外伤害倍率。",
+  "tetra.improvement.heavy_mace_hone/breach.name": "打磨：破甲",
+  "tetra.improvement.heavy_mace_hone/breach.description": "使重锤攻击无视目标部分护甲。",
+  "tetra.improvement.heavy_mace_hone/wind_burst.name": "打磨：风爆",
+  "tetra.improvement.heavy_mace_hone/wind_burst.description": "下落猛击命中时引爆风爆将自身弹向空中，等级越高弹射越高。",
+  "tetra.improvement.heavy_mace_hone/leap.name": "打磨：跃空",
+  "tetra.improvement.heavy_mace_hone/leap.description": "站在地面时右键向上跃起，等级越高跃起越高（4/6/8格）。",
+  "tetra.improvement.dreadnought_cross_stave_hone/autoload.name": "打磨：自动装填",
+  "tetra.improvement.dreadnought_cross_stave_hone/autoload.description": "每3秒自动装填1发。",
+  "tetra.improvement.dreadnought_cross_stave/warforged.name": "战争铸造",
+  "tetra.improvement.dreadnought_cross_stave/warforged.prefix": "战铸",
+  "tetra.improvement.dreadnought_cross_stave/warforged.description": "赋予「满载射击」词条，射出的箭矢伤害增加 已装填数量 × 4%%。"
 }

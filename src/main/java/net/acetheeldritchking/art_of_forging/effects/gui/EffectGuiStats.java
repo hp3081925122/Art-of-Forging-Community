@@ -323,6 +323,54 @@ public class EffectGuiStats {
     public static final String lanceLungeTooltip =
             ArtOfForging.MOD_ID + ".effect.lance_lunge.tooltip";
 
+    // 重锤猛击效果（下落超过 1.5 格命中时触发三段下落额外伤害、免除本次摔伤并释放范围冲击波，等级为威力百分比，效率为冲击波半径）
+    public static final ItemEffect heavySmashEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":heavy_smash");
+    public static final String heavySmashName =
+            ArtOfForging.MOD_ID + ".effect.heavy_smash.name";
+    public static final String heavySmashTooltip =
+            ArtOfForging.MOD_ID + ".effect.heavy_smash.tooltip";
+
+    // 重锤猛击小词条「风爆」（挂靠于重锤猛击主属性条，移植自高版本 Wind Burst 附魔：猛击命中后引爆风爆高高弹起，并在落回起跳高度以上时免受摔伤）
+    public static final ItemEffect windBurstEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":wind_burst");
+    public static final String windBurstName =
+            ArtOfForging.MOD_ID + ".effect.wind_burst.name";
+    public static final String windBurstTooltip =
+            ArtOfForging.MOD_ID + ".effect.wind_burst.tooltip";
+
+    // 无畏弩身词条「储矢」（拉满后继续按住右键额外存箭，词条等级为最大存箭数，左键逐支射出）
+    public static final ItemEffect boltReserveEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":bolt_reserve");
+    public static final String boltReserveName =
+            ArtOfForging.MOD_ID + ".effect.bolt_reserve.name";
+    public static final String boltReserveTooltip =
+            ArtOfForging.MOD_ID + ".effect.bolt_reserve.tooltip";
+
+    // 无畏弩身打磨小词条「自动装填」（每 3 秒为背包中装填最多的储矢弩自动装填 1 发）
+    public static final ItemEffect boltAutoloadEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":bolt_autoload");
+    public static final String boltAutoloadName =
+            ArtOfForging.MOD_ID + ".effect.bolt_autoload.name";
+    public static final String boltAutoloadTooltip =
+            ArtOfForging.MOD_ID + ".effect.bolt_autoload.tooltip";
+
+    // 无畏弩身战争铸造子词条「满载射击」（射出箭矢伤害 + 已装填数量 × 等级%）
+    public static final ItemEffect boltVolleyEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":bolt_volley");
+    public static final String boltVolleyName =
+            ArtOfForging.MOD_ID + ".effect.bolt_volley.name";
+    public static final String boltVolleyTooltip =
+            ArtOfForging.MOD_ID + ".effect.bolt_volley.tooltip";
+
+    // 重锤打磨小词条「跃空」（右键在地面向上跃起，词条等级即跃起高度，单位：格）
+    public static final ItemEffect maceLeapEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":mace_leap");
+    public static final String maceLeapName =
+            ArtOfForging.MOD_ID + ".effect.mace_leap.name";
+    public static final String maceLeapTooltip =
+            ArtOfForging.MOD_ID + ".effect.mace_leap.tooltip";
+
     // ================= 饰品专属效果 =================
 
     // 额外腰带槽位效果

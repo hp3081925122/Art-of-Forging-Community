@@ -1,0 +1,8 @@
+[
+    {
+        "modules": [ "double/whirlwind_greataxe", "double/basic_axe" ],
+        "attributes": {
+            "**generic.attack_damage": 0.2
+        }
+    }
+]

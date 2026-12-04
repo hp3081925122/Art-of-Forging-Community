@@ -7,7 +7,10 @@
       "honed": 1
     },
     "effects": {
-      "art_of_forging:lance_lunge": 1
+      "art_of_forging:lance_lunge": [
+        1,
+        1
+      ]
     }
   },
   {
@@ -18,7 +21,10 @@
       "honed": 2
     },
     "effects": {
-      "art_of_forging:lance_lunge": 2
+      "art_of_forging:lance_lunge": [
+        2,
+        2
+      ]
     }
   },
   {
@@ -29,7 +35,10 @@
       "honed": 3
     },
     "effects": {
-      "art_of_forging:lance_lunge": 3
+      "art_of_forging:lance_lunge": [
+        3,
+        3
+      ]
     }
   }
 ]

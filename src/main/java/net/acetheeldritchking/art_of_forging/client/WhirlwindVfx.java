@@ -13,10 +13,11 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
+import org.joml.Vector3f;
 
 /**
- * 旋风巨斧纯白色系 3D 世界刀光渲染工具：
- * 完整复刻回旋双层圆盘斩痕与第一人称横扫弧光，整体配色统一为高对比纯白/银白色系。
+ * 旋风巨斧 3D 世界刀光渲染工具：
+ * 回旋双层圆盘斩痕与第一人称横扫弧光；贴图为白色，由顶点色按斧头材料染色（见 WhirlwindColor）。
  */
 @OnlyIn(Dist.CLIENT)
 public final class WhirlwindVfx {
@@ -69,7 +70,7 @@ public final class WhirlwindVfx {
      */
     public static void drawWhiteSlashArc(PoseStack ps, MultiBufferSource buffers, float bodyYaw, double centerY, double forwardShift,
                                          double innerR, double outerR, float pitchXDeg, float tiltZDeg,
-                                         float startDeg, float endDeg, float k) {
+                                         float startDeg, float endDeg, float k, Vector3f color) {
         float sweepProgress = Mth.clamp(k * 3.20F, 0.0F, 1.0F);
         float fade = k < 0.45F ? 1.0F : Mth.clamp((1.0F - k) / 0.55F, 0.0F, 1.0F);
         float currentEnd = Mth.lerp(sweepProgress, startDeg, endDeg);
@@ -102,7 +103,7 @@ public final class WhirlwindVfx {
             Vec3 out1 = new Vec3(Math.sin(a1) * outerR, 0.0D, Math.cos(a1) * outerR);
             Vec3 in1 = new Vec3(Math.sin(a1) * rIn1, 0.0D, Math.cos(a1) * rIn1);
 
-            quadTwoSided(pose, vcBase, in0, in1, out1, out0, t0, 0.0F, t1, 1.0F, 0.98F, 0.99F, 1.0F, 0.94F * fade);
+            quadTwoSided(pose, vcBase, in0, in1, out1, out0, t0, 0.0F, t1, 1.0F, 0.98F * color.x, 0.99F * color.y, color.z, 0.94F * fade);
         }
 
         VertexConsumer vcGlow = buffers.getBuffer(additive(ARC_STRIP));
@@ -121,7 +122,7 @@ public final class WhirlwindVfx {
             Vec3 out1 = new Vec3(Math.sin(a1) * (outerR + 0.06D), 0.015D, Math.cos(a1) * (outerR + 0.06D));
             Vec3 in1 = new Vec3(Math.sin(a1) * rIn1, 0.015D, Math.cos(a1) * rIn1);
 
-            quadTwoSided(pose, vcGlow, in0, in1, out1, out0, t0, 0.0F, t1, 1.0F, 0.96F * fade, 0.98F * fade, fade, 1.0F);
+            quadTwoSided(pose, vcGlow, in0, in1, out1, out0, t0, 0.0F, t1, 1.0F, 0.96F * color.x * fade, 0.98F * color.y * fade, color.z * fade, 1.0F);
         }
         ps.popPose();
     }
@@ -130,7 +131,7 @@ public final class WhirlwindVfx {
      * 绘制第三人称视角下的高速旋转纯白色圆盘刀光。
      */
     public static void drawWhiteSlashDisc(PoseStack ps, MultiBufferSource buffers, double yOffset, float radius, float spinDeg,
-                                          float tiltX, float tiltZ, float alpha, boolean silverAccent) {
+                                          float tiltX, float tiltZ, float alpha, boolean silverAccent, Vector3f color) {
         if (alpha <= 0.01F || radius <= 0.05F) {
             return;
         }
@@ -146,9 +147,11 @@ public final class WhirlwindVfx {
         Vec3 c = new Vec3(radius, 0.0D, radius);
         Vec3 d = new Vec3(-radius, 0.0D, radius);
 
-        float r = silverAccent ? 0.90F : 0.98F;
-        float g = silverAccent ? 0.94F : 0.99F;
-        float bl = 1.0F;
+        // 内层斩盘略暗，形成内外两层的层次
+        float shade = silverAccent ? 0.86F : 1.0F;
+        float r = color.x * shade;
+        float g = color.y * shade;
+        float bl = color.z * shade;
         quadTwoSided(pose, buffers.getBuffer(RenderType.entityTranslucent(SLASH)),
                 a, b, c, d, 0.0F, 0.0F, 1.0F, 1.0F, r, g, bl, 0.90F * alpha);
         quadTwoSided(pose, buffers.getBuffer(additive(SLASH)),

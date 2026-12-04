@@ -27,6 +27,29 @@
               ]
             }
           ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tetra:scroll_rolled",
+          "functions": [
+            {
+              "function": "tetra:scroll",
+              "key": "warforge/dreadnought_crossbow",
+              "details": "warforge_dreadnought_crossbow",
+              "intricate": false,
+              "material": 2,
+              "ribbon": "5b8fb3",
+              "glyphs": [
+                8,
+                5,
+                10,
+                7
+              ],
+              "schematics": [
+                "tetra:warforge/dreadnought_crossbow"
+              ]
+            }
+          ]
         }
       ]
     }

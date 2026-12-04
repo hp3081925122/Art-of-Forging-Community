@@ -179,5 +179,10 @@
   "tetra.module.single/lance_head.name": "Наконечник рыцарского копья",
   "tetra.module.single/lance_head.description": "Наконечник рыцарского копья с гардой для выпадов и натиска.",
   "tetra.module.single/lance_head.material_name": "%s наконечник копья",
-  "tetra.module.single/lance_head.prefix": "%s"
+  "tetra.module.single/lance_head.prefix": "%s",
+  "tetra.module.single/heavy_mace.item_name": "Тяжёлая булава",
+  "tetra.module.single/heavy_mace.name": "Навершие тяжёлой булавы",
+  "tetra.module.single/heavy_mace.description": "Массивное навершие тяжёлой булавы, наносящее сокрушительный удар и ударную волну в падении.",
+  "tetra.module.single/heavy_mace.material_name": "%s навершие тяжёлой булавы",
+  "tetra.module.single/heavy_mace.prefix": "%s"
 }

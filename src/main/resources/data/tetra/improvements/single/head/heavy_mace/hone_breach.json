@@ -1,0 +1,46 @@
+[
+  {
+    "key": "heavy_mace_hone/breach",
+    "level": 1,
+    "integrity": -1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "armorPenetration": 15
+    }
+  },
+  {
+    "key": "heavy_mace_hone/breach",
+    "level": 2,
+    "integrity": -1,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "armorPenetration": 30
+    }
+  },
+  {
+    "key": "heavy_mace_hone/breach",
+    "level": 3,
+    "integrity": -2,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "armorPenetration": 45
+    }
+  },
+  {
+    "key": "heavy_mace_hone/breach",
+    "level": 4,
+    "integrity": -2,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "armorPenetration": 60
+    }
+  }
+]

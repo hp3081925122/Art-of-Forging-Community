@@ -12,6 +12,7 @@
     "minecraft.PlayerLanceMixin",
     "tetra.DataStoreMixin",
     "tetra.ItemModularHandheldAccessor",
+    "tetra.ModularCrossbowItemImplInvoker",
     "tetra.ItemModularHandheldMixin",
     "tetra.ItemModularHandheldSweepMixin",
     "tetra.TruesweepPacketMixin",
@@ -32,6 +33,7 @@
   "client": [
     "tetra.client.HoloMaterialDetailGuiMixin",
     "tetra.client.HoloMaterialEffectGuiMixin",
+    "tetra.client.HoloMaterialTranslationGuiMixin",
     "tetra.client.ItemModuleMixin",
     "tetra.client.GuiStatBarMixin",
     "tetra.client.GuiStatIndicatorMixin",

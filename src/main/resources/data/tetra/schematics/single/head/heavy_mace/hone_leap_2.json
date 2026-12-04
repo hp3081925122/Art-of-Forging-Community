@@ -1,0 +1,45 @@
+{
+  "replace": true,
+  "slots": [
+    "single/head"
+  ],
+  "materialSlotCount": 1,
+  "hone": true,
+  "rarity": "hone",
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "tetra:textures/gui/aof_glyph.png",
+    "textureX": 176,
+    "textureY": 32
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:module",
+        "module": "single/heavy_mace"
+      },
+      {
+        "type": "tetra:improvement",
+        "improvement": "heavy_mace_hone/leap",
+        "level": 1
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "minecraft:shulker_shell"
+        ],
+        "count": 1
+      },
+      "requiredTools": {
+        "hammer_dig": "minecraft:diamond"
+      },
+      "improvements": {
+        "heavy_mace_hone/leap": 2
+      }
+    }
+  ]
+}

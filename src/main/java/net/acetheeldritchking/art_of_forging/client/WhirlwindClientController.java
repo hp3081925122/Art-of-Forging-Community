@@ -7,6 +7,7 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.acetheeldritchking.art_of_forging.ArtOfForging;
 import net.acetheeldritchking.art_of_forging.effects.WhirlwindCleaveEffect;
+import net.acetheeldritchking.art_of_forging.effects.WhirlwindColor;
 import net.acetheeldritchking.art_of_forging.networking.AoFPackets;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindHoldC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindStateS2CPacket;
@@ -33,6 +34,7 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import org.joml.Vector3f;
 import org.slf4j.Logger;
 
 import javax.annotation.Nullable;
@@ -92,6 +94,10 @@ public final class WhirlwindClientController {
             st.radius = packet.getRadius() > 0.5F ? packet.getRadius() : (float) WhirlwindCleaveEffect.DEFAULT_WHIRLWIND_RADIUS;
             if (newlyStarted) {
                 st.spinTicks = 0;
+                Entity owner = mc.level.getEntity(packet.getEntityId());
+                if (owner instanceof LivingEntity living) {
+                    refreshColors(st, living.getItemInHand(st.hand));
+                }
             }
             if (mc.player != null && packet.getEntityId() == mc.player.getId() && newlyStarted) {
                 onLocalWhirlwindStarted(mc);
@@ -285,6 +291,8 @@ public final class WhirlwindClientController {
                 }
                 continue;
             }
+            // 刀光颜色跟随斧头模块材料的数据包染色
+            refreshColors(st, living.getItemInHand(st.hand));
             st.spinTicks++;
         }
     }
@@ -390,12 +398,12 @@ public final class WhirlwindClientController {
                     float yaw = living.getViewYRot(partialTick);
                     WhirlwindVfx.drawWhiteSlashArc(ps, buffers, yaw, 1.24D, 0.28D,
                             1.10D * visualScale, 2.35D * visualScale, 0.0F, 3.0F * spinSign,
-                            -68.0F * spinSign, 68.0F * spinSign, k);
+                            -68.0F * spinSign, 68.0F * spinSign, k, st.color);
                     drewAny = true;
                 }
             } else {
-                WhirlwindVfx.drawWhiteSlashDisc(ps, buffers, 0.98D, 2.75F * visualScale, spinSign * spinDeg, 0.0F, 0.0F, 0.88F, false);
-                WhirlwindVfx.drawWhiteSlashDisc(ps, buffers, 1.02D, 2.10F * visualScale, spinSign * spinDeg + 180.0F, 3.0F, -3.0F, 0.74F, true);
+                WhirlwindVfx.drawWhiteSlashDisc(ps, buffers, 0.98D, 2.75F * visualScale, spinSign * spinDeg, 0.0F, 0.0F, 0.88F, false, st.color);
+                WhirlwindVfx.drawWhiteSlashDisc(ps, buffers, 1.02D, 2.10F * visualScale, spinSign * spinDeg + 180.0F, 3.0F, -3.0F, 0.74F, true, st.innerColor);
                 drewAny = true;
             }
             ps.popPose();
@@ -416,5 +424,14 @@ public final class WhirlwindClientController {
         InteractionHand hand = InteractionHand.MAIN_HAND;
         float radius = (float) WhirlwindCleaveEffect.DEFAULT_WHIRLWIND_RADIUS;
         int spinTicks;
+        Vector3f color = new Vector3f(1.0F, 1.0F, 1.0F);
+        // 内层小斩盘颜色：另一侧为斧头时取其材料色，否则与外层相同
+        Vector3f innerColor = color;
+    }
+
+    private static void refreshColors(SpinAnimState st, ItemStack stack) {
+        st.color = WhirlwindColor.getVfxColor(stack);
+        Vector3f opposite = WhirlwindColor.getOppositeAxeVfxColor(stack);
+        st.innerColor = opposite != null ? opposite : st.color;
     }
 }

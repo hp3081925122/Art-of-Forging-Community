@@ -1,0 +1,43 @@
+{
+  "replace": true,
+  "slots": [
+    "crossbow/stave"
+  ],
+  "materialSlotCount": 0,
+  "rarity": "temporary",
+  "displayType": "improvement",
+  "glyph": {
+    "textureX": 128,
+    "textureY": 240
+  },
+  "requirement": {
+    "type": "tetra:and",
+    "requirements": [
+      {
+        "type": "tetra:locked",
+        "key": "tetra:warforge/dreadnought_crossbow"
+      },
+      {
+        "type": "tetra:module",
+        "module": "crossbow/dreadnought_cross_stave"
+      },
+      {
+        "type": "tetra:not",
+        "requirement": {
+          "type": "tetra:improvement",
+          "improvement": "dreadnought_cross_stave/warforged"
+        }
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "requiredTools": {
+        "hammer_dig": "minecraft:iron"
+      },
+      "improvements": {
+        "dreadnought_cross_stave/warforged": 0
+      }
+    }
+  ]
+}

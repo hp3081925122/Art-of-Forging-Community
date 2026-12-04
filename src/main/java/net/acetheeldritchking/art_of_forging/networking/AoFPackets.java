@@ -8,6 +8,7 @@ import net.acetheeldritchking.art_of_forging.networking.packet.LanceHitFeedbackS
 import net.acetheeldritchking.art_of_forging.networking.packet.LanceJabC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.LifeStealParticlesS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.SoulChargedParticlesS2CPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.BoltReserveFireC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindHoldC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindStateS2CPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -92,6 +93,13 @@ public class AoFPackets {
                 .decoder(WhirlwindStateS2CPacket::new)
                 .encoder(WhirlwindStateS2CPacket::toBytes)
                 .consumerMainThread(WhirlwindStateS2CPacket::handle)
+                .add();
+
+        // 注册储矢左键射出存箭数据包（客户端 -> 服务端）
+        net.messageBuilder(BoltReserveFireC2SPacket.class, id(), NetworkDirection.PLAY_TO_SERVER)
+                .decoder(BoltReserveFireC2SPacket::new)
+                .encoder(BoltReserveFireC2SPacket::toBytes)
+                .consumerMainThread(BoltReserveFireC2SPacket::handle)
                 .add();
 
         // 注册骑枪左键穿透突刺触发数据包（客户端 -> 服务端）

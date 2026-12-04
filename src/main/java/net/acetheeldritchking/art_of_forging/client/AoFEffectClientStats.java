@@ -82,9 +82,11 @@ public final class AoFEffectClientStats {
         registerStaticTooltipBar(conqueringEffect, conqueringName, conqueringTooltip);
         registerStaticTooltipBar(subjugationEffect, subjugationName, subjugationTooltip);
         registerIntegerBar(goliathSlayerEffect, goliathSlayerName, goliathSlayerTooltip);
+        registerBoltReserveBar();
         registerGauntletFlurryBar();
         registerWhirlwindCleaveBar();
         registerLanceChargeBar();
+        registerHeavyMaceBar();
 
         // ==================== 7 个饰品专属内置词条（由 GuiStatBarMixin 自动追加【饰品】后缀） ====================
         registerIntegerBar(flameProtectionEffect, flameProtectionName, flameProtectionTooltip);
@@ -180,6 +182,48 @@ public final class AoFEffectClientStats {
                     LabelGetterBasic.percentageLabel,
                     new TooltipGetterInteger(tooltipKey, statGetter)
             );
+        });
+    }
+
+    /**
+     * 注册储矢统计栏（额外容量 0~10），并在右侧挂「自动装填」小词条指示器。
+     */
+    private static void registerBoltReserveBar() {
+        ResourceLocation holoSheet = new ResourceLocation(ArtOfForging.MOD_ID, "textures/gui/holo.png");
+        registerDualBar(() -> {
+            StatGetterEffectLevel statGetter = new StatGetterEffectLevel(boltReserveEffect, 1);
+            GuiStatBar bar = new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    boltReserveName, 0, 10, false, false, false,
+                    statGetter,
+                    LabelGetterBasic.integerLabel,
+                    new TooltipGetterInteger(boltReserveTooltip, statGetter)
+            );
+            StatGetterEffectLevel autoloadGetter = new StatGetterEffectLevel(boltAutoloadEffect, 1.0D);
+            GuiStatIndicator autoloadIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    boltAutoloadName,
+                    64,
+                    8,
+                    holoSheet,
+                    autoloadGetter,
+                    new TooltipGetterNone(boltAutoloadTooltip)
+            );
+            appendIndicator(bar, autoloadIndicator);
+            StatGetterEffectLevel volleyGetter = new StatGetterEffectLevel(boltVolleyEffect, 1.0D);
+            GuiStatIndicator volleyIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    boltVolleyName,
+                    72,
+                    8,
+                    holoSheet,
+                    volleyGetter,
+                    new TooltipGetterInteger(boltVolleyTooltip, volleyGetter)
+            );
+            appendIndicator(bar, volleyIndicator);
+            return bar;
         });
     }
 
@@ -314,6 +358,7 @@ public final class AoFEffectClientStats {
 
             StatGetterEffectLevel lungeLevelGetter = new StatGetterEffectLevel(lanceLungeEffect, 1.0D);
             StatGetterEffectLevel lungeSpeedGetter = new StatGetterEffectLevel(lanceLungeEffect, 9.16D);
+            StatGetterEffectEfficiency lungeDurabilityGetter = new StatGetterEffectEfficiency(lanceLungeEffect, 1.0D);
             GuiStatIndicator lungeIndicator = new GuiStatIndicator(
                     0,
                     0,
@@ -324,11 +369,58 @@ public final class AoFEffectClientStats {
                     lungeLevelGetter,
                     new TooltipGetterMultiValue(
                             lanceLungeTooltip,
-                            StatsHelper.withStats(lungeSpeedGetter, lungeLevelGetter),
+                            StatsHelper.withStats(lungeSpeedGetter, lungeDurabilityGetter),
                             StatsHelper.withFormat(StatFormat.oneDecimal, StatFormat.noDecimal)
                     )
             );
             appendIndicator(bar, lungeIndicator);
+            return bar;
+        });
+    }
+
+    /**
+     * 注册重锤猛击专属统计栏（猛击威力倍率 0%~250%，悬停同时展示威力倍率与冲击波半径，并挂靠「风爆」小词条指示器）。
+     */
+    private static void registerHeavyMaceBar() {
+        ResourceLocation holoSheet = new ResourceLocation(ArtOfForging.MOD_ID, "textures/gui/holo.png");
+        registerDualBar(() -> {
+            StatGetterEffectLevel levelGetter = new StatGetterEffectLevel(heavySmashEffect, 1);
+            StatGetterEffectEfficiency efficiencyGetter = new StatGetterEffectEfficiency(heavySmashEffect, 1.0D);
+            GuiStatBar bar = new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    heavySmashName, 0, 250, false, false, false,
+                    levelGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterMultiValue(
+                            heavySmashTooltip,
+                            StatsHelper.withStats(levelGetter, efficiencyGetter),
+                            StatsHelper.withFormat(StatFormat.noDecimal, StatFormat.oneDecimal)
+                    )
+            );
+            StatGetterEffectLevel windBurstGetter = new StatGetterEffectLevel(windBurstEffect, 1.0D);
+            GuiStatIndicator windBurstIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    windBurstName,
+                    48,
+                    8,
+                    holoSheet,
+                    windBurstGetter,
+                    new TooltipGetterInteger(windBurstTooltip, windBurstGetter)
+            );
+            appendIndicator(bar, windBurstIndicator);
+            StatGetterEffectLevel maceLeapGetter = new StatGetterEffectLevel(maceLeapEffect, 1.0D);
+            GuiStatIndicator maceLeapIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    maceLeapName,
+                    56,
+                    8,
+                    holoSheet,
+                    maceLeapGetter,
+                    new TooltipGetterInteger(maceLeapTooltip, maceLeapGetter)
+            );
+            appendIndicator(bar, maceLeapIndicator);
             return bar;
         });
     }

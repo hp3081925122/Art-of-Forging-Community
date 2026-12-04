@@ -53,6 +53,7 @@ public class AoFCreativeModeTab {
 
                         // 科技、秘典与特殊功能组件
                         pOutput.accept(AoFRegistry.NANO_INSECTOID.get());
+                        pOutput.accept(AoFRegistry.SOUL_NANO_INSECTOID.get());
                         pOutput.accept(AoFRegistry.ENCODED_CANISTER.get());
                         pOutput.accept(AoFRegistry.ESOTERIC_CODEX.get());
                         pOutput.accept(AoFRegistry.MARK_OF_THE_ARCHITECT.get());
@@ -67,6 +68,9 @@ public class AoFCreativeModeTab {
                         pOutput.accept(AoFRegistry.SOUL_EMBER.get());
                         pOutput.accept(AoFRegistry.FRAGMENT_OF_EDEN.get());
                         pOutput.accept(AoFRegistry.BRUTE_WAR_EMBLEM.get());
+
+                        // 本模组全部 Tetra 原理图卷轴
+                        AoFScrolls.createAll().forEach(pOutput::accept);
 
                     })
                     .build());

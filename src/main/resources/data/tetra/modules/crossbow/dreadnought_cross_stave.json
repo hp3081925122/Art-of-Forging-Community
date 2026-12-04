@@ -30,6 +30,9 @@
                     "tetra:draw_speed": -0.12,
                     "tetra:draw_strength": 0.7
                 },
+                "secondaryEffects": {
+                    "art_of_forging:bolt_reserve": 1.5
+                },
                 "durability": 0.9,
                 "integrity": -1,
                 "magicCapacity": 1,

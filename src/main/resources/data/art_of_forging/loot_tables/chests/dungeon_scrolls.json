@@ -91,6 +91,22 @@
                     "functions": [
                         {
                             "function": "tetra:scroll",
+                            "key": "single/head/heavy_mace/heavy_mace",
+                            "intricate": false,
+                            "details": "heavy_mace",
+                            "material": 2,
+                            "ribbon": "7a82c4",
+                            "glyphs": [ 6, 15, 4, 8 ],
+                            "schematics": [ "tetra:single/head/heavy_mace/heavy_mace" ]
+                        }
+                    ]
+                },
+                {
+                    "type": "minecraft:item",
+                    "name": "tetra:scroll_rolled",
+                    "functions": [
+                        {
+                            "function": "tetra:scroll",
                             "key": "bow/string/compound_string",
                             "intricate": false,
                             "details": "art_of_forging",

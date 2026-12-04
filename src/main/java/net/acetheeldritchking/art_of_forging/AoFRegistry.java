@@ -153,12 +153,17 @@ public class AoFRegistry {
 
     // ==================== 杂项组件与典籍 ====================
 
-    /** 纳米类虫体，罕见品质、最大堆叠 16 的特殊组件 */
+    /** 纳米昆虫，罕见品质、最大堆叠 16 的特殊组件 */
     public static RegistryObject<Item> NANO_INSECTOID = ITEMS.register("nano_insectoid",
             () -> new SourceTooltipItem(new Item.Properties().
                     rarity(Rarity.UNCOMMON).stacksTo(16),
                     "tooltip.art_of_forging.nano_insectoid.source",
                     "tooltip.art_of_forging.nano_insectoid.usage"));
+
+    /** 魂焰纳米昆虫，纳米昆虫 + 灵魂余烬合成的进阶组件，用于无畏弩身「自动装填」打磨 */
+    public static RegistryObject<Item> SOUL_NANO_INSECTOID = ITEMS.register("soul_nano_insectoid",
+            () -> new Item(new Item.Properties().
+                    rarity(Rarity.RARE).stacksTo(16)));
 
     /** 加密罐筒，罕见品质、最大堆叠 16 的特殊容器 */
     public static RegistryObject<Item> ENCODED_CANISTER = ITEMS.register("encoded_canister",

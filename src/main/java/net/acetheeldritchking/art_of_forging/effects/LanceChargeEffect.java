@@ -114,8 +114,8 @@ public class LanceChargeEffect {
     public static final int MAX_USE_DURATION = 72000;
     /** 突进每级水平推力系数（与高版本原版 lunge.json linear base/per_level=0.458 完全一致） */
     public static final double LUNGE_IMPULSE_PER_LEVEL = 0.458D;
-    /** 突进每级饥饿消耗疲劳值（4.0 = 1 点饱食度，与高版本原版 lunge.json 完全一致） */
-    public static final float LUNGE_EXHAUSTION_PER_LEVEL = 4.0F;
+    /** 突进每次触发固定饥饿消耗疲劳值（4.0 = 固定消耗 1 点饱食度） */
+    public static final float LUNGE_FIXED_EXHAUSTION = 4.0F;
     /** 触发突进所需最低饥饿值（至少 7 点，对应原版允许疾跑阈值） */
     public static final int LUNGE_MIN_FOOD_LEVEL = 7;
     /** 「奔袭」小词条临时移速属性修饰符唯一 UUID */
@@ -194,13 +194,24 @@ public class LanceChargeEffect {
     }
 
     /**
-     * 读取武器上「骑枪突进」词条等级（移植自高版本 Lunge 附魔，1~3 级）。
+     * 读取武器上「骑枪突进」词条等级（移植自高版本 Lunge 附魔，1~3 级，决定突进推力）。
      */
     public static int getLungeLevel(ItemStack stack) {
         if (!hasLanceCharge(stack)) {
             return 0;
         }
         return Math.max(0, ((IModularItem) stack.getItem()).getEffectLevel(stack, EffectGuiStats.lanceLungeEffect));
+    }
+
+    /**
+     * 读取武器上「骑枪突进」词条效率（每次突进消耗的耐久点数）。
+     */
+    public static int getLungeDurabilityCost(ItemStack stack) {
+        if (!hasLanceCharge(stack)) {
+            return 0;
+        }
+        float eff = ((IModularItem) stack.getItem()).getEffectEfficiency(stack, EffectGuiStats.lanceLungeEffect);
+        return Math.max(0, Math.round(eff));
     }
 
     /**
@@ -573,9 +584,9 @@ public class LanceChargeEffect {
     }
 
     /**
-     * 完整复刻高版本原版长矛 Lunge（突进）附魔后置触发逻辑（post_piercing_attack）：
+     * 骑枪「突进（Lunge）」小词条后置触发逻辑：
      * 非骑乘、非鞘翅滑翔、非水中，且处于创造模式或饥饿值 >= 7 时，沿视线水平方向施加 0.458 * level 推力，
-     * 消耗 1 点耐久与 4.0 * level 饥饿疲劳值，并播放对应等级的官方突进破风音效。
+     * 固定消耗 1 点饱食度（4.0 疲劳值）以及由词条效率决定的耐久点数，并播放对应等级的官方突进破风音效。
      */
     private static void tryApplyLanceLunge(ServerLevel serverLevel, ServerPlayer player, ItemStack stack) {
         int lungeLevel = getLungeLevel(stack);
@@ -595,10 +606,11 @@ public class LanceChargeEffect {
         player.push(impulse.x, 0.0D, impulse.z);
         player.hurtMarked = true;
 
-        // 消耗饥饿疲劳值与 1 点耐久（创造模式由原版/Tetra 内部自动豁免）
-        player.causeFoodExhaustion(LUNGE_EXHAUSTION_PER_LEVEL * lungeLevel);
-        if (stack.getItem() instanceof IModularItem modularItem) {
-            modularItem.applyDamage(1, stack, player);
+        // 固定消耗 1 点饱食度与随词条效率变化的耐久点数（创造模式由原版/Tetra 内部自动豁免）
+        player.causeFoodExhaustion(LUNGE_FIXED_EXHAUSTION);
+        int durabilityCost = getLungeDurabilityCost(stack);
+        if (durabilityCost > 0 && stack.getItem() instanceof IModularItem modularItem) {
+            modularItem.applyDamage(durabilityCost, stack, player);
         }
 
         SoundEvent lungeSound = lungeLevel >= 3
@@ -608,8 +620,8 @@ public class LanceChargeEffect {
                 lungeSound, player.getSoundSource(), 1.0F, 1.0F);
 
         if (LOGGER.isDebugEnabled()) {
-            LOGGER.debug("Lance lunge triggered: player={}, level={}, impulse=({}, {})",
-                    player.getScoreboardName(), lungeLevel,
+            LOGGER.debug("Lance lunge triggered: player={}, level={}, durabilityCost={}, impulse=({}, {})",
+                    player.getScoreboardName(), lungeLevel, durabilityCost,
                     String.format("%.3f", impulse.x), String.format("%.3f", impulse.z));
         }
     }

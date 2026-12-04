@@ -60,5 +60,18 @@
   "tetra.improvement.lance_head/tempered.description": "Атаки частично игнорируют броню.",
   "tetra.improvement.lance_head/warforged.name": "Военная ковка",
   "tetra.improvement.lance_head/warforged.prefix": "Боевой",
-  "tetra.improvement.lance_head/warforged.description": "Дарует «Стремительный натиск», наращивая скорость бега при натиске ПКМ, снижая бонус без бега и снимая его при прекращении натиска."
+  "tetra.improvement.lance_head/warforged.description": "Дарует «Стремительный натиск», наращивая скорость бега при натиске ПКМ, снижая бонус без бега и снимая его при прекращении натиска.",
+  "tetra.improvement.heavy_mace_hone/density.name": "Заточка: Плотность",
+  "tetra.improvement.heavy_mace_hone/density.description": "Повышает дополнительный урон сокрушительного удара от высоты падения.",
+  "tetra.improvement.heavy_mace_hone/breach.name": "Заточка: Пробитие",
+  "tetra.improvement.heavy_mace_hone/breach.description": "Позволяет атакам частично игнорировать броню цели.",
+  "tetra.improvement.heavy_mace_hone/wind_burst.name": "Заточка: Порыв ветра",
+  "tetra.improvement.heavy_mace_hone/wind_burst.description": "Подбрасывает вверх порывом ветра при сокрушительном ударе; чем выше уровень, тем выше прыжок.",
+  "tetra.improvement.heavy_mace_hone/leap.name": "Заточка: Взлёт",
+  "tetra.improvement.heavy_mace_hone/leap.description": "ПКМ на земле — прыжок вверх; чем выше уровень, тем выше прыжок (4/6/8 блоков).",
+  "tetra.improvement.dreadnought_cross_stave_hone/autoload.name": "Заточка: Автозарядка",
+  "tetra.improvement.dreadnought_cross_stave_hone/autoload.description": "Каждые 3 с автоматически заряжает 1 выстрел.",
+  "tetra.improvement.dreadnought_cross_stave/warforged.name": "Боевая ковка",
+  "tetra.improvement.dreadnought_cross_stave/warforged.prefix": "Боевой",
+  "tetra.improvement.dreadnought_cross_stave/warforged.description": "Даёт «Полный залп»: выпущенные стрелы наносят больше урона — число зарядов × 4%%."
 }

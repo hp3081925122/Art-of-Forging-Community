@@ -1,0 +1,82 @@
+{
+  "replace": true,
+  "type": "tetra:basic_major_module",
+  "slots": [
+    "single/head"
+  ],
+  "improvements": [
+    "tetra:single/head/heavy_mace/",
+    "tetra:single/shared_head/",
+    "tetra:single/head/shared/",
+    "tetra:single/shared/",
+    "tetra:shared/"
+  ],
+  "variants": [
+    {
+      "materials": [
+        "tetra:wood/",
+        "tetra:stone/",
+        "tetra:metal/",
+        "tetra:gem/",
+        "tetra:bone/"
+      ],
+      "key": "heavy_mace/",
+      "attributes": {
+        "generic.attack_speed": -1.5
+      },
+      "effects": {
+        "art_of_forging:heavy_smash": [
+          75,
+          3.0
+        ]
+      },
+      "aspects": {
+        "blunt_weapon": 2,
+        "breakable": 2
+      },
+      "durability": -10,
+      "extract": {
+        "primaryAttributes": {
+          "generic.attack_damage": 1.4
+        },
+        "secondaryAttributes": {
+          "generic.attack_damage": 0.2,
+          "generic.attack_speed": -0.15
+        },
+        "primaryEffects": {
+          "art_of_forging:heavy_smash": 5
+        },
+        "secondaryEffects": {
+          "art_of_forging:heavy_smash": [
+            0,
+            0.1
+          ]
+        },
+        "tertiaryEffects": {
+          "art_of_forging:heavy_smash": [
+            0,
+            0.08
+          ]
+        },
+        "durability": 0.9,
+        "integrity": -1,
+        "magicCapacity": 1.0,
+        "glyph": {
+          "textureLocation": "tetra:textures/gui/aof_glyph.png",
+          "textureX": 176,
+          "textureY": 32
+        },
+        "availableTextures": [
+          "metal",
+          "shiny",
+          "crude"
+        ],
+        "models": [
+          {
+            "location": "tetra:item/module/single/head/heavy_mace/"
+          }
+        ]
+      }
+    }
+  ]
+}
