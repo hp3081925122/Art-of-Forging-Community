@@ -417,5 +417,21 @@
   "tetra/schematic/crossbow/stave/hone_autoload.description": "Grants Auto-Loading: automatically loads 1 round every 3s.\n \nRequires a §fSoulflame Nano-Insectoid§r to craft.",
   "tetra/schematic/crossbow/stave/hone_autoload.slot1": "Soulflame Nano-Insectoid",
   "tetra/schematic/crossbow/stave/warforge.name": "Warforge",
-  "tetra/schematic/crossbow/stave/warforge.description": "Fired arrows deal extra damage equal to rounds loaded × 4%%."
+  "tetra/schematic/crossbow/stave/warforge.description": "Fired arrows deal extra damage equal to rounds loaded × 4%%.",
+  "tetra/schematic/crossbow/stave/hone_split_1.name": "Hone: Split Arrows I",
+  "tetra/schematic/crossbow/stave/hone_split_1.description": "Each shot fires extra arrows equal to rounds loaded × 10%% (rounded down).",
+  "tetra/schematic/crossbow/stave/hone_split_2.name": "Hone: Split Arrows II",
+  "tetra/schematic/crossbow/stave/hone_split_2.description": "Each shot fires extra arrows equal to rounds loaded × 20%% (rounded down).",
+  "tetra/schematic/crossbow/stave/hone_split_3.name": "Hone: Split Arrows III",
+  "tetra/schematic/crossbow/stave/hone_split_3.description": "Each shot fires extra arrows equal to rounds loaded × 30%% (rounded down).",
+  "tetra/schematic/crossbow/stave/hone_split_4.name": "Hone: Split Arrows IV",
+  "tetra/schematic/crossbow/stave/hone_split_4.description": "Each shot fires extra arrows equal to rounds loaded × 40%% (rounded down).",
+  "tetra/schematic/crossbow/stave/hone_split_5.name": "Hone: Split Arrows V",
+  "tetra/schematic/crossbow/stave/hone_split_5.description": "Each shot fires extra arrows equal to rounds loaded × 50%% (rounded down).",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_1.name": "Hone: Ki Blast I",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_1.description": "Each punch fires a ki blast dealing 15%% of your attack damage.",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.name": "Hone: Ki Blast II",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.description": "Each punch fires a ki blast dealing 30%% of your attack damage.",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.name": "Hone: Ki Blast III",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.description": "Each punch fires a ki blast dealing 45%% of your attack damage."
 }

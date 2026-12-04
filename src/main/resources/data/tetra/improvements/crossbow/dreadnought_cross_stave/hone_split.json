@@ -1,0 +1,57 @@
+[
+  {
+    "key": "dreadnought_cross_stave_hone/split",
+    "level": 1,
+    "integrity": -1,
+    "aspects": {
+      "honed": 1
+    },
+    "effects": {
+      "art_of_forging:bolt_split": 10
+    }
+  },
+  {
+    "key": "dreadnought_cross_stave_hone/split",
+    "level": 2,
+    "integrity": -1,
+    "aspects": {
+      "honed": 2
+    },
+    "effects": {
+      "art_of_forging:bolt_split": 20
+    }
+  },
+  {
+    "key": "dreadnought_cross_stave_hone/split",
+    "level": 3,
+    "integrity": -1,
+    "aspects": {
+      "honed": 3
+    },
+    "effects": {
+      "art_of_forging:bolt_split": 30
+    }
+  },
+  {
+    "key": "dreadnought_cross_stave_hone/split",
+    "level": 4,
+    "integrity": -2,
+    "aspects": {
+      "honed": 4
+    },
+    "effects": {
+      "art_of_forging:bolt_split": 40
+    }
+  },
+  {
+    "key": "dreadnought_cross_stave_hone/split",
+    "level": 5,
+    "integrity": -2,
+    "aspects": {
+      "honed": 5
+    },
+    "effects": {
+      "art_of_forging:bolt_split": 50
+    }
+  }
+]

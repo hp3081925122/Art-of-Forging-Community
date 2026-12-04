@@ -305,5 +305,13 @@
   "item.tetra.scroll.warforge/dreadnought_crossbow.description": "Содержит планы, как сделать ложе арбалета «Бесстрашный» эффективным в бою, и позволяет улучшать его",
   "item.tetra.scroll.warforge/dreadnought_crossbow.description_extended": "§7[§8Shift + ПКМ§7] §8подробнее",
   "item.tetra.scroll.warforge_dreadnought_crossbow.details": "§l§nБоевая ковка: Бесстрашный боевой арбалет§r\n\nВыпущенные стрелы наносят больше урона: число зарядов × 4%%.",
-  "tetra.unlock.tetra.warforge/dreadnought_crossbow.name": "Свиток боевой ковки: Бесстрашный боевой арбалет"
+  "tetra.unlock.tetra.warforge/dreadnought_crossbow.name": "Свиток боевой ковки: Бесстрашный боевой арбалет",
+  "art_of_forging.effect.bolt_split.name": "Расщеплённые стрелы",
+  "art_of_forging.effect.bolt_split.tooltip": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × §e%s%%§r (с округлением вниз).",
+  "tetra.stats.art_of_forging:bolt_split": "Расщеплённые стрелы",
+  "tetra.stats.art_of_forging:bolt_split.tooltip_short": "Чем больше зарядов, тем больше дополнительных стрел за выстрел.",
+  "art_of_forging.effect.ki_blast.name": "Снаряд ки",
+  "art_of_forging.effect.ki_blast.tooltip": "Каждый удар выпускает снаряд ки, наносящий §e%s%%§r от силы атаки.",
+  "tetra.stats.art_of_forging:ki_blast": "Снаряд ки",
+  "tetra.stats.art_of_forging:ki_blast.tooltip_short": "Каждый удар выпускает снаряд ки."
 }

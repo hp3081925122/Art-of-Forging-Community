@@ -275,5 +275,21 @@
   "tetra/schematic/crossbow/stave/hone_autoload.description": "Даёт Автозарядку: каждые 3 с автоматически заряжает 1 выстрел.\n \nДля создания нужен §fнано-инсектоид душепламени§r.",
   "tetra/schematic/crossbow/stave/hone_autoload.slot1": "Нано-инсектоид душепламени",
   "tetra/schematic/crossbow/stave/warforge.name": "Боевая ковка",
-  "tetra/schematic/crossbow/stave/warforge.description": "Выпущенные стрелы наносят больше урона: число зарядов × 4%%."
+  "tetra/schematic/crossbow/stave/warforge.description": "Выпущенные стрелы наносят больше урона: число зарядов × 4%%.",
+  "tetra/schematic/crossbow/stave/hone_split_1.name": "Заточка: Расщеплённые стрелы I",
+  "tetra/schematic/crossbow/stave/hone_split_1.description": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × 10%% (с округлением вниз).",
+  "tetra/schematic/crossbow/stave/hone_split_2.name": "Заточка: Расщеплённые стрелы II",
+  "tetra/schematic/crossbow/stave/hone_split_2.description": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × 20%% (с округлением вниз).",
+  "tetra/schematic/crossbow/stave/hone_split_3.name": "Заточка: Расщеплённые стрелы III",
+  "tetra/schematic/crossbow/stave/hone_split_3.description": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × 30%% (с округлением вниз).",
+  "tetra/schematic/crossbow/stave/hone_split_4.name": "Заточка: Расщеплённые стрелы IV",
+  "tetra/schematic/crossbow/stave/hone_split_4.description": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × 40%% (с округлением вниз).",
+  "tetra/schematic/crossbow/stave/hone_split_5.name": "Заточка: Расщеплённые стрелы V",
+  "tetra/schematic/crossbow/stave/hone_split_5.description": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × 50%% (с округлением вниз).",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_1.name": "Заточка: Снаряд ки I",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_1.description": "Каждый удар выпускает снаряд ки, наносящий 15%% от силы атаки.",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.name": "Заточка: Снаряд ки II",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.description": "Каждый удар выпускает снаряд ки, наносящий 30%% от силы атаки.",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.name": "Заточка: Снаряд ки III",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.description": "Каждый удар выпускает снаряд ки, наносящий 45%% от силы атаки."
 }

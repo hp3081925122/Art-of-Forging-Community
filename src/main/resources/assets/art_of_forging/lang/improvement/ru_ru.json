@@ -73,5 +73,9 @@
   "tetra.improvement.dreadnought_cross_stave_hone/autoload.description": "Каждые 3 с автоматически заряжает 1 выстрел.",
   "tetra.improvement.dreadnought_cross_stave/warforged.name": "Боевая ковка",
   "tetra.improvement.dreadnought_cross_stave/warforged.prefix": "Боевой",
-  "tetra.improvement.dreadnought_cross_stave/warforged.description": "Даёт «Полный залп»: выпущенные стрелы наносят больше урона — число зарядов × 4%%."
+  "tetra.improvement.dreadnought_cross_stave/warforged.description": "Даёт «Полный залп»: выпущенные стрелы наносят больше урона — число зарядов × 4%%.",
+  "tetra.improvement.dreadnought_cross_stave_hone/split.name": "Заточка: Расщеплённые стрелы",
+  "tetra.improvement.dreadnought_cross_stave_hone/split.description": "Каждый выстрел выпускает дополнительные стрелы: число зарядов × 10%%/20%%/30%%/40%%/50%% (с округлением вниз).",
+  "tetra.improvement.gauntlet_hone/ki_blast.name": "Заточка: Снаряд ки",
+  "tetra.improvement.gauntlet_hone/ki_blast.description": "Каждый удар выпускает снаряд ки, наносящий 15%%/30%%/45%% от силы атаки."
 }

@@ -166,6 +166,8 @@ public class ArtOfForging {
         MinecraftForge.EVENT_BUS.register(new LanceChargeEffect());
         // 重锤下落猛击、冲击波击退与风爆弹射效果
         MinecraftForge.EVENT_BUS.register(new HeavyMaceEffect());
+        // 拳套元气弹：每次出拳射出一道元气弹
+        MinecraftForge.EVENT_BUS.register(new KiBlastEffect());
         // 无畏弩身储矢：拉满后继续按住右键额外存箭，左键逐支射出
         MinecraftForge.EVENT_BUS.register(new BoltReserveEffect());
 

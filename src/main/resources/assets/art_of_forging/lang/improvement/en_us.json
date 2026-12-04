@@ -116,5 +116,9 @@
   "tetra.improvement.dreadnought_cross_stave_hone/autoload.description": "Automatically loads 1 round every 3s.",
   "tetra.improvement.dreadnought_cross_stave/warforged.name": "Warforged",
   "tetra.improvement.dreadnought_cross_stave/warforged.prefix": "Warforged",
-  "tetra.improvement.dreadnought_cross_stave/warforged.description": "Grants Full Volley: fired arrows deal extra damage equal to rounds loaded × 4%%."
+  "tetra.improvement.dreadnought_cross_stave/warforged.description": "Grants Full Volley: fired arrows deal extra damage equal to rounds loaded × 4%%.",
+  "tetra.improvement.dreadnought_cross_stave_hone/split.name": "Honed: Split Arrows",
+  "tetra.improvement.dreadnought_cross_stave_hone/split.description": "Each shot fires extra arrows equal to rounds loaded × 10%%/20%%/30%%/40%%/50%% (rounded down).",
+  "tetra.improvement.gauntlet_hone/ki_blast.name": "Honed: Ki Blast",
+  "tetra.improvement.gauntlet_hone/ki_blast.description": "Each punch fires a ki blast dealing 15%%/30%%/45%% of your attack damage."
 }

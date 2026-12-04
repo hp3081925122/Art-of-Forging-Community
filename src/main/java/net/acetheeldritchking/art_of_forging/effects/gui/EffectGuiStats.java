@@ -363,6 +363,22 @@ public class EffectGuiStats {
     public static final String boltVolleyTooltip =
             ArtOfForging.MOD_ID + ".effect.bolt_volley.tooltip";
 
+    // 无畏弩身打磨子词条「分裂箭」（每次发射额外射出 已装填数量 × 等级% 支箭，向下取整）
+    public static final ItemEffect boltSplitEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":bolt_split");
+    public static final String boltSplitName =
+            ArtOfForging.MOD_ID + ".effect.bolt_split.name";
+    public static final String boltSplitTooltip =
+            ArtOfForging.MOD_ID + ".effect.bolt_split.tooltip";
+
+    // 拳套打磨子词条「元气弹」（每次出拳射出一道元气弹，造成出拳手攻击力 × 等级% 伤害）
+    public static final ItemEffect kiBlastEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":ki_blast");
+    public static final String kiBlastName =
+            ArtOfForging.MOD_ID + ".effect.ki_blast.name";
+    public static final String kiBlastTooltip =
+            ArtOfForging.MOD_ID + ".effect.ki_blast.tooltip";
+
     // 重锤打磨小词条「跃空」（右键在地面向上跃起，词条等级即跃起高度，单位：格）
     public static final ItemEffect maceLeapEffect =
             ItemEffect.get(ArtOfForging.MOD_ID + ":mace_leap");

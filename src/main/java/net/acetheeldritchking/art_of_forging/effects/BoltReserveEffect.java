@@ -27,6 +27,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.acetheeldritchking.art_of_forging.events.TetraWeaponAttackEvent;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import org.slf4j.Logger;
+import se.mickelus.tetra.event.ModularLooseProjectilesEvent;
 import se.mickelus.tetra.event.ModularProjectileSpawnEvent;
 import se.mickelus.tetra.items.modular.impl.crossbow.ModularCrossbowItemImpl;
 
@@ -315,6 +316,26 @@ public class BoltReserveEffect {
         LOGGER.debug("Bolt reserve fired: player={}, remaining={}", player.getScoreboardName(), getLoadedRounds(stack));
         if (!stack.isEmpty()) {
             showAmmo(player, stack);
+        }
+    }
+
+    /**
+     * 分裂箭：左键发射时额外射出 floor(已装填数量 × 等级 / 100) 支箭，并入 Tetra 多重射击（额外的箭不可拾取）。
+     */
+    @SubscribeEvent
+    public void onLooseProjectiles(ModularLooseProjectilesEvent event) {
+        if (pendingVolleyShooter == null || event.getShooter() != pendingVolleyShooter || pendingVolleyLoaded <= 0
+                || !(event.getFiringStack().getItem() instanceof ModularCrossbowItemImpl crossbow)) {
+            return;
+        }
+        int level = crossbow.getEffectLevel(event.getFiringStack(), EffectGuiStats.boltSplitEffect);
+        int extra = pendingVolleyLoaded * level / 100;
+        if (extra <= 0) {
+            return;
+        }
+        event.setCount(event.getCount() + extra);
+        if (event.getMultishotSpread() <= 0.0D) {
+            event.setMultishotSpread(ModularCrossbowItemImpl.multishotDefaultSpread);
         }
     }
 

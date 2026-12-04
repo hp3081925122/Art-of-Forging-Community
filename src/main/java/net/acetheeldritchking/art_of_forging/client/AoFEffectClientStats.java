@@ -223,6 +223,18 @@ public final class AoFEffectClientStats {
                     new TooltipGetterInteger(boltVolleyTooltip, volleyGetter)
             );
             appendIndicator(bar, volleyIndicator);
+            StatGetterEffectLevel splitGetter = new StatGetterEffectLevel(boltSplitEffect, 1.0D);
+            GuiStatIndicator splitIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    boltSplitName,
+                    40,
+                    16,
+                    holoSheet,
+                    splitGetter,
+                    new TooltipGetterInteger(boltSplitTooltip, splitGetter)
+            );
+            appendIndicator(bar, splitIndicator);
             return bar;
         });
     }
@@ -295,6 +307,18 @@ public final class AoFEffectClientStats {
                     new TooltipGetterGauntletDash()
             );
             appendIndicator(bar, dashIndicator);
+            StatGetterEffectLevel kiBlastGetter = new StatGetterEffectLevel(kiBlastEffect, 1.0D);
+            GuiStatIndicator kiBlastIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    kiBlastName,
+                    48,
+                    16,
+                    holoSheet,
+                    kiBlastGetter,
+                    new TooltipGetterInteger(kiBlastTooltip, kiBlastGetter)
+            );
+            appendIndicator(bar, kiBlastIndicator);
             return bar;
         });
     }

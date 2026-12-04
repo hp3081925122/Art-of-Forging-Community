@@ -598,6 +598,8 @@ public class GauntletFlurryEffect {
 
         int tintRgb = resolveVfxTintRgb(stack);
         broadcastAction(player, GauntletActionS2CPacket.ACTION_PUNCH_FIRE, hand, 0, fistOrigin, dir, tintRgb);
+        // 元气弹：每次出拳从拳头位置沿视线射出一道元气弹
+        KiBlastEffect.launch(serverLevel, player, hand, stack, fistOrigin, dir, tintRgb);
 
         // 命中目标时消耗 Tetra 耐久并推进打磨进度
         if (hitAny) {

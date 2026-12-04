@@ -422,5 +422,21 @@
   "tetra/schematic/crossbow/stave/hone_autoload.description": "获得自动装填：每3秒自动装填1发。\n \n需要用§f魂焰纳米昆虫§r制作。",
   "tetra/schematic/crossbow/stave/hone_autoload.slot1": "魂焰纳米昆虫",
   "tetra/schematic/crossbow/stave/warforge.name": "战争铸造",
-  "tetra/schematic/crossbow/stave/warforge.description": "射出的箭矢伤害增加 已装填数量 × 4%%。"
+  "tetra/schematic/crossbow/stave/warforge.description": "射出的箭矢伤害增加已装填数量×4%%。",
+  "tetra/schematic/crossbow/stave/hone_split_1.name": "打磨：分裂箭 I",
+  "tetra/schematic/crossbow/stave/hone_split_1.description": "每次发射额外射出已装填数量×10%%支箭矢（向下取整）。",
+  "tetra/schematic/crossbow/stave/hone_split_2.name": "打磨：分裂箭 II",
+  "tetra/schematic/crossbow/stave/hone_split_2.description": "每次发射额外射出已装填数量×20%%支箭矢（向下取整）。",
+  "tetra/schematic/crossbow/stave/hone_split_3.name": "打磨：分裂箭 III",
+  "tetra/schematic/crossbow/stave/hone_split_3.description": "每次发射额外射出已装填数量×30%%支箭矢（向下取整）。",
+  "tetra/schematic/crossbow/stave/hone_split_4.name": "打磨：分裂箭 IV",
+  "tetra/schematic/crossbow/stave/hone_split_4.description": "每次发射额外射出已装填数量×40%%支箭矢（向下取整）。",
+  "tetra/schematic/crossbow/stave/hone_split_5.name": "打磨：分裂箭 V",
+  "tetra/schematic/crossbow/stave/hone_split_5.description": "每次发射额外射出已装填数量×50%%支箭矢（向下取整）。",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_1.name": "打磨：元气弹 I",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_1.description": "每次挥拳射出一道元气弹，造成玩家攻击力15%%的伤害。",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.name": "打磨：元气弹 II",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.description": "每次挥拳射出一道元气弹，造成玩家攻击力30%%的伤害。",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.name": "打磨：元气弹 III",
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.description": "每次挥拳射出一道元气弹，造成玩家攻击力45%%的伤害。"
 }

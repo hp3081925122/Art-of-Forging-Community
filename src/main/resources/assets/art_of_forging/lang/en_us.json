@@ -557,5 +557,13 @@
   "item.tetra.scroll.warforge/dreadnought_crossbow.description": "Contains various plans on how to make Dreadnought crossbow staves effective in combat, allows them to be improved",
   "item.tetra.scroll.warforge/dreadnought_crossbow.description_extended": "§7[§8shift + rmb§7]§8 read more",
   "item.tetra.scroll.warforge_dreadnought_crossbow.details": "§l§nWarforge: Dreadnought War Crossbow§r\n\nWarforge the Dreadnought crossbow stave so fired arrows deal extra damage equal to rounds loaded × 4%%.",
-  "tetra.unlock.tetra.warforge/dreadnought_crossbow.name": "Warforge: Dreadnought War Crossbow scroll"
+  "tetra.unlock.tetra.warforge/dreadnought_crossbow.name": "Warforge: Dreadnought War Crossbow scroll",
+  "art_of_forging.effect.bolt_split.name": "Split Arrows",
+  "art_of_forging.effect.bolt_split.tooltip": "Each shot fires extra arrows equal to rounds loaded × §e%s%%§r (rounded down).",
+  "tetra.stats.art_of_forging:bolt_split": "Split Arrows",
+  "tetra.stats.art_of_forging:bolt_split.tooltip_short": "The more rounds loaded, the more extra arrows each shot fires.",
+  "art_of_forging.effect.ki_blast.name": "Ki Blast",
+  "art_of_forging.effect.ki_blast.tooltip": "Each punch fires a ki blast dealing §e%s%%§r of your attack damage.",
+  "tetra.stats.art_of_forging:ki_blast": "Ki Blast",
+  "tetra.stats.art_of_forging:ki_blast.tooltip_short": "Each punch fires a ki blast."
 }

@@ -9,6 +9,7 @@ import net.acetheeldritchking.art_of_forging.networking.packet.LanceJabC2SPacket
 import net.acetheeldritchking.art_of_forging.networking.packet.LifeStealParticlesS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.SoulChargedParticlesS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.BoltReserveFireC2SPacket;
+import net.acetheeldritchking.art_of_forging.networking.packet.KiBlastS2CPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindHoldC2SPacket;
 import net.acetheeldritchking.art_of_forging.networking.packet.WhirlwindStateS2CPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -93,6 +94,13 @@ public class AoFPackets {
                 .decoder(WhirlwindStateS2CPacket::new)
                 .encoder(WhirlwindStateS2CPacket::toBytes)
                 .consumerMainThread(WhirlwindStateS2CPacket::handle)
+                .add();
+
+        // 注册元气弹视觉同步数据包（服务端 -> 客户端）
+        net.messageBuilder(KiBlastS2CPacket.class, id(), NetworkDirection.PLAY_TO_CLIENT)
+                .decoder(KiBlastS2CPacket::new)
+                .encoder(KiBlastS2CPacket::toBytes)
+                .consumerMainThread(KiBlastS2CPacket::handle)
                 .add();
 
         // 注册储矢左键射出存箭数据包（客户端 -> 服务端）
