@@ -2,6 +2,7 @@ package net.acetheeldritchking.art_of_forging.mixins.tetra;
 
 import net.acetheeldritchking.art_of_forging.util.CreativeWorkbenchHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -13,6 +14,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import se.mickelus.tetra.blocks.workbench.WorkbenchTile;
 import se.mickelus.tetra.blocks.workbench.action.WorkbenchAction;
+import se.mickelus.tetra.items.modular.IModularItem;
+import se.mickelus.tetra.module.schematic.UpgradeSchematic;
+
+import java.util.Map;
 
 /**
  * 拦截 Tetra 工作台方块实体的动作工具校验与工具消耗逻辑，
@@ -34,6 +39,35 @@ public abstract class WorkbenchTileMixin {
     ) {
         if (CreativeWorkbenchHelper.isCreative(player)) {
             cir.setReturnValue(true);
+        }
+    }
+
+    // 创造模式下每次改造完成后直接把打磨进度填满（打磨后也会立即重新可打磨）
+    @Inject(method = "applyCraftingBonusEffects", at = @At("RETURN"))
+    private static void artOfForging$fillHoningInCreative(
+            ItemStack upgradedStack,
+            String slot,
+            boolean isReplacing,
+            Player player,
+            ItemStack[] preMaterials,
+            ItemStack[] postMaterials,
+            Map<ToolAction, Integer> tools,
+            UpgradeSchematic schematic,
+            Level world,
+            BlockPos pos,
+            BlockState blockState,
+            boolean consumeResources,
+            float severity,
+            CallbackInfoReturnable<ItemStack> cir
+    ) {
+        ItemStack result = cir.getReturnValue();
+        if (!consumeResources || !CreativeWorkbenchHelper.isCreative(player) || result == null || result.isEmpty()) {
+            return;
+        }
+        if (result.getItem() instanceof IModularItem item && item.canGainHoneProgress(result)) {
+            CompoundTag tag = result.getOrCreateTag();
+            tag.putInt(IModularItem.honeProgressKey, 0);
+            tag.putBoolean(IModularItem.honeAvailableKey, true);
         }
     }
 

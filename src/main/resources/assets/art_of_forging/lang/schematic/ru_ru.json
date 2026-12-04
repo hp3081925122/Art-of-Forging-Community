@@ -291,5 +291,13 @@
   "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.name": "Заточка: Снаряд ки II",
   "tetra/schematic/gauntlet/knuckle/hone_ki_blast_2.description": "Каждый удар выпускает снаряд ки, наносящий 30%% от силы атаки.",
   "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.name": "Заточка: Снаряд ки III",
-  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.description": "Каждый удар выпускает снаряд ки, наносящий 45%% от силы атаки."
+  "tetra/schematic/gauntlet/knuckle/hone_ki_blast_3.description": "Каждый удар выпускает снаряд ки, наносящий 45%% от силы атаки.",
+  "tetra/schematic/bow/stave/hone_echo_draw_1.name": "Заточка: Эхо натяга I",
+  "tetra/schematic/bow/stave/hone_echo_draw_1.description": "Заточите модуль, чтобы получить Эхо натяга.",
+  "tetra/schematic/bow/stave/hone_echo_draw_2.name": "Заточка: Эхо натяга II",
+  "tetra/schematic/bow/stave/hone_echo_draw_2.description": "Дополнительно усиливает Эхо натяга.",
+  "tetra/schematic/bow/stave/hone_echo_draw_3.name": "Заточка: Эхо натяга III",
+  "tetra/schematic/bow/stave/hone_echo_draw_3.description": "Дополнительно усиливает Эхо натяга.",
+  "tetra/schematic/bow/stave/hone_steady_draw.name": "Заточка: Твёрдый натяг",
+  "tetra/schematic/bow/stave/hone_steady_draw.description": "Заточите модуль, чтобы получить Твёрдый натяг."
 }

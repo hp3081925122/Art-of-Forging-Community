@@ -68,6 +68,7 @@ public class ArtOfForging {
 
         // 注册通用配置文件（控制酿造反应核心黑名单与瞬发效果过滤开关）
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, AoFConfig.COMMON_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, AoFConfig.SERVER_SPEC);
 
         // 注册通用初始化事件与跨模组通信事件监听
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::commonSetup);
@@ -75,6 +76,8 @@ public class ArtOfForging {
 
         // 注册模组物品
         AoFRegistry.ITEMS.register(bus);
+        AoFRegistry.BLOCKS.register(bus);
+        AoFRegistry.BLOCK_ENTITIES.register(bus);
 
         // 注册创造模式物品栏
         AoFCreativeModeTab.register(bus);
@@ -170,6 +173,7 @@ public class ArtOfForging {
         MinecraftForge.EVENT_BUS.register(new KiBlastEffect());
         // 无畏弩身储矢：拉满后继续按住右键额外存箭，左键逐支射出
         MinecraftForge.EVENT_BUS.register(new BoltReserveEffect());
+        MinecraftForge.EVENT_BUS.register(new PiercingDrawEffect());
 
         // ==================== 注册饰品槽位效果监听 ====================
         // 奥术魔法抗性饰品效果

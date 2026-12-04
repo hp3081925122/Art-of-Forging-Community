@@ -313,5 +313,17 @@
   "art_of_forging.effect.ki_blast.name": "Снаряд ки",
   "art_of_forging.effect.ki_blast.tooltip": "Каждый удар выпускает снаряд ки, наносящий §e%s%%§r от силы атаки.",
   "tetra.stats.art_of_forging:ki_blast": "Снаряд ки",
-  "tetra.stats.art_of_forging:ki_blast.tooltip_short": "Каждый удар выпускает снаряд ки."
+  "tetra.stats.art_of_forging:ki_blast.tooltip_short": "Каждый удар выпускает снаряд ки.",
+  "art_of_forging.effect.piercing_draw.name": "Пронзающий натяг",
+  "art_of_forging.effect.piercing_draw.tooltip": "Стрелы наносят на §e%s%%§r × (секунды натяжения)² больше урона; время учитывается до полного натяжения.",
+  "tetra.stats.art_of_forging:piercing_draw": "Пронзающий натяг",
+  "tetra.stats.art_of_forging:piercing_draw.tooltip_short": "Чем дольше натяжение, тем выше урон стрел.",
+  "art_of_forging.effect.echo_draw.name": "Эхо натяга",
+  "art_of_forging.effect.echo_draw.tooltip": "§e%s%%§r времени прошлого натяжения добавляется к заряду Пронзающего натяга сверх предела полного натяжения.",
+  "tetra.stats.art_of_forging:echo_draw": "Эхо натяга",
+  "tetra.stats.art_of_forging:echo_draw.tooltip_short": "Часть прошлого натяжения переходит в Пронзающий натяг.",
+  "art_of_forging.effect.steady_draw.name": "Твёрдый натяг",
+  "art_of_forging.effect.steady_draw.tooltip": "После убийства заряд Пронзающего натяга следующей стрелы не ниже, чем у этой.",
+  "tetra.stats.art_of_forging:steady_draw": "Твёрдый натяг",
+  "tetra.stats.art_of_forging:steady_draw.tooltip_short": "После убийства заряд Пронзающего натяга следующей стрелы не ниже, чем у этой."
 }

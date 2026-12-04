@@ -83,6 +83,7 @@ public final class AoFEffectClientStats {
         registerStaticTooltipBar(subjugationEffect, subjugationName, subjugationTooltip);
         registerIntegerBar(goliathSlayerEffect, goliathSlayerName, goliathSlayerTooltip);
         registerBoltReserveBar();
+        registerPiercingDrawBar();
         registerGauntletFlurryBar();
         registerWhirlwindCleaveBar();
         registerLanceChargeBar();
@@ -235,6 +236,47 @@ public final class AoFEffectClientStats {
                     new TooltipGetterInteger(boltSplitTooltip, splitGetter)
             );
             appendIndicator(bar, splitIndicator);
+            return bar;
+        });
+    }
+
+    /**
+     * 注册贯虹统计栏（每平方秒蓄力增伤百分比），并在右侧挂「回蓄」「稳蓄」小词条指示器。
+     */
+    private static void registerPiercingDrawBar() {
+        ResourceLocation holoSheet = new ResourceLocation(ArtOfForging.MOD_ID, "textures/gui/holo.png");
+        registerDualBar(() -> {
+            StatGetterEffectLevel statGetter = new StatGetterEffectLevel(piercingDrawEffect, 1);
+            GuiStatBar bar = new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    piercingDrawName, 0, 10, false, false, false,
+                    statGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterInteger(piercingDrawTooltip, statGetter)
+            );
+            StatGetterEffectLevel echoGetter = new StatGetterEffectLevel(echoDrawEffect, 1.0D);
+            GuiStatIndicator echoIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    echoDrawName,
+                    56,
+                    16,
+                    holoSheet,
+                    echoGetter,
+                    new TooltipGetterInteger(echoDrawTooltip, echoGetter)
+            );
+            appendIndicator(bar, echoIndicator);
+            GuiStatIndicator steadyIndicator = new GuiStatIndicator(
+                    0,
+                    0,
+                    steadyDrawName,
+                    64,
+                    16,
+                    holoSheet,
+                    new StatGetterEffectLevel(steadyDrawEffect, 1.0D),
+                    new TooltipGetterNone(steadyDrawTooltip)
+            );
+            appendIndicator(bar, steadyIndicator);
             return bar;
         });
     }

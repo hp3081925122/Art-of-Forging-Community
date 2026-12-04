@@ -4,6 +4,7 @@
     "type": "tetra:basic_major_module",
     "improvements": [
         "tetra:bow/stave/remembrance_stave",
+        "tetra:bow/remembrance_stave/",
         "tetra:bow/shared_stave/",
         "tetra:bow/shared/",
         "tetra:shared/"
@@ -25,7 +26,8 @@
                 "suspend": 1,
                 "velocity": 20,
                 "overbowed": 60,
-                "art_of_forging:esoteric_edge": 100
+                "art_of_forging:esoteric_edge": 100,
+                "art_of_forging:piercing_draw": 3
             },
             "magicCapacity": 900,
             "glyph": {

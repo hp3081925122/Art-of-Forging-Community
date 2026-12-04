@@ -120,5 +120,21 @@
   "tetra.improvement.dreadnought_cross_stave_hone/split.name": "Honed: Split Arrows",
   "tetra.improvement.dreadnought_cross_stave_hone/split.description": "Each shot fires extra arrows equal to rounds loaded × 10%%/20%%/30%%/40%%/50%% (rounded down).",
   "tetra.improvement.gauntlet_hone/ki_blast.name": "Honed: Ki Blast",
-  "tetra.improvement.gauntlet_hone/ki_blast.description": "Each punch fires a ki blast dealing 15%%/30%%/45%% of your attack damage."
+  "tetra.improvement.gauntlet_hone/ki_blast.description": "Each punch fires a ki blast dealing 15%%/30%%/45%% of your attack damage.",
+  "tetra.improvement.remembrance_stave_hone/echo_draw.name": "Honed: Echo Draw",
+  "tetra.improvement.remembrance_stave_hone/echo_draw.description": "Increases Echo Draw.",
+  "tetra.improvement.remembrance_stave_hone/steady_draw.name": "Honed: Steady Draw",
+  "tetra.improvement.remembrance_stave_hone/steady_draw.description": "Grants Steady Draw.",
+  "tetra.improvement.combustion_chamber.name": "Combustion Chamber",
+  "tetra.improvement.combustion_chamber.description": "Raises the hammer tier by 1 and consumes 4 extra charge per strike.",
+  "tetra.improvement.lubricant_dispenser.name": "Lubricant Dispenser",
+  "tetra.improvement.lubricant_dispenser.description": "Reduces the chance of a jam by 15 percentage points.",
+  "tetra.improvement.planar_stabilizer.name": "Planar Stabilizer",
+  "tetra.improvement.planar_stabilizer.description": "Applies Quality to supported major modules crafted with the hammer.",
+  "tetra.improvement.hammer_workable.name": "Workable",
+  "tetra.improvement.hammer_workable.description": "Applies Workable to supported major modules crafted with the hammer.",
+  "tetra.improvement.shockwave_chamber.name": "Shockwave Chamber",
+  "tetra.improvement.shockwave_chamber.description": "Applies Settled to supported major modules crafted with the hammer.",
+  "tetra.improvement.precision_hammer.name": "Precision Hammer",
+  "tetra.improvement.precision_hammer.description": "Keeps improvements when replacing a module, subject to compatibility and available integrity."
 }

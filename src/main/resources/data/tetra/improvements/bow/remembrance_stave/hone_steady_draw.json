@@ -1,0 +1,13 @@
+[
+	{
+		"key": "remembrance_stave_hone/steady_draw",
+		"level": 1,
+		"integrity": -1,
+		"aspects": {
+			"honed": 1
+		},
+		"effects": {
+			"art_of_forging:steady_draw": 1
+		}
+	}
+]

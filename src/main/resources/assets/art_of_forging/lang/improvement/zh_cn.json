@@ -121,5 +121,21 @@
   "tetra.improvement.dreadnought_cross_stave_hone/split.name": "打磨：分裂箭",
   "tetra.improvement.dreadnought_cross_stave_hone/split.description": "每次发射额外射出已装填数量×10%%/20%%/30%%/40%%/50%%支箭矢（向下取整）。",
   "tetra.improvement.gauntlet_hone/ki_blast.name": "打磨：元气弹",
-  "tetra.improvement.gauntlet_hone/ki_blast.description": "每次挥拳射出一道元气弹，造成玩家攻击力15%%/30%%/45%%的伤害。"
+  "tetra.improvement.gauntlet_hone/ki_blast.description": "每次挥拳射出一道元气弹，造成玩家攻击力15%%/30%%/45%%的伤害。",
+  "tetra.improvement.remembrance_stave_hone/echo_draw.name": "打磨：回蓄",
+  "tetra.improvement.remembrance_stave_hone/echo_draw.description": "提升回蓄。",
+  "tetra.improvement.remembrance_stave_hone/steady_draw.name": "打磨：稳蓄",
+  "tetra.improvement.remembrance_stave_hone/steady_draw.description": "获得稳蓄。",
+  "tetra.improvement.combustion_chamber.name": "燃烧室",
+  "tetra.improvement.combustion_chamber.description": "锤等级提高 1，每次锻造额外消耗 4 点电量。",
+  "tetra.improvement.lubricant_dispenser.name": "润滑器",
+  "tetra.improvement.lubricant_dispenser.description": "卡锤概率降低 15 个百分点。",
+  "tetra.improvement.planar_stabilizer.name": "位面稳定器",
+  "tetra.improvement.planar_stabilizer.description": "用锻造锤改造主模块时赋予高质量改进。",
+  "tetra.improvement.hammer_workable.name": "易加工",
+  "tetra.improvement.hammer_workable.description": "用锻造锤改造主模块时赋予易加工改进。",
+  "tetra.improvement.shockwave_chamber.name": "震击室",
+  "tetra.improvement.shockwave_chamber.description": "用锻造锤改造主模块时赋予稳固改进。",
+  "tetra.improvement.precision_hammer.name": "精密锻锤",
+  "tetra.improvement.precision_hammer.description": "更换模块时，保留旧模块中与新模块兼容且完整度允许的改进。"
 }

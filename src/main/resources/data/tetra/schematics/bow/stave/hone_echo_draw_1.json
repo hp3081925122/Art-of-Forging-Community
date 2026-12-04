@@ -1,0 +1,34 @@
+{
+    "replace": true,
+    "slots": [
+        "bow/stave"
+    ],
+    "materialSlotCount": 0,
+    "hone": true,
+    "rarity": "hone",
+    "displayType": "major",
+    "glyph": {
+        "textureX": 16,
+        "textureY": 240
+    },
+    "requirement": {
+        "type": "tetra:and",
+        "requirements": [
+            {
+                "type": "tetra:module",
+                "module": "bow/remembrance_stave"
+            },
+            { "type": "tetra:not", "requirement": { "type": "tetra:improvement", "improvement": "remembrance_stave_hone/echo_draw" } }
+        ]
+    },
+    "outcomes": [
+        {
+            "requiredTools": {
+                "axe_dig": "minecraft:gold"
+            },
+            "improvements": {
+                "remembrance_stave_hone/echo_draw": 1
+            }
+        }
+    ]
+}

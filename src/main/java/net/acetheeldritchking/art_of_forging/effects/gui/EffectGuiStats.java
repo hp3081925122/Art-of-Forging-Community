@@ -339,6 +339,30 @@ public class EffectGuiStats {
     public static final String windBurstTooltip =
             ArtOfForging.MOD_ID + ".effect.wind_burst.tooltip";
 
+    // 长弓身词条「贯虹」（箭矢伤害增加 等级x蓄力秒数²%，蓄力最多计到拉弓耗时）
+    public static final ItemEffect piercingDrawEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":piercing_draw");
+    public static final String piercingDrawName =
+            ArtOfForging.MOD_ID + ".effect.piercing_draw.name";
+    public static final String piercingDrawTooltip =
+            ArtOfForging.MOD_ID + ".effect.piercing_draw.tooltip";
+
+    // 长弓身打磨词条「回蓄」（上次蓄力的 等级% 额外计入本次贯虹蓄力，不受拉弓耗时上限限制）
+    public static final ItemEffect echoDrawEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":echo_draw");
+    public static final String echoDrawName =
+            ArtOfForging.MOD_ID + ".effect.echo_draw.name";
+    public static final String echoDrawTooltip =
+            ArtOfForging.MOD_ID + ".effect.echo_draw.tooltip";
+
+    // 长弓身打磨词条「稳蓄」（击杀后下一箭的贯虹蓄力不低于本次）
+    public static final ItemEffect steadyDrawEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":steady_draw");
+    public static final String steadyDrawName =
+            ArtOfForging.MOD_ID + ".effect.steady_draw.name";
+    public static final String steadyDrawTooltip =
+            ArtOfForging.MOD_ID + ".effect.steady_draw.tooltip";
+
     // 无畏弩身词条「储矢」（拉满后继续按住右键额外存箭，词条等级为最大存箭数，左键逐支射出）
     public static final ItemEffect boltReserveEffect =
             ItemEffect.get(ArtOfForging.MOD_ID + ":bolt_reserve");
