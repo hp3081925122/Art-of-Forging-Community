@@ -1,0 +1,32 @@
+{
+  "slots": [
+    "reinforcement_slot_1",
+    "reinforcement_slot_2"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "improvement",
+  "rarity": "basic",
+  "glyph": {
+    "textureX": 176,
+    "textureY": 48
+  },
+  "requirement": {
+    "type": "tetra:not",
+    "requirement": {
+      "type": "tetra:improvement",
+      "improvement": "combustion_chamber"
+    }
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "tetra:combustion_chamber"
+        ]
+      },
+      "improvements": {
+        "combustion_chamber": 0
+      }
+    }
+  ]
+}

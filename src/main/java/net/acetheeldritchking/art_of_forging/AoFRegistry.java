@@ -1,5 +1,8 @@
 package net.acetheeldritchking.art_of_forging;
 
+import net.acetheeldritchking.art_of_forging.block.hammer.ModularHammerBaseBlock;
+import net.acetheeldritchking.art_of_forging.block.hammer.ModularHammerBlockEntity;
+import net.acetheeldritchking.art_of_forging.block.hammer.ModularHammerHeadBlock;
 import net.acetheeldritchking.art_of_forging.item.custom.AncientItem;
 import net.acetheeldritchking.art_of_forging.item.custom.EnigmaticConstructItem;
 import net.acetheeldritchking.art_of_forging.item.custom.LifeFiberItem;
@@ -7,9 +10,12 @@ import net.acetheeldritchking.art_of_forging.item.custom.SigilOfEdenItem;
 import net.acetheeldritchking.art_of_forging.item.custom.SourceTooltipItem;
 import net.acetheeldritchking.art_of_forging.item.modular.ModularArtifact;
 import net.acetheeldritchking.art_of_forging.item.modular.ModularGauntletItem;
+import net.acetheeldritchking.art_of_forging.item.modular.ModularHammerItem;
 import net.acetheeldritchking.art_of_forging.item.modular.ModularNecklace;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -20,6 +26,19 @@ import net.minecraftforge.registries.RegistryObject;
 public class AoFRegistry {
     /** 模组物品延迟注册器 */
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ArtOfForging.MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, ArtOfForging.MOD_ID);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, ArtOfForging.MOD_ID);
+
+    public static final RegistryObject<ModularHammerItem> MODULAR_HAMMER =
+            ITEMS.register("modular_hammer", ModularHammerItem::new);
+    public static final RegistryObject<ModularHammerBaseBlock> MODULAR_HAMMER_BASE =
+            BLOCKS.register("modular_hammer_base", ModularHammerBaseBlock::new);
+    public static final RegistryObject<ModularHammerHeadBlock> MODULAR_HAMMER_HEAD =
+            BLOCKS.register("modular_hammer_head", ModularHammerHeadBlock::new);
+    public static final RegistryObject<BlockEntityType<ModularHammerBlockEntity>> MODULAR_HAMMER_ENTITY =
+            BLOCK_ENTITIES.register("modular_hammer", () -> BlockEntityType.Builder.of(
+                    ModularHammerBlockEntity::new, MODULAR_HAMMER_BASE.get()).build(null));
 
     // ==================== 模块化与饰件物品 ====================
 

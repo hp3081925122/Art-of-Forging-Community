@@ -1,0 +1,32 @@
+{
+  "slots": [
+    "reinforcement_slot_1",
+    "reinforcement_slot_2"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "improvement",
+  "rarity": "basic",
+  "glyph": {
+    "textureX": 176,
+    "textureY": 48
+  },
+  "requirement": {
+    "type": "tetra:not",
+    "requirement": {
+      "type": "tetra:improvement",
+      "improvement": "hammer_workable"
+    }
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "tetra:pristine_lapis"
+        ]
+      },
+      "improvements": {
+        "hammer_workable": 0
+      }
+    }
+  ]
+}

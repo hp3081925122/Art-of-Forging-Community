@@ -1,0 +1,28 @@
+[
+  {
+    "predicate": {
+      "items": [
+        "tetra:hammer_base"
+      ]
+    },
+    "item": "art_of_forging:modular_hammer",
+    "modules": {
+      "hammer_basis": [
+        "hammer_modular/hammer_basis",
+        "hammer_basis/forged_steel_ingot"
+      ],
+      "hammer_head": [
+        "hammer_modular/hammer_head",
+        "hammer_head/forged_steel_ingot"
+      ],
+      "reinforcement_slot_1": [
+        "hammer_modular/reinforcement_slot/reinforcement_slot_1",
+        "reinforcement_slot_1/forged_steel_ingot"
+      ],
+      "reinforcement_slot_2": [
+        "hammer_modular/reinforcement_slot/reinforcement_slot_2",
+        "reinforcement_slot_2/forged_steel_ingot"
+      ]
+    }
+  }
+]

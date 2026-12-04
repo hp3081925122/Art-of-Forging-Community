@@ -1,0 +1,46 @@
+{
+  "replace": false,
+  "slots": [
+    "hammer_head"
+  ],
+  "type": "tetra:basic_major_module",
+  "improvements": [
+    "tetra:hammer_modular/hammer_head/",
+    "tetra:shared/"
+  ],
+  "variants": [
+    {
+      "key": "hammer_head/",
+      "materials": [
+        "tetra:metal/",
+        "tetra:stone/",
+        "tetra:wood/"
+      ],
+      "extract": {
+        "glyph": {
+          "textureLocation": "art_of_forging:textures/gui/modular_hammer_glyphs.png",
+          "textureX": 0,
+          "textureY": 64
+        },
+        "tertiaryEffects": {
+          "art_of_forging:hammer_reliability": 1
+        },
+        "integrity": -0.8,
+        "availableTextures": [
+          "default"
+        ],
+        "models": [
+          {
+            "location": "art_of_forging:item/module/modular_hammer/hammer_head/"
+          }
+        ],
+        "tools": {
+          "hammer_dig": [
+            1,
+            0
+          ]
+        }
+      }
+    }
+  ]
+}

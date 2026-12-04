@@ -15,6 +15,9 @@ public final class AoFConfig {
     // 通用配置规范构建器与最终配置对象
     private static final ForgeConfigSpec.Builder COMMON_BUILDER = new ForgeConfigSpec.Builder();
     public static final ForgeConfigSpec COMMON_SPEC;
+    public static final ForgeConfigSpec SERVER_SPEC;
+    private static final List<String> DEFAULT_HAMMER_BLACKLIST = List.of("arrested", "hollow");
+    private static final ForgeConfigSpec.ConfigValue<List<? extends String>> HAMMER_IMPROVEMENT_BLACKLIST;
 
     // 酿造反应核心自动生成配置项
     public static final ForgeConfigSpec.BooleanValue SKIP_INSTANT_EFFECTS;
@@ -56,10 +59,26 @@ public final class AoFConfig {
 
         COMMON_BUILDER.pop();
         COMMON_SPEC = COMMON_BUILDER.build();
+
+        // 服务器配置随联机同步，确保打造与工作台预览使用同一份黑名单。
+        ForgeConfigSpec.Builder serverBuilder = new ForgeConfigSpec.Builder();
+        serverBuilder.push("modular_hammer");
+        HAMMER_IMPROVEMENT_BLACKLIST = serverBuilder
+                .comment("精密锻锤更换模块时不保留的改进键。")
+                .defineListAllowEmpty(List.of("improvementBlacklist"), () -> DEFAULT_HAMMER_BLACKLIST,
+                        AoFConfig::isValidResourceLocationString);
+        serverBuilder.pop();
+        SERVER_SPEC = serverBuilder.build();
     }
 
     // 私有构造方法，防止实例化配置工具类
     private AoFConfig() {
+    }
+
+    public static boolean isHammerImprovementBlacklisted(String key) {
+        List<? extends String> entries = SERVER_SPEC.isLoaded()
+                ? HAMMER_IMPROVEMENT_BLACKLIST.get() : DEFAULT_HAMMER_BLACKLIST;
+        return entries.stream().anyMatch(entry -> key.equals(entry.trim()));
     }
 
     /**

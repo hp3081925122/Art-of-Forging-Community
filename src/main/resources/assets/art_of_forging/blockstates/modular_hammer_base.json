@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "art_of_forging:block/modular_hammer_base"
+    },
+    "facing=east": {
+      "model": "art_of_forging:block/modular_hammer_base",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "art_of_forging:block/modular_hammer_base",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "art_of_forging:block/modular_hammer_base",
+      "y": 270
+    }
+  }
+}

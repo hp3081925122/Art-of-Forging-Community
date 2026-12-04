@@ -1,0 +1,11 @@
+[
+  {
+    "key": "lubricant_dispenser",
+    "level": 0,
+    "integrity": -1.0,
+    "effects": {
+      "art_of_forging:hammer_reliability": 15
+    },
+    "textured": false
+  }
+]

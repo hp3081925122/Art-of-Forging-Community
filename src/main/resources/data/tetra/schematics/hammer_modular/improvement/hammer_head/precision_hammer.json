@@ -1,0 +1,31 @@
+{
+  "slots": [
+    "hammer_head"
+  ],
+  "materialSlotCount": 1,
+  "rarity": "basic",
+  "displayType": "improvement",
+  "glyph": {
+    "textureX": 176,
+    "textureY": 48
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "art_of_forging:enigmatic_construct"
+        ]
+      },
+      "improvements": {
+        "precision_hammer": 0
+      }
+    }
+  ],
+  "requirement": {
+    "type": "tetra:not",
+    "requirement": {
+      "type": "tetra:improvement",
+      "improvement": "precision_hammer"
+    }
+  }
+}

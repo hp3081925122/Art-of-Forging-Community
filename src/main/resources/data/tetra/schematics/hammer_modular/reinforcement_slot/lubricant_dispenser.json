@@ -1,0 +1,32 @@
+{
+  "slots": [
+    "reinforcement_slot_1",
+    "reinforcement_slot_2"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "improvement",
+  "rarity": "basic",
+  "glyph": {
+    "textureX": 176,
+    "textureY": 48
+  },
+  "requirement": {
+    "type": "tetra:not",
+    "requirement": {
+      "type": "tetra:improvement",
+      "improvement": "lubricant_dispenser"
+    }
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "tetra:lubricant_dispenser"
+        ]
+      },
+      "improvements": {
+        "lubricant_dispenser": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slots": [
+    "reinforcement_slot_2"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureX": 96,
+    "textureY": 48
+  },
+  "outcomes": [
+    {
+      "material": {
+        "items": [
+          "art_of_forging:forged_steel_ingot"
+        ]
+      },
+      "moduleKey": "hammer_modular/reinforcement_slot/reinforcement_slot_2",
+      "moduleVariant": "reinforcement_slot_2/forged_steel_ingot"
+    }
+  ]
+}

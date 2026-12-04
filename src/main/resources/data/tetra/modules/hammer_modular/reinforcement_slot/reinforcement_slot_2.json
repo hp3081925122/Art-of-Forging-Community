@@ -1,0 +1,28 @@
+{
+  "slots": [
+    "reinforcement_slot_2"
+  ],
+  "type": "tetra:basic_major_module",
+  "improvements": [
+    "tetra:hammer_modular/reinforcement_slot/"
+  ],
+  "variants": [
+    {
+      "key": "reinforcement_slot_2/forged_steel_ingot",
+      "glyph": {
+        "textureX": 96,
+        "textureY": 48
+      },
+      "models": [
+        {
+          "location": "art_of_forging:item/module/modular_hammer/reinforcement_slot_2"
+        }
+      ],
+      "material": {
+        "items": [
+          "art_of_forging:forged_steel_ingot"
+        ]
+      }
+    }
+  ]
+}

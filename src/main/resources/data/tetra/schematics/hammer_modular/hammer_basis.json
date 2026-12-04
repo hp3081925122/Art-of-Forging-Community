@@ -1,0 +1,23 @@
+{
+  "slots": [
+    "hammer_basis"
+  ],
+  "materialSlotCount": 1,
+  "displayType": "major",
+  "glyph": {
+    "textureLocation": "art_of_forging:textures/gui/modular_hammer_glyphs.png",
+    "textureX": 16,
+    "textureY": 64
+  },
+  "outcomes": [
+    {
+      "materials": [
+        "tetra:metal/",
+        "tetra:stone/",
+        "tetra:wood/"
+      ],
+      "moduleKey": "hammer_modular/hammer_basis",
+      "moduleVariant": "hammer_basis/"
+    }
+  ]
+}

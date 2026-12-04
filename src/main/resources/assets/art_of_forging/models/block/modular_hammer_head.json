@@ -1,0 +1,85 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "0": "art_of_forging:block/modular_hammer/head_side",
+    "1": "art_of_forging:block/modular_hammer/head_face",
+    "particle": "art_of_forging:block/modular_hammer/head_side"
+  },
+  "elements": [
+    {
+      "name": "head",
+      "from": [
+        2,
+        0,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#0",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#0",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#0",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#0",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#1",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#1",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

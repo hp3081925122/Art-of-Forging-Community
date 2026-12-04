@@ -1,0 +1,41 @@
+{
+  "slots": [
+    "hammer_basis"
+  ],
+  "type": "tetra:basic_major_module",
+  "improvements": [
+    "tetra:hammer_modular/hammer_basis/"
+  ],
+  "variants": [
+    {
+      "key": "hammer_basis/",
+      "materials": [
+        "tetra:metal/",
+        "tetra:stone/",
+        "tetra:wood/"
+      ],
+      "effects": {
+        "art_of_forging:hammer_jam_risk": 30
+      },
+      "extract": {
+        "glyph": {
+          "textureLocation": "art_of_forging:textures/gui/modular_hammer_glyphs.png",
+          "textureX": 16,
+          "textureY": 64
+        },
+        "integrity": 1,
+        "primaryEffects": {
+          "art_of_forging:hammer_jam_risk": -1
+        },
+        "availableTextures": [
+          "default"
+        ],
+        "models": [
+          {
+            "location": "art_of_forging:item/module/modular_hammer/hammer_basis/"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "textures": {
+    "particle": "art_of_forging:block/modular_hammer/base",
+    "base": "art_of_forging:block/modular_hammer/base",
+    "side": "art_of_forging:block/modular_hammer/base_side",
+    "socket": "art_of_forging:block/modular_hammer/base_socket",
+    "head_side": "art_of_forging:block/modular_hammer/head_side",
+    "head_face": "art_of_forging:block/modular_hammer/head_face"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        5,
+        0
+      ],
+      "to": [
+        16,
+        18,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#socket",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#socket",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#side",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#base",
+          "tintindex": 0
+        },
+        "down": {
+          "texture": "#base",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        -2,
+        2
+      ],
+      "to": [
+        14,
+        5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#head_side",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#head_side",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#head_side",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#head_side",
+          "uv": [
+            0.0,
+            0.0,
+            12,
+            16
+          ],
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#head_face",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "tintindex": 1
+        },
+        "down": {
+          "texture": "#head_face",
+          "uv": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "tintindex": 1
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        90,
+        0,
+        0
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_righthand": {
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_lefthand": {
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "gui": {
+      "rotation": [
+        -150,
+        -45,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "fixed": {
+      "translation": [
+        0,
+        8,
+        0
+      ]
+    }
+  },
+  "parent": "minecraft:block/block"
+}
