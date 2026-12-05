@@ -68,7 +68,7 @@ public final class ModularHammerItem extends ModularItem {
                 "reinforcement_slot_1/forged_steel_ingot");
         IModularItem.putModuleInSlot(stack, REINFORCEMENT_RIGHT, "hammer_modular/reinforcement_slot/reinforcement_slot_2",
                 "reinforcement_slot_2/forged_steel_ingot");
-        IModularItem.updateIdentifier(stack);
+        // 默认实例不写入固定 id，避免全息球克隆预览时所有材质共用同一缓存键而发生属性串值
         return stack;
     }
 

@@ -72,7 +72,7 @@ public final class HoloBlankPreviewHelper {
         if (stack == null || stack.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        ItemStack copy = stack.copy();
+        ItemStack copy = stripIdentifier(stack.copy());
         if (slot == null || slot.isEmpty()) {
             return copy;
         }
@@ -88,7 +88,18 @@ public final class HoloBlankPreviewHelper {
         if (schematic != null && isImprovementLike(schematic)) {
             return withBlankModuleIfMissing(stack, slot);
         }
-        return stack == null ? ItemStack.EMPTY : stack.copy();
+        return stack == null ? ItemStack.EMPTY : stripIdentifier(stack.copy());
+    }
+
+    /**
+     * 清除预览副本上的固定 id 标记，确保 Tetra 按完整 NBT 区分不同预览项的缓存键。
+     */
+    public static ItemStack stripIdentifier(ItemStack copy) {
+        CompoundTag tag = copy.getTag();
+        if (tag != null && tag.contains("id")) {
+            tag.remove("id");
+        }
+        return copy;
     }
 
     public static boolean isImprovementLike(UpgradeSchematic schematic) {

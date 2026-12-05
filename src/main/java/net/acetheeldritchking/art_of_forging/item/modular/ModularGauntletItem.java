@@ -197,7 +197,7 @@ public class ModularGauntletItem extends ItemModularHandheld {
         ItemStack stack = new ItemStack(this);
         IModularItem.putModuleInSlot(stack, knuckleKey, "gauntlet/knuckle", "gauntlet/knuckle_material", "knuckle/leather");
         IModularItem.putModuleInSlot(stack, cuffKey, "gauntlet/cuff", "gauntlet/cuff_material", "cuff/string");
-        IModularItem.updateIdentifier(stack);
+        // 默认实例不写入固定 id，避免全息球预览时所有材质变体共用同一缓存键
         return stack;
     }
 

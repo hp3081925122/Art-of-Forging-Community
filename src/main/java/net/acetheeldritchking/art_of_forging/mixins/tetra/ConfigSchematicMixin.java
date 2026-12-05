@@ -3,6 +3,7 @@ package net.acetheeldritchking.art_of_forging.mixins.tetra;
 import com.mojang.logging.LogUtils;
 import net.acetheeldritchking.art_of_forging.util.CreativeConfigSchematicAccess;
 import net.acetheeldritchking.art_of_forging.util.CreativeWorkbenchHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.slf4j.Logger;
@@ -12,6 +13,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import se.mickelus.tetra.module.schematic.ConfigSchematic;
 import se.mickelus.tetra.module.schematic.CraftingContext;
@@ -106,5 +108,29 @@ public abstract class ConfigSchematicMixin implements CreativeConfigSchematicAcc
             }
         }
         cir.setReturnValue(upgradedStack);
+    }
+
+    // 生成全息球预览前剥离基础物品堆上的固定 id，避免所有材质/改进预览共用同一缓存键导致工具等级与属性串值
+    @ModifyVariable(method = "getPreviews", at = @At("HEAD"), argsOnly = true)
+    private ItemStack artOfForging$stripIdentifierForPreviews(ItemStack itemStack) {
+        if (itemStack != null && itemStack.hasTag()) {
+            CompoundTag tag = itemStack.getTag();
+            if (tag != null && tag.contains("id")) {
+                ItemStack stripped = itemStack.copy();
+                CompoundTag strippedTag = stripped.getTag();
+                if (strippedTag != null) {
+                    strippedTag.remove("id");
+                }
+                if (ART_OF_FORGING$LOGGER.isDebugEnabled()) {
+                    ART_OF_FORGING$LOGGER.debug(
+                            "Stripped fixed identifier from preview base stack: schematic={}, item={}",
+                            this.definition != null ? this.definition.key : "unknown",
+                            itemStack.getItem()
+                    );
+                }
+                return stripped;
+            }
+        }
+        return itemStack;
     }
 }

@@ -97,7 +97,7 @@ public class ModularNecklace extends ModularItem implements ICurioItem {
         ItemStack stack = new ItemStack(this);
         IModularItem.putModuleInSlot(stack, necklaceKnots, "necklace/knots", "necklace/knots_material", "knots/string");
         IModularItem.putModuleInSlot(stack, necklacePendant, "necklace/cross_pendant", "necklace/cross_pendant_material", "cross_pendant/iron");
-        IModularItem.updateIdentifier(stack);
+        // 默认实例不写入固定 id，避免全息球预览时所有材质变体共用同一缓存键
         return stack;
     }
 
