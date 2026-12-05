@@ -588,5 +588,8 @@
   "tooltip.art_of_forging.modular_hammer.blocked": "The hammer requires two clear blocks",
   "tooltip.art_of_forging.modular_hammer.jammed": "Jammed. Use a tier 4 hammer to clear it",
   "tetra.stats.art_of_forging:hammer_jam_risk": "Base jam chance",
-  "tetra.stats.art_of_forging:hammer_reliability": "Jam chance reduction"
+  "tetra.stats.art_of_forging:hammer_reliability": "Jam chance reduction",
+  "tooltip.art_of_forging.modular_hammer.jam_chance": "Jam chance %s%%",
+  "art_of_forging.effect.hammer_jam_risk.tooltip": "Base chance of jamming on each strike is §e%s%%§r before reliability reduction.",
+  "art_of_forging.effect.hammer_reliability.tooltip": "Reduces the modular forged hammer's jam chance by §e%s%%§r."
 }

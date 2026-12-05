@@ -88,6 +88,7 @@ public final class AoFEffectClientStats {
         registerWhirlwindCleaveBar();
         registerLanceChargeBar();
         registerHeavyMaceBar();
+        registerModularHammerBars();
 
         // ==================== 7 个饰品专属内置词条（由 GuiStatBarMixin 自动追加【饰品】后缀） ====================
         registerIntegerBar(flameProtectionEffect, flameProtectionName, flameProtectionTooltip);
@@ -488,6 +489,32 @@ public final class AoFEffectClientStats {
             );
             appendIndicator(bar, maceLeapIndicator);
             return bar;
+        });
+    }
+
+    /**
+     * 注册模块化锻造锤专属统计栏：基础卡锤概率（越低越优，反向高亮）与卡锤概率减免（越高越优）。
+     */
+    private static void registerModularHammerBars() {
+        registerDualBar(() -> {
+            StatGetterEffectLevel riskGetter = new StatGetterEffectLevel(hammerJamRiskEffect, 1.0D);
+            return new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    hammerJamRiskName, 0, 50, false, false, true,
+                    riskGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterInteger(hammerJamRiskTooltip, riskGetter)
+            );
+        });
+        registerDualBar(() -> {
+            StatGetterEffectLevel reliabilityGetter = new StatGetterEffectLevel(hammerReliabilityEffect, 1.0D);
+            return new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    hammerReliabilityName, 0, 50, false, false, false,
+                    reliabilityGetter,
+                    LabelGetterBasic.percentageLabel,
+                    new TooltipGetterInteger(hammerReliabilityTooltip, reliabilityGetter)
+            );
         });
     }
 

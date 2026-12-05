@@ -3,14 +3,13 @@
     "hammer_basis"
   ],
   "type": "tetra:basic_major_module",
-  "improvements": [
-    "tetra:hammer_modular/hammer_basis/"
-  ],
+  "improvements": [],
   "variants": [
     {
       "key": "hammer_basis/",
       "materials": [
         "tetra:metal/",
+        "tetra:gem/",
         "tetra:stone/",
         "tetra:wood/"
       ],

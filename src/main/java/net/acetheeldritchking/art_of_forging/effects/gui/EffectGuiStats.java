@@ -411,6 +411,22 @@ public class EffectGuiStats {
     public static final String maceLeapTooltip =
             ArtOfForging.MOD_ID + ".effect.mace_leap.tooltip";
 
+    // 模块化锻造锤词条「基础卡锤概率」（决定锻造锤每次锤击触发卡锤的基础百分比）
+    public static final ItemEffect hammerJamRiskEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":hammer_jam_risk");
+    public static final String hammerJamRiskName =
+            "tetra.stats." + ArtOfForging.MOD_ID + ":hammer_jam_risk";
+    public static final String hammerJamRiskTooltip =
+            ArtOfForging.MOD_ID + ".effect.hammer_jam_risk.tooltip";
+
+    // 模块化锻造锤词条「卡锤概率减免」（抵消基础卡锤概率的百分比点数）
+    public static final ItemEffect hammerReliabilityEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":hammer_reliability");
+    public static final String hammerReliabilityName =
+            "tetra.stats." + ArtOfForging.MOD_ID + ":hammer_reliability";
+    public static final String hammerReliabilityTooltip =
+            ArtOfForging.MOD_ID + ".effect.hammer_reliability.tooltip";
+
     // ================= 饰品专属效果 =================
 
     // 额外腰带槽位效果

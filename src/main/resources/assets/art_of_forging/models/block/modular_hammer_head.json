@@ -1,84 +1,38 @@
 {
-  "parent": "block/block",
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
-    "0": "art_of_forging:block/modular_hammer/head_side",
-    "1": "art_of_forging:block/modular_hammer/head_face",
-    "particle": "art_of_forging:block/modular_hammer/head_side"
+    "particle": "art_of_forging:block/modular_hammer/head_side_frame",
+    "side_frame": "art_of_forging:block/modular_hammer/head_side_frame",
+    "face_frame": "art_of_forging:block/modular_hammer/head_face_frame",
+    "side": "art_of_forging:block/modular_hammer/head_side",
+    "face": "art_of_forging:block/modular_hammer/head_face"
   },
   "elements": [
     {
-      "name": "head",
-      "from": [
-        2,
-        0,
-        2
-      ],
-      "to": [
-        14,
-        16,
-        14
-      ],
+      "name": "head_frame",
+      "from": [2, 0, 2],
+      "to": [14, 16, 14],
       "faces": {
-        "north": {
-          "texture": "#0",
-          "uv": [
-            0.0,
-            0.0,
-            12,
-            16
-          ],
-          "tintindex": 0
-        },
-        "east": {
-          "texture": "#0",
-          "uv": [
-            0.0,
-            0.0,
-            12,
-            16
-          ],
-          "tintindex": 0
-        },
-        "south": {
-          "texture": "#0",
-          "uv": [
-            0.0,
-            0.0,
-            12,
-            16
-          ],
-          "tintindex": 0
-        },
-        "west": {
-          "texture": "#0",
-          "uv": [
-            0.0,
-            0.0,
-            12,
-            16
-          ],
-          "tintindex": 0
-        },
-        "up": {
-          "texture": "#1",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ],
-          "tintindex": 0
-        },
-        "down": {
-          "texture": "#1",
-          "uv": [
-            0,
-            0,
-            12,
-            12
-          ],
-          "tintindex": 0
-        }
+        "north": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
+        "east": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
+        "south": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
+        "west": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
+        "up": { "texture": "#face_frame", "uv": [0, 0, 12, 12] },
+        "down": { "texture": "#face_frame", "uv": [0, 0, 12, 12] }
+      }
+    },
+    {
+      "name": "head_plate",
+      "from": [2, 0, 2],
+      "to": [14, 16, 14],
+      "faces": {
+        "north": { "texture": "#side", "uv": [0, 0, 12, 16], "tintindex": 0 },
+        "east": { "texture": "#side", "uv": [0, 0, 12, 16], "tintindex": 0 },
+        "south": { "texture": "#side", "uv": [0, 0, 12, 16], "tintindex": 0 },
+        "west": { "texture": "#side", "uv": [0, 0, 12, 16], "tintindex": 0 },
+        "up": { "texture": "#face", "uv": [0, 0, 12, 12], "tintindex": 0 },
+        "down": { "texture": "#face", "uv": [0, 0, 12, 12], "tintindex": 0 }
       }
     }
   ]

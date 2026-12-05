@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -28,14 +28,24 @@ import se.mickelus.tetra.items.cell.ThermalCellItem;
 
 import javax.annotation.Nullable;
 
+/**
+ * 模块化锻造锤底座方块，负责挂载方块实体、前后两面热能电池插拔交互以及与下方锤头方块的联动拆除。
+ */
 public final class ModularHammerBaseBlock extends BaseEntityBlock {
+    /** 底座水平朝向属性（前后两面为热能电池插槽面，左右两面为强化槽面） */
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     public ModularHammerBaseBlock() {
-        super(Properties.copy(Blocks.IRON_BLOCK).pushReaction(PushReaction.BLOCK).noLootTable());
+        super(Properties.copy(Blocks.IRON_BLOCK)
+                .requiresCorrectToolForDrops()
+                .pushReaction(PushReaction.BLOCK)
+                .noLootTable());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
+    /**
+     * 读取指定坐标处的模块化锻造锤方块实体，不存在或类型不匹配时返回 null。
+     */
     @Nullable
     public static ModularHammerBlockEntity at(BlockGetter level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof ModularHammerBlockEntity hammer ? hammer : null;
@@ -66,6 +76,9 @@ public final class ModularHammerBaseBlock extends BaseEntityBlock {
         return state.rotate(mirror.getRotation(state.getValue(FACING)));
     }
 
+    /**
+     * 处理玩家对着前后插槽面右键装入、替换或空手取出热能电池的交互。
+     */
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                  BlockHitResult hit) {
@@ -107,8 +120,13 @@ public final class ModularHammerBaseBlock extends BaseEntityBlock {
     @Override
     public void playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         ModularHammerBlockEntity hammer = at(level, pos);
-        if (!level.isClientSide && player.isCreative() && hammer != null) {
-            hammer.skipDrops();
+        if (!level.isClientSide && hammer != null) {
+            if (player.isCreative()) {
+                hammer.skipDrops();
+            } else if (!player.hasCorrectToolForDrops(state)) {
+                // 生存模式未使用合适镐具挖掘时不掉落锻造锤本体，但仍保留电池槽内物品弹出
+                hammer.skipHammerDrop();
+            }
         }
         super.playerWillDestroy(level, pos, state, player);
     }

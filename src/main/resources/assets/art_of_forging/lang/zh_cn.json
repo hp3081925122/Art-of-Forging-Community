@@ -623,5 +623,8 @@
   "tooltip.art_of_forging.modular_hammer.blocked": "锻造锤需要两个可放置的空格",
   "tooltip.art_of_forging.modular_hammer.jammed": "已卡锤，可用四级锤解除",
   "tetra.stats.art_of_forging:hammer_jam_risk": "基础卡锤概率",
-  "tetra.stats.art_of_forging:hammer_reliability": "卡锤概率减免"
+  "tetra.stats.art_of_forging:hammer_reliability": "卡锤概率减免",
+  "tooltip.art_of_forging.modular_hammer.jam_chance": "卡锤概率 %s%%",
+  "art_of_forging.effect.hammer_jam_risk.tooltip": "每次锤击的基础卡锤概率为§e%s%%§r，实际概率会减去卡锤概率减免。",
+  "art_of_forging.effect.hammer_reliability.tooltip": "将模块化锻造锤的实际卡锤概率降低§e%s%%§r。"
 }

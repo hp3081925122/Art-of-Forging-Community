@@ -131,11 +131,11 @@
   "tetra.improvement.lubricant_dispenser.name": "润滑器",
   "tetra.improvement.lubricant_dispenser.description": "卡锤概率降低 15 个百分点。",
   "tetra.improvement.planar_stabilizer.name": "位面稳定器",
-  "tetra.improvement.planar_stabilizer.description": "用锻造锤改造主模块时赋予高质量改进。",
+  "tetra.improvement.planar_stabilizer.description": "用锻造锤更换主模块时赋予高质量改进。",
   "tetra.improvement.hammer_workable.name": "易加工",
-  "tetra.improvement.hammer_workable.description": "用锻造锤改造主模块时赋予易加工改进。",
+  "tetra.improvement.hammer_workable.description": "用锻造锤更换主模块时赋予易加工改进。",
   "tetra.improvement.shockwave_chamber.name": "震击室",
-  "tetra.improvement.shockwave_chamber.description": "用锻造锤改造主模块时赋予稳固改进。",
+  "tetra.improvement.shockwave_chamber.description": "用锻造锤更换主模块时赋予稳固改进。",
   "tetra.improvement.precision_hammer.name": "精密锻锤",
   "tetra.improvement.precision_hammer.description": "更换模块时，保留旧模块中与新模块兼容且完整度允许的改进。"
 }

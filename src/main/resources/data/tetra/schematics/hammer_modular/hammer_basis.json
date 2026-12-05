@@ -13,6 +13,7 @@
     {
       "materials": [
         "tetra:metal/",
+        "tetra:gem/",
         "tetra:stone/",
         "tetra:wood/"
       ],

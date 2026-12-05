@@ -1,5 +1,8 @@
 package net.acetheeldritchking.art_of_forging.mixins.tetra;
 
+import net.acetheeldritchking.art_of_forging.AoFRegistry;
+import net.acetheeldritchking.art_of_forging.block.hammer.ModularHammerBaseBlock;
+import net.acetheeldritchking.art_of_forging.block.hammer.ModularHammerBlockEntity;
 import net.acetheeldritchking.art_of_forging.util.CreativeWorkbenchHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -12,6 +15,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import se.mickelus.tetra.TetraToolActions;
 import se.mickelus.tetra.blocks.workbench.WorkbenchTile;
 import se.mickelus.tetra.blocks.workbench.action.WorkbenchAction;
 import se.mickelus.tetra.items.modular.IModularItem;
@@ -87,6 +91,14 @@ public abstract class WorkbenchTileMixin {
             CallbackInfoReturnable<ItemStack> cir
     ) {
         if (consumeResources && CreativeWorkbenchHelper.isCreative(player)) {
+            // 创造模式实际打造时，若工作台正上方装有模块化锻造锤，仍触发一次纯视觉锤击动画与音效（不耗电、不卡锤）
+            if (world != null && !world.isClientSide && tool == TetraToolActions.hammer
+                    && world.getBlockState(pos.above()).is(AoFRegistry.MODULAR_HAMMER_HEAD.get())) {
+                ModularHammerBlockEntity hammer = ModularHammerBaseBlock.at(world, pos.above(2));
+                if (hammer != null && hammer.canWork()) {
+                    hammer.strike(false);
+                }
+            }
             cir.setReturnValue(WorkbenchTile.consumeCraftingToolEffects(
                     upgradedStack,
                     slot,

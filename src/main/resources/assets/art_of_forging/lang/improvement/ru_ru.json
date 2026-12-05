@@ -81,5 +81,17 @@
   "tetra.improvement.remembrance_stave_hone/echo_draw.name": "Заточка: Эхо натяга",
   "tetra.improvement.remembrance_stave_hone/echo_draw.description": "Усиливает Эхо натяга.",
   "tetra.improvement.remembrance_stave_hone/steady_draw.name": "Заточка: Твёрдый натяг",
-  "tetra.improvement.remembrance_stave_hone/steady_draw.description": "Даёт Твёрдый натяг."
+  "tetra.improvement.remembrance_stave_hone/steady_draw.description": "Даёт Твёрдый натяг.",
+  "tetra.improvement.combustion_chamber.name": "Камера сгорания",
+  "tetra.improvement.combustion_chamber.description": "Повышает уровень молота на 1 и увеличивает расход заряда на 4 за удар.",
+  "tetra.improvement.lubricant_dispenser.name": "Дозатор смазки",
+  "tetra.improvement.lubricant_dispenser.description": "Снижает шанс заклинивания на 15 процентных пунктов.",
+  "tetra.improvement.planar_stabilizer.name": "Планарный стабилизатор",
+  "tetra.improvement.planar_stabilizer.description": "Накладывает улучшение «Качество» на подходящие основные модули при их замене этим молотом.",
+  "tetra.improvement.hammer_workable.name": "Податливость",
+  "tetra.improvement.hammer_workable.description": "Накладывает улучшение «Податливость» на подходящие основные модули при их замене этим молотом.",
+  "tetra.improvement.shockwave_chamber.name": "Ударная камера",
+  "tetra.improvement.shockwave_chamber.description": "Накладывает улучшение «Приработанность» на подходящие основные модули при их замене этим молотом.",
+  "tetra.improvement.precision_hammer.name": "Прецизионный молот",
+  "tetra.improvement.precision_hammer.description": "Сохраняет совместимые улучшения при замене модуля в пределах доступной целостности."
 }

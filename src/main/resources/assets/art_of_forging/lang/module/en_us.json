@@ -325,7 +325,7 @@
   "tetra.holo.craft.modular_hammer": "Modular Forged Hammer",
   "tetra.slot.hammer_basis": "Forged Hammer Base",
   "tetra.module.hammer_modular/hammer_basis.name": "Forged Hammer Base",
-  "tetra.module.hammer_modular/hammer_basis.description": "Replace the base with wood, stone or metal. The material affects integrity and jam chance.",
+  "tetra.module.hammer_modular/hammer_basis.description": "Replace the base with wood, stone, gem or metal. The material affects integrity and jam chance.",
   "tetra.module.hammer_modular/hammer_basis.material_name": "%s Forged Hammer Base",
   "tetra.slot.hammer_head": "Forged Hammer Head",
   "tetra.module.hammer_modular/hammer_head.name": "Forged Hammer Head",
@@ -333,12 +333,12 @@
   "tetra.module.hammer_modular/hammer_head.material_name": "%s Forged Hammer Head",
   "tetra.slot.reinforcement_slot_1": "Reinforcement Slot I",
   "tetra.module.hammer_modular/reinforcement_slot/reinforcement_slot_1.name": "Reinforcement Slot I",
-  "tetra.module.hammer_modular/reinforcement_slot/reinforcement_slot_1.description": "Install a forged steel component to hold one reinforcement.",
+  "tetra.module.hammer_modular/reinforcement_slot/reinforcement_slot_1.description": "Install a forged steel component to equip hammer reinforcements.",
   "tetra.variant.reinforcement_slot_1/forged_steel_ingot.name": "Reinforcement Slot I",
-  "tetra.variant.reinforcement_slot_1/forged_steel_ingot.description": "Install a forged steel component to hold one reinforcement.",
+  "tetra.variant.reinforcement_slot_1/forged_steel_ingot.description": "Install a forged steel component to equip hammer reinforcements.",
   "tetra.slot.reinforcement_slot_2": "Reinforcement Slot II",
   "tetra.module.hammer_modular/reinforcement_slot/reinforcement_slot_2.name": "Reinforcement Slot II",
-  "tetra.module.hammer_modular/reinforcement_slot/reinforcement_slot_2.description": "Install a forged steel component to hold one reinforcement.",
+  "tetra.module.hammer_modular/reinforcement_slot/reinforcement_slot_2.description": "Install a forged steel component to equip hammer reinforcements.",
   "tetra.variant.reinforcement_slot_2/forged_steel_ingot.name": "Reinforcement Slot II",
-  "tetra.variant.reinforcement_slot_2/forged_steel_ingot.description": "Install a forged steel component to hold one reinforcement."
+  "tetra.variant.reinforcement_slot_2/forged_steel_ingot.description": "Install a forged steel component to equip hammer reinforcements."
 }
