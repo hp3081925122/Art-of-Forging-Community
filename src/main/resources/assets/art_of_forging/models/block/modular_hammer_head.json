@@ -1,29 +1,13 @@
 {
   "parent": "minecraft:block/block",
-  "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "art_of_forging:block/modular_hammer/head_side_frame",
-    "side_frame": "art_of_forging:block/modular_hammer/head_side_frame",
-    "face_frame": "art_of_forging:block/modular_hammer/head_face_frame",
+    "particle": "art_of_forging:block/modular_hammer/head_side",
     "side": "art_of_forging:block/modular_hammer/head_side",
     "face": "art_of_forging:block/modular_hammer/head_face"
   },
   "elements": [
     {
-      "name": "head_frame",
-      "from": [2, 0, 2],
-      "to": [14, 16, 14],
-      "faces": {
-        "north": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
-        "east": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
-        "south": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
-        "west": { "texture": "#side_frame", "uv": [0, 0, 12, 16] },
-        "up": { "texture": "#face_frame", "uv": [0, 0, 12, 12] },
-        "down": { "texture": "#face_frame", "uv": [0, 0, 12, 12] }
-      }
-    },
-    {
-      "name": "head_plate",
+      "name": "head",
       "from": [2, 0, 2],
       "to": [14, 16, 14],
       "faces": {

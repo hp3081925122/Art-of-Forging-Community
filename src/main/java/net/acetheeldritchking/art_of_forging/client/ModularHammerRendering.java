@@ -43,10 +43,10 @@ import javax.annotation.Nullable;
  */
 @Mod.EventBusSubscriber(modid = ArtOfForging.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ModularHammerRendering {
-    /** 极暗材质柔和提亮阈值：低于该峰值通道的材质按保色相曲线温和提亮，避免乘色后糊成无细节死黑块 */
-    private static final int DARK_TINT_THRESHOLD = 112;
+    /** 极暗材质柔和提亮阈值：低于该峰值通道的材质按保色相曲线温和提亮，使锻造钢落回 Tetra 原版锻锤质感 */
+    private static final int DARK_TINT_THRESHOLD = 104;
     /** 极暗材质提亮后的最小基准通道值 */
-    private static final double DARK_TINT_FLOOR = 72.0;
+    private static final double DARK_TINT_FLOOR = 66.0;
 
     private ModularHammerRendering() {
     }

@@ -42,8 +42,6 @@ public final class ModularHammerItem extends ModularItem {
     public static final String REINFORCEMENT_LEFT = "reinforcement_slot_1";
     public static final String REINFORCEMENT_RIGHT = "reinforcement_slot_2";
     public static final String USAGE = "tooltip.art_of_forging.modular_hammer.usage";
-    public static final String LEVEL = "tooltip.art_of_forging.modular_hammer.level";
-    public static final String JAM_CHANCE = "tooltip.art_of_forging.modular_hammer.jam_chance";
     /** 物品级持久化卡锤标记键，防止挖掉重放绕过 4 级锤解卡机制 */
     public static final String JAMMED_TAG = "AoFHammerJammed";
 
@@ -156,19 +154,22 @@ public final class ModularHammerItem extends ModularItem {
                 && module.getImprovementLevel(stack, improvement) >= 0;
     }
 
+    /**
+     * 获取模块化锻造锤显示名称；若所有模块均未生成有效名称则安全回退至物品基础翻译键。
+     */
+    @Override
+    public Component getName(ItemStack stack) {
+        Component modularName = super.getName(stack);
+        if (modularName.getString().isBlank()) {
+            return Component.translatable(getDescriptionId(stack));
+        }
+        return modularName;
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
-        if (hasMainParts(stack)) {
-            tooltip.add(Component.translatable(LEVEL, hammerLevel(stack)).withStyle(ChatFormatting.GRAY));
-            int jamPercent = Math.round(jamChance(stack) * 100f);
-            tooltip.add(Component.translatable(JAM_CHANCE, jamPercent).withStyle(ChatFormatting.GRAY));
-        }
-        if (isJammed(stack)) {
-            tooltip.add(Component.translatable("tooltip.art_of_forging.modular_hammer.jammed").withStyle(ChatFormatting.RED));
-        }
         tooltip.add(Component.translatable(USAGE).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("tooltip.art_of_forging.modular_hammer.place").withStyle(ChatFormatting.GRAY));
     }
 
     /**

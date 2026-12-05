@@ -2,9 +2,7 @@
   "parent": "minecraft:block/block",
   "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "art_of_forging:block/modular_hammer/base_frame",
-    "base_frame": "art_of_forging:block/modular_hammer/base_frame",
-    "side_frame": "art_of_forging:block/modular_hammer/base_side_frame",
+    "particle": "art_of_forging:block/modular_hammer/base",
     "socket_frame": "art_of_forging:block/modular_hammer/base_socket_frame",
     "base": "art_of_forging:block/modular_hammer/base",
     "side": "art_of_forging:block/modular_hammer/base_side",
@@ -12,20 +10,16 @@
   },
   "elements": [
     {
-      "name": "base_frame",
+      "name": "socket_cavity",
       "from": [0, 0, 0],
       "to": [16, 16, 16],
       "faces": {
         "north": { "texture": "#socket_frame", "cullface": "north" },
-        "east": { "texture": "#side_frame", "cullface": "east" },
-        "south": { "texture": "#socket_frame", "cullface": "south" },
-        "west": { "texture": "#side_frame", "cullface": "west" },
-        "up": { "texture": "#base_frame", "cullface": "up" },
-        "down": { "texture": "#base_frame", "cullface": "down" }
+        "south": { "texture": "#socket_frame", "cullface": "south" }
       }
     },
     {
-      "name": "base_plate",
+      "name": "base_body",
       "from": [0, 0, 0],
       "to": [16, 16, 16],
       "faces": {
