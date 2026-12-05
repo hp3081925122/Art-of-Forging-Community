@@ -22,13 +22,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
-import se.mickelus.tetra.TetraToolActions;
 import se.mickelus.tetra.gui.GuiModuleOffsets;
 import se.mickelus.tetra.items.modular.IModularItem;
 import se.mickelus.tetra.items.modular.ModularItem;
-import se.mickelus.tetra.module.ItemModule;
 import se.mickelus.tetra.module.ItemModuleMajor;
-import se.mickelus.tetra.module.data.VariantData;
 
 import java.util.List;
 
@@ -102,18 +99,44 @@ public final class ModularHammerItem extends ModularItem {
         }
     }
 
+    /** 高硬度突破加成的起步硬度阈值 */
+    public static final float HARDNESS_BONUS_THRESHOLD = 8.0f;
+    /** 达到门槛后每额外获得 1 级锤等级所需的硬度步长 */
+    public static final float HARDNESS_BONUS_STEP = 2.0f;
+    private static final float FLOAT_EPSILON = 1.0e-4f;
+
+    /**
+     * 按方案 A 计算锤头材质提供的锻造锤等级：
+     * 基础等级取材料挖掘等级（toolLevel），硬度 ≥ 8.0 起步 +1，此后每多 2.0 硬度再 +1。
+     */
+    public static int computeHeadTier(int toolLevel, float primary) {
+        return Math.max(0, toolLevel) + computeHardnessBonus(primary);
+    }
+
+    /**
+     * 计算锤头材料的高硬度突破加成。
+     */
+    public static int computeHardnessBonus(float primary) {
+        if (primary + FLOAT_EPSILON < HARDNESS_BONUS_THRESHOLD) {
+            return 0;
+        }
+        return 1 + (int) Math.floor((primary - HARDNESS_BONUS_THRESHOLD + FLOAT_EPSILON) / HARDNESS_BONUS_STEP);
+    }
+
     /**
      * 判断锻造锤是否同时具备有效的底座与锤头核心部件。
      */
     public boolean hasMainParts(ItemStack stack) {
-        return getModuleFromSlot(stack, BASIS) != null && headLevel(stack) > 0;
+        return getModuleFromSlot(stack, BASIS) != null
+                && getModuleFromSlot(stack, HEAD) != null
+                && hammerLevel(stack) > 0;
     }
 
     /**
-     * 计算锻造锤最终锤等级（锤头基础等级 + 燃烧室数量）。
+     * 计算锻造锤最终锤等级（统一读取 forge_hammer_tier 词条，自动汇总锤头基础挖掘等级、高硬度加成与燃烧室加成）。
      */
     public int hammerLevel(ItemStack stack) {
-        return headLevel(stack) + countReinforcement(stack, "combustion_chamber");
+        return Math.max(0, getEffectLevel(stack, EffectGuiStats.forgeHammerTierEffect));
     }
 
     /**
@@ -121,12 +144,6 @@ public final class ModularHammerItem extends ModularItem {
      */
     public int fuelCost(ItemStack stack) {
         return 5 + 4 * countReinforcement(stack, "combustion_chamber");
-    }
-
-    private int headLevel(ItemStack stack) {
-        ItemModule module = getModuleFromSlot(stack, HEAD);
-        VariantData variant = module != null ? module.getVariantData(stack) : null;
-        return variant != null && variant.tools != null ? Math.max(0, variant.tools.getLevel(TetraToolActions.hammer)) : 0;
     }
 
     /**

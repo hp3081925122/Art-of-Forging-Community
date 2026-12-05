@@ -622,9 +622,12 @@
   "tooltip.art_of_forging.modular_hammer.charge": "热能电池电量 %s / %s",
   "tooltip.art_of_forging.modular_hammer.blocked": "锻造锤需要两个可放置的空格",
   "tooltip.art_of_forging.modular_hammer.jammed": "已卡锤，可用四级锤解除",
+  "tetra.stats.art_of_forging:forge_hammer_tier": "锻造锤等级",
   "tetra.stats.art_of_forging:hammer_jam_risk": "基础卡锤概率",
   "tetra.stats.art_of_forging:hammer_reliability": "卡锤概率减免",
   "tooltip.art_of_forging.modular_hammer.jam_chance": "卡锤概率 %s%%",
+  "art_of_forging.effect.forge_hammer_tier.tooltip": "为下方加工台提供§e%s§r级锻造锤能力。\n基础等级取锤头材料挖掘等级；硬度 ≥ 8 时 +1（此后每 +2 硬度再 +1）；每个燃烧室 +1。",
+  "art_of_forging.holo.translation.forge_hammer_tier_rule": "基础取材料挖掘等级；硬度 ≥ 8 时 +1，此后每 +2 硬度再 +1",
   "art_of_forging.effect.hammer_jam_risk.tooltip": "每次锤击的基础卡锤概率为§e%s%%§r，实际概率会减去卡锤概率减免。",
   "art_of_forging.effect.hammer_reliability.tooltip": "将模块化锻造锤的实际卡锤概率降低§e%s%%§r。",
   "config.jade.plugin_art_of_forging.modular_hammer": "模块化锻造锤"

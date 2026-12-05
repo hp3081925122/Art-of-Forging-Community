@@ -587,9 +587,12 @@
   "tooltip.art_of_forging.modular_hammer.charge": "Thermal cell charge %s / %s",
   "tooltip.art_of_forging.modular_hammer.blocked": "The hammer requires two clear blocks",
   "tooltip.art_of_forging.modular_hammer.jammed": "Jammed. Use a tier 4 hammer to clear it",
+  "tetra.stats.art_of_forging:forge_hammer_tier": "Forged hammer tier",
   "tetra.stats.art_of_forging:hammer_jam_risk": "Base jam chance",
   "tetra.stats.art_of_forging:hammer_reliability": "Jam chance reduction",
   "tooltip.art_of_forging.modular_hammer.jam_chance": "Jam chance %s%%",
+  "art_of_forging.effect.forge_hammer_tier.tooltip": "Provides a tier §e%s§r forged hammer to the workbench below.\nBase tier equals the head material's harvest level; head hardness ≥ 8 grants +1 (+1 per extra 2 hardness); each Combustion Chamber adds +1.",
+  "art_of_forging.holo.translation.forge_hammer_tier_rule": "Base equals material harvest level; +1 at hardness ≥ 8 (+1 per extra 2 hardness)",
   "art_of_forging.effect.hammer_jam_risk.tooltip": "Base chance of jamming on each strike is §e%s%%§r before reliability reduction.",
   "art_of_forging.effect.hammer_reliability.tooltip": "Reduces the modular forged hammer's jam chance by §e%s%%§r.",
   "config.jade.plugin_art_of_forging.modular_hammer": "Modular Forged Hammer"

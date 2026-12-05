@@ -411,6 +411,14 @@ public class EffectGuiStats {
     public static final String maceLeapTooltip =
             ArtOfForging.MOD_ID + ".effect.mace_leap.tooltip";
 
+    // 模块化锻造锤词条「锻造锤等级」（锤头基础挖掘等级 + 高硬度突破加成 + 燃烧室加成）
+    public static final ItemEffect forgeHammerTierEffect =
+            ItemEffect.get(ArtOfForging.MOD_ID + ":forge_hammer_tier");
+    public static final String forgeHammerTierName =
+            "tetra.stats." + ArtOfForging.MOD_ID + ":forge_hammer_tier";
+    public static final String forgeHammerTierTooltip =
+            ArtOfForging.MOD_ID + ".effect.forge_hammer_tier.tooltip";
+
     // 模块化锻造锤词条「基础卡锤概率」（决定锻造锤每次锤击触发卡锤的基础百分比）
     public static final ItemEffect hammerJamRiskEffect =
             ItemEffect.get(ArtOfForging.MOD_ID + ":hammer_jam_risk");

@@ -23,6 +23,9 @@
           "textureX": 0,
           "textureY": 64
         },
+        "primaryEffects": {
+          "art_of_forging:forge_hammer_tier": 1
+        },
         "tertiaryEffects": {
           "art_of_forging:hammer_reliability": 1
         },
@@ -34,13 +37,7 @@
           {
             "location": "art_of_forging:item/module/modular_hammer/hammer_head/"
           }
-        ],
-        "tools": {
-          "hammer_dig": [
-            1,
-            0
-          ]
-        }
+        ]
       }
     }
   ]

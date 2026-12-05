@@ -1,6 +1,7 @@
 package net.acetheeldritchking.art_of_forging.mixins.tetra.client;
 
 import com.google.common.collect.Multimap;
+import net.acetheeldritchking.art_of_forging.effects.gui.EffectGuiStats;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -63,6 +64,17 @@ public abstract class HoloMaterialTranslationGuiMixin {
         artOfForging$addStatSection(result, "tetra.holo.craft.materials.stat.tertiary",
                 translation.tertiaryAttributes, translation.tertiaryEffects);
 
+        // 模块化锻造锤锤头采用非线性方案 A（基础挖掘等级 + 高硬度突破加成），单独给出准确规则说明
+        boolean hasForgeHammerTier = translation.primaryEffects != null
+                && translation.primaryEffects.levelMap != null
+                && translation.primaryEffects.levelMap.containsKey(EffectGuiStats.forgeHammerTierEffect);
+        if (hasForgeHammerTier) {
+            List<String> tierLines = List.of(
+                    "  " + ChatFormatting.GRAY + I18n.get("art_of_forging.holo.translation.forge_hammer_tier_rule")
+            );
+            artOfForging$addSection(result, ChatFormatting.GOLD + I18n.get(EffectGuiStats.forgeHammerTierName) + ":", tierLines);
+        }
+
         // 材料提供的工具等级 / 效率
         List<String> tools = new ArrayList<>();
         artOfForging$extractTier(translation.tools, tools, tool -> "tetra.tool." + ((ToolAction) tool).name(), tool -> ((ToolAction) tool).name());
@@ -121,6 +133,10 @@ public abstract class HoloMaterialTranslationGuiMixin {
             keys.addAll(data.efficiencyMap.keySet());
         }
         for (Object key : keys) {
+            // 锻造锤等级为非线性方案 A，不按“每点硬度 +1”展示，改由独立分段说明输出
+            if (EffectGuiStats.forgeHammerTierEffect.equals(key)) {
+                continue;
+            }
             List<String> parts = new ArrayList<>();
             Float level = data.levelMap != null ? data.levelMap.get(key) : null;
             if (level != null && level != 0.0F) {

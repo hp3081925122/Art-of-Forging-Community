@@ -3,6 +3,9 @@
     "key": "combustion_chamber",
     "level": 0,
     "integrity": 0.0,
+    "effects": {
+      "art_of_forging:forge_hammer_tier": 1
+    },
     "textured": false
   }
 ]

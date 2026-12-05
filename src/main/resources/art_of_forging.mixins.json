@@ -11,6 +11,7 @@
     "minecraft.LivingEntityLanceMixin",
     "minecraft.PlayerLanceMixin",
     "tetra.DataStoreMixin",
+    "tetra.MaterialVariantDataMixin",
     "tetra.ItemModularHandheldAccessor",
     "tetra.ModularCrossbowItemImplInvoker",
     "tetra.ItemModularHandheldMixin",

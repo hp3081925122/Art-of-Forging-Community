@@ -493,9 +493,19 @@ public final class AoFEffectClientStats {
     }
 
     /**
-     * 注册模块化锻造锤专属统计栏：基础卡锤概率（越低越优，反向高亮）与卡锤概率减免（越高越优）。
+     * 注册模块化锻造锤专属统计栏：锻造锤等级（越高越优）、基础卡锤概率（越低越优，反向高亮）与卡锤概率减免（越高越优）。
      */
     private static void registerModularHammerBars() {
+        registerDualBar(() -> {
+            StatGetterEffectLevel tierGetter = new StatGetterEffectLevel(forgeHammerTierEffect, 1.0D);
+            return new GuiStatBar(
+                    0, 0, StatsHelper.barLength,
+                    forgeHammerTierName, 0, 10, false, false, false,
+                    tierGetter,
+                    LabelGetterBasic.integerLabel,
+                    new TooltipGetterInteger(forgeHammerTierTooltip, tierGetter)
+            );
+        });
         registerDualBar(() -> {
             StatGetterEffectLevel riskGetter = new StatGetterEffectLevel(hammerJamRiskEffect, 1.0D);
             return new GuiStatBar(

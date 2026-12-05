@@ -336,8 +336,11 @@
   "tooltip.art_of_forging.modular_hammer.charge": "Заряд термоячеек: %s / %s",
   "tooltip.art_of_forging.modular_hammer.blocked": "Для установки молота требуется два свободных блока",
   "tooltip.art_of_forging.modular_hammer.jammed": "Заклинило! Используйте молот 4-го уровня для устранения",
+  "tetra.stats.art_of_forging:forge_hammer_tier": "Уровень кованого молота",
   "tetra.stats.art_of_forging:hammer_jam_risk": "Базовый шанс заклинивания",
   "tetra.stats.art_of_forging:hammer_reliability": "Снижение шанса заклинивания",
+  "art_of_forging.effect.forge_hammer_tier.tooltip": "Обеспечивает верстаку снизу силу кованого молота §e%s§r-го уровня.\nБазовый уровень равен уровню добычи материала бойка; при твёрдости ≥ 8 даёт +1 (+1 за каждые +2 твёрдости); каждая камера сгорания добавляет +1.",
+  "art_of_forging.holo.translation.forge_hammer_tier_rule": "База равна уровню добычи материала; +1 при твёрдости ≥ 8 (+1 за каждые +2 твёрдости)",
   "art_of_forging.effect.hammer_jam_risk.tooltip": "Базовый шанс заклинивания при каждом ударе составляет §e%s%%§r до вычета снижения.",
   "art_of_forging.effect.hammer_reliability.tooltip": "Снижает фактический шанс заклинивания модульного кованого молота на §e%s%%§r.",
   "config.jade.plugin_art_of_forging.modular_hammer": "Модульный кованый молот"
